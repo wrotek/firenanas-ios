@@ -5,6 +5,11 @@
 import Common
 import UIKit
 
+@MainActor
+public protocol AddressBarSuggestionNavigating: AnyObject {
+    func moveAddressBarSuggestion(input: String)
+}
+
 /// Delegate for the text field events. Since LocationTextField owns the UITextFieldDelegate,
 /// callers must use this instead.
 @MainActor
@@ -48,6 +53,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
     // The last string used as a replacement in shouldChangeCharactersInRange.
     private var lastReplacement: String?
     private var hideCursor = false
+    private var hasInlineSuggestion = false
     private var isSettingMarkedText = false
     private var lastMarkedText = ""
     var clearButton: UIButton? {
@@ -137,6 +143,54 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         }
     }
 
+    private var suggestionNavigator: AddressBarSuggestionNavigating? {
+        var responder = next
+        while let current = responder {
+            if let navigator = current as? AddressBarSuggestionNavigating { return navigator }
+            responder = current.next
+        }
+        return nil
+    }
+
+    override var keyCommands: [UIKeyCommand]? {
+        guard hasInlineSuggestion, markedTextRange != nil, suggestionNavigator != nil else { return super.keyCommands }
+        let arrows = [UIKeyCommand.inputUpArrow, UIKeyCommand.inputDownArrow].map { input in
+            let command = UIKeyCommand(input: input, modifierFlags: [], action: #selector(navigateInlineSuggestion(_:)))
+            command.wantsPriorityOverSystemBehavior = true
+            return command
+        }
+        return arrows + (super.keyCommands ?? [])
+    }
+
+    @objc private func navigateInlineSuggestion(_ command: UIKeyCommand) {
+        guard let input = command.input else { return }
+        moveFromInlineSuggestion(input: input)
+    }
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        guard hasInlineSuggestion, markedTextRange != nil, suggestionNavigator != nil,
+              presses.count == 1, let key = presses.first?.key,
+              key.modifierFlags.intersection([.command, .control, .alternate, .shift]).isEmpty else {
+            super.pressesBegan(presses, with: event)
+            return
+        }
+        switch key.keyCode {
+        case .keyboardUpArrow: moveFromInlineSuggestion(input: UIKeyCommand.inputUpArrow)
+        case .keyboardDownArrow: moveFromInlineSuggestion(input: UIKeyCommand.inputDownArrow)
+        default: super.pressesBegan(presses, with: event)
+        }
+    }
+
+    private func moveFromInlineSuggestion(input: String) {
+        guard let navigator = suggestionNavigator else { return }
+        removeCompletion()
+        hasInlineSuggestion = false
+        lastMarkedText = ""
+        hideCursor = false
+        forceResetCursor()
+        navigator.moveAddressBarSuggestion(input: input)
+    }
+
     override func deleteBackward() {
         lastMarkedText = ""
         lastReplacement = ""
@@ -163,6 +217,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
     }
 
     override public func setMarkedText(_ markedText: String?, selectedRange: NSRange) {
+        hasInlineSuggestion = false
         isSettingMarkedText = true
         lastMarkedText = markedText ?? ""
         removeCompletion()
@@ -187,6 +242,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         let suggestionText = String(suggestion.dropFirst(normalized.count))
         selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
         setMarkedText(suggestionText, selectedRange: NSRange())
+        hasInlineSuggestion = true
         hideCursor = true
     }
 
@@ -194,7 +250,9 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         guard !lastMarkedText.isEmpty, let currentText = text, currentText.hasSuffix(lastMarkedText) else { return }
         self.text = String(currentText.dropLast(lastMarkedText.count))
         hideCursor = true
+        let wasInlineSuggestion = hasInlineSuggestion
         setMarkedText(lastMarkedText, selectedRange: NSRange())
+        hasInlineSuggestion = wasInlineSuggestion
     }
 
     // MARK: - Notifiable
@@ -216,7 +274,9 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         // Force marked text to refresh with new style
         if let markedRange = markedTextRange,
            let markedText = text(in: markedRange) {
+            let wasInlineSuggestion = hasInlineSuggestion
             setMarkedText(markedText, selectedRange: .init())
+            hasInlineSuggestion = wasInlineSuggestion
         }
         tintClearButton()
     }

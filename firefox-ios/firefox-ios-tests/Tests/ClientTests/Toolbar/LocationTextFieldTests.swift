@@ -32,6 +32,22 @@ final class LocationTextFieldTests: XCTestCase {
         textField.becomeFirstResponder()
     }
 
+    func testDownArrowWithInlineDomainNavigatesUsingTypedPrefix() throws {
+        let navigator = SuggestionNavigatorView()
+        window.addSubview(navigator)
+        navigator.addSubview(textField)
+        makeTextFieldEditing()
+        textField.text = "x.c"
+        textField.setAutocompleteSuggestion("x.com")
+        XCTAssertNotNil(textField.markedTextRange)
+
+        let down = try XCTUnwrap(textField.keyCommands?.first { $0.input == UIKeyCommand.inputDownArrow })
+        _ = textField.perform(down.action, with: down)
+        XCTAssertEqual(navigator.input, UIKeyCommand.inputDownArrow)
+        XCTAssertEqual(textField.text, "x.c")
+        XCTAssertNil(textField.markedTextRange)
+    }
+
     func testHandleInputModeDidChange_withNoLastMarkedText_doesNothing() {
         textField.text = "www.wikipedia.com"
         textField.setMarkedText("", selectedRange: NSRange())
@@ -154,5 +170,14 @@ final class LocationTextFieldTests: XCTestCase {
         XCTAssertNotNil(textField.markedTextRange, "Marked text should still exist after theme change.")
 
         XCTAssertEqual(textField.text, "github.com")
+    }
+}
+
+@MainActor
+private final class SuggestionNavigatorView: UIView, AddressBarSuggestionNavigating {
+    var input: String?
+
+    func moveAddressBarSuggestion(input: String) {
+        self.input = input
     }
 }

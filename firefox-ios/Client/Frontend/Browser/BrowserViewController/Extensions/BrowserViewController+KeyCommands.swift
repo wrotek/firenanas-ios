@@ -3,11 +3,12 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
 import Shared
+import ToolbarKit
 import UIKit
 import Common
 
 // Naming functions: use the suffix 'KeyCommand' for an additional level of namespacing (bug 1415830)
-extension BrowserViewController {
+extension BrowserViewController: AddressBarSuggestionNavigating {
     fileprivate typealias shortcuts = String.KeyboardShortcuts
 
     @objc
@@ -207,9 +208,13 @@ extension BrowserViewController {
 
     @objc
     private func moveURLCompletionKeyCommand(sender: UIKeyCommand) {
-        guard let searchController = self.searchController else { return }
+        guard let input = sender.input else { return }
+        moveAddressBarSuggestion(input: input)
+    }
 
-        searchController.handleKeyCommands(sender: sender)
+    func moveAddressBarSuggestion(input: String) {
+        guard let searchController, searchController.viewIfLoaded?.superview != nil else { return }
+        searchController.handleKeyCommands(input: input)
     }
 
     // MARK: - Tab selection

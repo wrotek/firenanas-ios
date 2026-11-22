@@ -1044,11 +1044,11 @@ extension SearchViewController {
         tableView.indexPathForSelectedRow != nil
     }
 
-    func handleKeyCommands(sender: UIKeyCommand) {
+    func handleKeyCommands(input: String) {
         let initialSection: Int = firstNonEmptySection() ?? 0
         guard let current = tableView.indexPathForSelectedRow else {
             let initialSectionCount = tableView(tableView, numberOfRowsInSection: initialSection)
-            if sender.input == UIKeyCommand.inputDownArrow, initialSectionCount > 0 {
+            if input == UIKeyCommand.inputDownArrow, initialSectionCount > 0 {
                 let next = IndexPath(item: 0, section: initialSection)
                 tableView.selectRow(at: next, animated: false, scrollPosition: .top)
             }
@@ -1057,7 +1057,6 @@ extension SearchViewController {
 
         let nextSection: Int
         let nextItem: Int
-        guard let input = sender.input else { return }
         switch input {
         case "\r":
             guard current.row < self.tableView(tableView, numberOfRowsInSection: current.section) else { return }
