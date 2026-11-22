@@ -14,6 +14,8 @@ public struct NovaLightTheme: Theme {
 }
 
 private struct NovaLightColourPalette: ThemeColourPalette {
+    private let fallbackPalette: ThemeColourPalette = LightTheme().colors
+
     // MARK: - Layer
 
     var layer1: UIColor = NovaColors.Gray5
@@ -35,6 +37,7 @@ private struct NovaLightColourPalette: ThemeColourPalette {
     var layerAutofillText: UIColor = NovaColors.VioletDesaturated30
     var layerSelectedText: UIColor = NovaColors.VioletDesaturated30
     var layerGlassTintNova: UIColor = .clear
+    let layerTabGroupGlassTint: UIColor = NovaColors.White.withAlphaComponent(0.95)
     var layerGlassSelectedFill: UIColor = NovaColors.Gray15
     var layerAccentPrivateNonOpaque: UIColor { layerAccentSubtle }
     var layerToolbarGlass: UIColor = NovaColors.Gray5
@@ -99,6 +102,19 @@ private struct NovaLightColourPalette: ThemeColourPalette {
     var shadowStrong: UIColor = NovaColors.Gray60.withAlphaComponent(0.16)
     var shadowBorder: UIColor = NovaColors.Gray65.withAlphaComponent(0.50)
 
+    // MARK: - Tab Group
+
+    let tabGroupYellow = NovaColors.Yellow40
+    let tabGroupOrange = NovaColors.Orange40
+    let tabGroupRed = NovaColors.Red40
+    let tabGroupPink = NovaColors.Pink40
+    let tabGroupPurple = NovaColors.Violet40
+    let tabGroupBlue = NovaColors.Blue40
+    let tabGroupCyan = NovaColors.Cyan40
+    let tabGroupGreen = NovaColors.Green40
+    let tabGroupGrey = NovaColors.Gray50
+    let tabGroupNoColor = NovaColors.Gray5
+
     // MARK: - Gradients
 
     var gradient = Gradient(colors: [NovaColors.Violet60, NovaColors.Violet50])
@@ -113,6 +129,16 @@ private struct NovaLightColourPalette: ThemeColourPalette {
         NovaColors.Orange30
     ])
     var gradientBorder = Gradient(colors: [NovaColors.Violet30, NovaColors.Violet50])
+    var gradientTabBorderYellow: Gradient { NovaTabGroupGradients.yellow }
+    var gradientTabBorderOrange: Gradient { NovaTabGroupGradients.orange }
+    var gradientTabBorderRed: Gradient { NovaTabGroupGradients.red }
+    var gradientTabBorderPink: Gradient { NovaTabGroupGradients.pink }
+    var gradientTabBorderPurple: Gradient { NovaTabGroupGradients.purple }
+    var gradientTabBorderBlue: Gradient { NovaTabGroupGradients.blue }
+    var gradientTabBorderCyan: Gradient { NovaTabGroupGradients.cyan }
+    var gradientTabBorderGreen: Gradient { NovaTabGroupGradients.green }
+    var gradientTabBorderGrey: Gradient { NovaTabGroupGradients.lightGrey }
+    var gradientTabBorderNoColor: Gradient { NovaTabGroupGradients.lightNoColor }
     var gradientPrivacy = Gradient(colors: [
         NovaColors.Purple40,
         NovaColors.VioletDesaturated90
@@ -126,37 +152,37 @@ private struct NovaLightColourPalette: ThemeColourPalette {
     var gradientAIStrongStop3: UIColor = NovaColors.Orange30
 
     // Default values from LightTheme
-    var layerGradient: Gradient = LightTheme().colors.layerGradient
-    var layerGradientURL: Gradient = LightTheme().colors.layerGradientURL
-    var layerGradientSummary: Gradient = LightTheme().colors.layerGradientSummary
-    var layerScrim: UIColor = LightTheme().colors.layerScrim
-    var layerCriticalSubdued: UIColor = LightTheme().colors.layerCriticalSubdued
-    var layerEmphasis: UIColor = LightTheme().colors.layerEmphasis
-    var layer5Hover: UIColor = LightTheme().colors.layer5Hover
-    var indicatorActive: UIColor = LightTheme().colors.indicatorActive
-    var indicatorInactive: UIColor = LightTheme().colors.indicatorInactive
-    var iconAccentViolet: UIColor = LightTheme().colors.iconAccentViolet
-    var iconAccentBlue: UIColor = LightTheme().colors.iconAccentBlue
-    var iconAccentPink: UIColor = LightTheme().colors.iconAccentPink
-    var iconAccentGreen: UIColor = LightTheme().colors.iconAccentGreen
-    var iconAccentYellow: UIColor = LightTheme().colors.iconAccentYellow
+    var layerGradient: Gradient { fallbackPalette.layerGradient }
+    var layerGradientURL: Gradient { fallbackPalette.layerGradientURL }
+    var layerGradientSummary: Gradient { fallbackPalette.layerGradientSummary }
+    var layerScrim: UIColor { fallbackPalette.layerScrim }
+    var layerCriticalSubdued: UIColor { fallbackPalette.layerCriticalSubdued }
+    var layerEmphasis: UIColor { fallbackPalette.layerEmphasis }
+    var layer5Hover: UIColor { fallbackPalette.layer5Hover }
+    var indicatorActive: UIColor { fallbackPalette.indicatorActive }
+    var indicatorInactive: UIColor { fallbackPalette.indicatorInactive }
+    var iconAccentViolet: UIColor { fallbackPalette.iconAccentViolet }
+    var iconAccentBlue: UIColor { fallbackPalette.iconAccentBlue }
+    var iconAccentPink: UIColor { fallbackPalette.iconAccentPink }
+    var iconAccentGreen: UIColor { fallbackPalette.iconAccentGreen }
+    var iconAccentYellow: UIColor { fallbackPalette.iconAccentYellow }
 
     // MARK: - Deprecated
     var layer5: UIColor { layerSurfaceMedium }
-    var layerGradientOverlay: Gradient = LightTheme().colors.layerGradientOverlay
-    var layerHomepage: Gradient = LightTheme().colors.layerHomepage
-    var layerAccentNonOpaque: UIColor = LightTheme().colors.layerAccentNonOpaque
-    var layerAccentPrivate: UIColor = LightTheme().colors.layerAccentPrivate
-    var gradientOnboardingStop1: UIColor = LightTheme().colors.gradientOnboardingStop1
-    var gradientOnboardingStop2: UIColor = LightTheme().colors.gradientOnboardingStop2
-    var gradientOnboardingStop3: UIColor = LightTheme().colors.gradientOnboardingStop3
-    var gradientOnboardingStop4: UIColor = LightTheme().colors.gradientOnboardingStop4
-    var iconRatingNeutral: UIColor = LightTheme().colors.iconRatingNeutral
-    var borderSecondary: UIColor = LightTheme().colors.borderSecondary
-    var borderAccent: UIColor = LightTheme().colors.borderAccent
-    var borderAccentNonOpaque: UIColor = LightTheme().colors.borderAccentNonOpaque
-    var borderAccentPrivate: UIColor = LightTheme().colors.borderAccentPrivate
-    var borderToolbarDivider: UIColor = LightTheme().colors.borderToolbarDivider
+    var layerGradientOverlay: Gradient { fallbackPalette.layerGradientOverlay }
+    var layerHomepage: Gradient { fallbackPalette.layerHomepage }
+    var layerAccentNonOpaque: UIColor { fallbackPalette.layerAccentNonOpaque }
+    var layerAccentPrivate: UIColor { fallbackPalette.layerAccentPrivate }
+    var gradientOnboardingStop1: UIColor { fallbackPalette.gradientOnboardingStop1 }
+    var gradientOnboardingStop2: UIColor { fallbackPalette.gradientOnboardingStop2 }
+    var gradientOnboardingStop3: UIColor { fallbackPalette.gradientOnboardingStop3 }
+    var gradientOnboardingStop4: UIColor { fallbackPalette.gradientOnboardingStop4 }
+    var iconRatingNeutral: UIColor { fallbackPalette.iconRatingNeutral }
+    var borderSecondary: UIColor { fallbackPalette.borderSecondary }
+    var borderAccent: UIColor { fallbackPalette.borderAccent }
+    var borderAccentNonOpaque: UIColor { fallbackPalette.borderAccentNonOpaque }
+    var borderAccentPrivate: UIColor { fallbackPalette.borderAccentPrivate }
+    var borderToolbarDivider: UIColor { fallbackPalette.borderToolbarDivider }
 
     var faviconLetterColorSet: FaviconLetterColorSet = NovaFaviconColorSet()
 }

@@ -63,14 +63,17 @@ class MockThemeManager: ThemeManager {
         systemThemeIsOn = isOn
     }
 
-    func setPrivateTheme(isOn: Bool, for window: UUID) {}
+    var setPrivateThemeCalls = [Bool]()
+    func setPrivateTheme(isOn: Bool, for window: UUID) {
+        setPrivateThemeCalls.append(isOn)
+    }
 
     func getPrivateThemeIsOn(for window: UUID) -> Bool { return false }
 
     func setAutomaticBrightness(isOn: Bool) {}
 
     func setAutomaticBrightnessValue(_ value: Float) {
-        let screenLessThanPref = Float(UIScreen.main.brightness) < value
+        let screenLessThanPref = Float(window?.windowScene?.screen.brightness ?? 0) < value
 
         if screenLessThanPref, getCurrentTheme(for: windowUUID).type == .light {
             setManualTheme(to: .dark)

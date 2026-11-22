@@ -20,16 +20,23 @@ enum RemoteTabsPanelRefreshState {
 }
 
 /// Replaces LegacyRemoteTabsErrorDataSource.ErrorType
-enum RemoteTabsPanelEmptyStateReason {
+enum RemoteTabsPanelEmptyStateReason: FeatureFlaggable {
     case notLoggedIn
     case noClients
     case noTabs
     case failedToSync
     case syncDisabledByUser
 
+    private var usesUpdatedSyncStrings: Bool {
+        featureFlagsProvider.isEnabled(.syncStringUpdates)
+    }
+
     func localizedString() -> String {
         switch self {
-        case .notLoggedIn: return .EmptySyncedTabsPanelNotSignedInStateDescription
+        case .notLoggedIn:
+            return usesUpdatedSyncStrings
+                ? .TabsTray.Sync.SignInDescription
+                : .EmptySyncedTabsPanelNotSignedInStateDescription
         case .noClients: return .EmptySyncedTabsPanelNullStateDescription
         case .noTabs: return .RemoteTabErrorNoTabs
         case .failedToSync: return .RemoteTabErrorFailedToSync
@@ -48,6 +55,12 @@ enum RemoteTabsPanelEmptyStateReason {
     }
 }
 
+/// Tabs or an empty state, if empty then why.
+enum RemoteTabsPanelContentState: Equatable {
+    case tabs
+    case empty(RemoteTabsPanelEmptyStateReason)
+}
+
 /// State for RemoteTabsPanel. WIP.
 @Copyable
 struct RemoteTabsPanelState: ScreenState, Sendable {
@@ -55,7 +68,7 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
     let refreshState: RemoteTabsPanelRefreshState
     let allowsRefresh: Bool
     let clientAndTabs: [ClientAndTabs]
-    let showingEmptyState: RemoteTabsPanelEmptyStateReason?// If showing empty (or error) state
+    let contentState: RemoteTabsPanelContentState
     let devices: [Device]
 
     init(appState: AppState, uuid: WindowUUID) {
@@ -72,7 +85,7 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
                   refreshState: panelState.refreshState,
                   allowsRefresh: panelState.allowsRefresh,
                   clientAndTabs: panelState.clientAndTabs,
-                  showingEmptyState: panelState.showingEmptyState,
+                  contentState: panelState.contentState,
                   devices: panelState.devices)
     }
 
@@ -81,7 +94,7 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
                   refreshState: .idle,
                   allowsRefresh: false,
                   clientAndTabs: [],
-                  showingEmptyState: .noTabs,
+                  contentState: .empty(.noTabs),
                   devices: [])
     }
 
@@ -89,14 +102,14 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
          refreshState: RemoteTabsPanelRefreshState,
          allowsRefresh: Bool,
          clientAndTabs: [ClientAndTabs],
-         showingEmptyState: RemoteTabsPanelEmptyStateReason?,
+         contentState: RemoteTabsPanelContentState,
          devices: [Device]
     ) {
         self.windowUUID = windowUUID
         self.refreshState = refreshState
         self.allowsRefresh = allowsRefresh
         self.clientAndTabs = clientAndTabs
-        self.showingEmptyState = showingEmptyState
+        self.contentState = contentState
         self.devices = devices
     }
 
@@ -143,7 +156,7 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
         return state
             .copy(refreshState: .idle)
             .copy(allowsRefresh: reason.allowsRefresh)
-            .copy(showingEmptyState: reason)
+            .copy(contentState: .empty(reason))
     }
 
     private static func handleRefreshDidSucceedAction(clientAndTabs: [ClientAndTabs],
@@ -153,8 +166,20 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
             .copy(refreshState: .idle)
             .copy(allowsRefresh: true)
             .copy(clientAndTabs: clientAndTabs)
-            .copy(showingEmptyState: nil)
+            .copy(contentState: contentState(for: clientAndTabs))
             .copy(devices: action.devices ?? state.devices)
+    }
+
+    private static func contentState(for clientAndTabs: [ClientAndTabs]) -> RemoteTabsPanelContentState {
+        if clientAndTabs.isEmpty {
+            return .empty(.noClients)
+        }
+
+        if clientAndTabs.allSatisfy({ $0.tabs.isEmpty }) {
+            return .empty(.noTabs)
+        }
+
+        return .tabs
     }
 
     private static func handleRemoteDevicesChangedAction(devices: [Device],
@@ -175,7 +200,7 @@ struct RemoteTabsPanelState: ScreenState, Sendable {
                                     refreshState: state.refreshState,
                                     allowsRefresh: state.allowsRefresh,
                                     clientAndTabs: state.clientAndTabs,
-                                    showingEmptyState: state.showingEmptyState,
+                                    contentState: state.contentState,
                                     devices: state.devices)
     }
 }

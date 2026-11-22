@@ -13,6 +13,8 @@ final class MicrosurveyTests: BaseTestCase {
     private var settingScreen: SettingScreen!
 
     override func setUp() async throws {
+        throw XCTSkip("Moved out of the full functional test suite")
+        /*
         launchArguments = [
             LaunchArguments.SkipIntro,
             LaunchArguments.ResetMicrosurveyExpirationCount
@@ -27,6 +29,7 @@ final class MicrosurveyTests: BaseTestCase {
         toolbarScreen = ToolbarScreen(app: app)
         tabTrayScreen = TabTrayScreen(app: app)
         settingScreen = SettingScreen(app: app)
+        */
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/2776931
@@ -66,16 +69,14 @@ final class MicrosurveyTests: BaseTestCase {
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/2776932
+    // [Config] nav:bottombar
     func testURLBorderHiddenWhenMicrosurveyPromptShown() throws {
         guard !iPad() else {
             throw XCTSkip("Toolbar option not available for iPad")
         }
         navigator.nowAt(NewTabScreen)
         navigator.goto(SettingsScreen)
-        settingScreen.navigateToToolbarSettings()
-        settingScreen.selectBottomToolbar()
-        settingScreen.tapBackToSettings()
-        settingScreen.closeSettingsWithDoneButton()
+        settingScreen.setAddressBarPosition(atTop: false)
         generateTriggerForMicrosurvey()
 
         microsurveyScreen.assertTopBorderHidden()

@@ -119,6 +119,57 @@ class TabWebView: WKWebView, MenuHelperWebViewInterface, ThemeApplicable, Notifi
         fatalError("init(coder:) has not been implemented")
     }
 
+    #if compiler(>=6.4)
+    // One-way opt-in: WebKit exposes no reset to automatic obscured insets after an explicit value.
+    // Keep updating insets after the vertical bar disappears.
+    private var usesVerticalBarInsets = false
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        // Recalculate WebKit's obscured region during layout after the safe area changes.
+        setNeedsLayout()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if #available(iOS 27.1, *) {
+            updateVerticalBarInsets()
+        }
+    }
+
+    @available(iOS 27.1, *)
+    private func updateVerticalBarInsets() {
+        if !usesVerticalBarInsets {
+            guard !traitCollection.duoExpanded,
+                  traitCollection.verticalBarEdge != .unspecified else { return }
+            usesVerticalBarInsets = true
+            scrollView.contentInsetAdjustmentBehavior = .always
+            // WebKit needs an opaque web view to paint the page background into the vertical bar.
+            isOpaque = true
+            underPageBackgroundColor = nil
+        }
+
+        var obscuredInsets = safeAreaInsets
+        if let window, window.traitCollection.verticalBarEdge != .unspecified {
+            // Translating the web view (e.g. during the tab swipe) changes its own horizontal safe area insets,
+            // so use the window's, which match at rest, to keep the layout viewport from resizing.
+            obscuredInsets.left = window.safeAreaInsets.left
+            obscuredInsets.right = window.safeAreaInsets.right
+        }
+        if traitCollection.duoExpanded {
+            // Expanded mode handles the bottom safe area outside the web view's obscured region.
+            obscuredInsets.bottom = 0
+        }
+        guard obscuredContentInsets != obscuredInsets else { return }
+        // iOS 26+: these insets mark edges covered by native UI in the web view's coordinates.
+        // WebKit shrinks the layout viewport and adjusts fixed/sticky elements around that UI.
+        //
+        // dev note: CSS 100vw can still include the vertical bar's width and overflow the unobscured viewport.
+        // Most likely a WKWebView viewport-sizing issue specifically on Duo.
+        obscuredContentInsets = obscuredInsets
+    }
+    #endif
+
     func removeAllUserScripts() {
         configuration.userContentController.removeAllUserScripts()
         configuration.userContentController.removeAllScriptMessageHandlers()
@@ -224,6 +275,16 @@ class TabWebView: WKWebView, MenuHelperWebViewInterface, ThemeApplicable, Notifi
 
     // MARK: - ThemeApplicable
 
+    func updateBackgroundForNightMode(_ enabled: Bool) {
+        #if compiler(>=6.4)
+        let useAutomaticBackground = !enabled || usesVerticalBarInsets
+        #else
+        let useAutomaticBackground = !enabled
+        #endif
+        isOpaque = useAutomaticBackground
+        underPageBackgroundColor = useAutomaticBackground ? nil : .black
+    }
+
     /// Updates the `background-color` of the webview to match
     /// the theme if the webview is showing "about:blank" (nil).
     func applyTheme(theme: Theme) {
@@ -247,7 +308,7 @@ class TabWebView: WKWebView, MenuHelperWebViewInterface, ThemeApplicable, Notifi
         class TABWEBVIEW_LEAK_DETECTED: UIButton { }
 
         guard let root = keyWindow.rootViewController else { fatalError() }
-        let uiTestScreen = UIScreen.main.bounds
+        let uiTestScreen = keyWindow.bounds
         let viewFrame = CGRect(x: uiTestScreen.width / 2.0,
                                y: uiTestScreen.height / 2.0,
                                width: 5,

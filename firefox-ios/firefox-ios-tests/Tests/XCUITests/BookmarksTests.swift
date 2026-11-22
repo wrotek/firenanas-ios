@@ -176,6 +176,9 @@ class BookmarksTests: FeatureFlaggedTestBase {
 
         // Enter new url
         toolbarScreen.openNewTabFromTabTray()
+        // Workaround: the microsurvey prompt on the second homepage view clears the address bar mid-typing.
+        // Remove once https://github.com/mozilla-mobile/firefox-ios/issues/36300 is fixed.
+        browserScreen.dismissMicrosurveyIfExists()
         browserScreen.tapOnAddressBar()
         browserScreen.typeOnSearchBar(text: "https://mozilla.org")
 
@@ -213,6 +216,7 @@ class BookmarksTests: FeatureFlaggedTestBase {
         toolbarScreen.tapSettingsMenuButton()
         mainMenu.tapBookmarks()
         libraryScreen.assertBookmarkEmptyStateTextExists()
+        libraryScreen.assertEditButtonExists()
         libraryScreen.assertBottomSearchButtonExists(shouldExist: false)
 
         // Step 2: Create a new folder — search icon is displayed
@@ -230,6 +234,7 @@ class BookmarksTests: FeatureFlaggedTestBase {
         bookmark()
         toolbarScreen.tapSettingsMenuButton()
         mainMenu.tapBookmarks()
+        libraryScreen.assertEditButtonExists()
         libraryScreen.assertBottomSearchButtonExists(shouldExist: true)
     }
 
@@ -702,9 +707,11 @@ class BookmarksTests: FeatureFlaggedTestBase {
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/3168584
+    // Regression
     func testCheckDonebutton() {
         app.launch()
         toolbarScreen.tapSettingsMenuButton()
+        mainMenu.assertMenuOptionsExist()
         mainMenu.tapBookmarks()
         libraryScreen.assertBookmarkEmptyStateTextExists()
         libraryScreen.tapDoneButton()

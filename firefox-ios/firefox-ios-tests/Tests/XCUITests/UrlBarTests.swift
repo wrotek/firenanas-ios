@@ -2,6 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
+import Common
 import Foundation
 import XCTest
 
@@ -11,14 +12,25 @@ class UrlBarTests: BaseTestCase {
     private var mainMenuScreen: MainMenuScreen!
     private var tabTrayScreen: TabTrayScreen!
     private var settingScreen: SettingScreen!
+    private var homePageScreen: HomePageScreen!
+    private var searchScreen: SearchScreen!
 
     override func setUp() async throws {
+        if name.contains("testSearchEngineLogo") {
+            // The engine is verified through the host shown in the address bar
+            launchArguments += [
+                "\(LaunchArguments.LoadExperiment)searchTermInAddressBarOff",
+                "\(LaunchArguments.ExperimentFeatureName)toolbar-refactor-feature"
+            ]
+        }
         try await super.setUp()
         browserScreen = BrowserScreen(app: app)
         toolbarScreen = ToolbarScreen(app: app)
         mainMenuScreen = MainMenuScreen(app: app)
         tabTrayScreen = TabTrayScreen(app: app)
         settingScreen = SettingScreen(app: app)
+        homePageScreen = HomePageScreen(app: app)
+        searchScreen = SearchScreen(app: app)
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/2306888
@@ -125,7 +137,6 @@ class UrlBarTests: BaseTestCase {
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/3279353
-    // https://mozilla.testrail.io/index.php?/cases/view/3279354
     // Regression
     func testEditURLInAddressBar() {
         // Open a website
@@ -150,6 +161,117 @@ class UrlBarTests: BaseTestCase {
         // The webpage is correctly loaded with the newly edited website
         XCTAssertTrue(browserScreen.bookOfMozillaPageContentExists(), "The edited URL did not load")
         browserScreen.assertAddressBarValueEquals(urlValueLong)
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3167399
+    // Regression
+    func testTappingAddressBarFromWebsite() {
+        let websiteURL = "localhost:\(serverPort)/test-fixture/\(TestPages.mozillaBook)"
+
+        // Step 1: open a website
+        browserScreen.navigateToURL(path(forTestPage: TestPages.mozillaBook))
+        waitUntilPageLoad()
+        XCTAssertTrue(browserScreen.bookOfMozillaPageContentExists(), "The website did not load")
+
+        // Step 2: tapping the address bar shows the URL, the X button and the keyboard
+        tapAddressBarAndAssertURLIsReadyToEdit(websiteURL)
+
+        // Step 3: the X button clears the URL and the address bar stays focused with the keyboard up
+        browserScreen.clearURL()
+        browserScreen.assertAddressBarContains(value: "Search or enter address")
+        browserScreen.assertAddressBarFocusedWithKeyboard()
+
+        // Step 4: with the URL selected again, typing replaces it and shows the X button and suggestions.
+        browserScreen.tapCancelButtonOnUrlBarExist()
+        tapAddressBarAndAssertURLIsReadyToEdit(websiteURL)
+        browserScreen.typeOnSearchBar(text: "localhost")
+        browserScreen.assertAddressBarReplaced(websiteURL, byTyping: "localhost")
+        browserScreen.assertClearButtonExists()
+        browserScreen.assertSuggestionRow(titled: TestLabels.mozillaBook)
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3167407
+    // [Config] nav:topbar
+    // Regression
+    func testHomepageAndNewTabButtonsFromWebsite() throws {
+        try verifyHomepageAndNewTabButtonsFromWebsite(addressBarAtTop: true)
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3167407
+    // [Config] nav:bottombar
+    // Regression
+    func testHomepageAndNewTabButtonsFromWebsite_bottomToolbar() throws {
+        try verifyHomepageAndNewTabButtonsFromWebsite(addressBarAtTop: false)
+    }
+
+    private func verifyHomepageAndNewTabButtonsFromWebsite(addressBarAtTop: Bool) throws {
+        guard !iPad() else {
+            throw XCTSkip("The navigation toolbar middle button cannot be configured on iPad")
+        }
+        toolbarScreen.openSettingsFromMenu()
+        settingScreen.setAddressBarPosition(atTop: addressBarAtTop)
+
+        // Step 1: open a website
+        openMozillaBookFromNewTab()
+        browserScreen.assertAddressBarPosition(atTop: addressBarAtTop)
+
+        // Step 2 (1): the default "+" middle button creates a new tab
+        toolbarScreen.tapOnNewTabButton()
+        homePageScreen.assertHomepageIsDisplayed()
+        toolbarScreen.assertTabsButtonValue(expectedCount: "2", message: "The + button did not open a new tab")
+        // The new tab focuses the address bar, and the keyboard hides the toolbar's menu button
+        browserScreen.tapCancelButtonOnUrlBarExist()
+
+        // Step 2 (2): with the Home middle button, the homepage opens on the same tab
+        toolbarScreen.openSettingsFromMenu()
+        settingScreen.navigateToToolbarSettings()
+        settingScreen.selectNavigationToolbarMiddleButton(.home)
+        settingScreen.tapBackToSettings()
+        settingScreen.closeSettingsWithDoneButton()
+        openMozillaBookFromNewTab()
+        toolbarScreen.tapHomeButton()
+        homePageScreen.assertHomepageIsDisplayed()
+        toolbarScreen.assertTabsButtonValue(expectedCount: "2", message: "The Home button opened a new tab")
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3173837
+    // Regression
+    func testSearchSuggestionsUIElements() {
+        // A space keeps domain autocompletion from appending to the typed text
+        let searchQuery = "mozilla firefox"
+
+        // Step 1: open a new tab, the homepage loads. The tab tray is used because on the iPhone
+        // homepage the toolbar's middle button is Search, not "+"
+        toolbarScreen.tapOnTabsButton()
+        tabTrayScreen.tapOnNewTabButton()
+        homePageScreen.assertHomepageIsDisplayed()
+        browserScreen.dismissMicrosurveyIfExists()
+
+        // Step 2: tap the address bar, it is focused and the keyboard is shown
+        browserScreen.tapOnAddressBar()
+        browserScreen.assertAddressBarFocusedWithKeyboard()
+
+        // Step 3: type a query, the text, suggestions, engine icon and Cancel button are shown
+        browserScreen.searchFromAddressBar(term: searchQuery)
+        browserScreen.assertAddressBarValueEquals(searchQuery)
+        searchScreen.assertSearchSuggestionExists(containing: searchQuery)
+        browserScreen.assertSearchEngineLogoExists()
+        browserScreen.assertCancelButtonIsRightOfAddressBar()
+    }
+
+    private func openMozillaBookFromNewTab() {
+        browserScreen.navigateToURL(path(forTestPage: TestPages.mozillaBook))
+        waitUntilPageLoad()
+        waitForTabsButton()
+        XCTAssertTrue(browserScreen.bookOfMozillaPageContentExists(), "The website did not load")
+    }
+
+    /// Tapping the address bar of a loaded page hands over the full URL, selected, for editing.
+    private func tapAddressBarAndAssertURLIsReadyToEdit(_ url: String) {
+        browserScreen.tapOnAddressBar()
+        browserScreen.assertAddressBarContains(value: url)
+        browserScreen.assertClearButtonExists()
+        browserScreen.assertAddressBarFocusedWithKeyboard()
     }
 
     private func tapUrlBarValidateKeyboardAndIcon() {

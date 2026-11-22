@@ -9,7 +9,7 @@ import SwiftUI
 import struct MozillaAppServices.CreditCard
 
 struct CreditCardInputView: ThemeableView {
-    private struct UX {
+    private enum UX {
         static let cornerRadius: CGFloat = 24
         static let blurRadius: CGFloat = 10
         static let dividerHeight: CGFloat = 0.7
@@ -74,17 +74,23 @@ struct CreditCardInputView: ThemeableView {
         return ZStack {
             Color(theme.colors.layer1).ignoresSafeArea()
             form
-                .navigationBarTitle(viewModel.state.title,
-                                    displayMode: .inline)
+                .navigationTitle(viewModel.state.title)
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        leftBarButton()
+                            .foregroundColor(Color(theme.isNova ? theme.colors.iconPrimary : theme.colors.actionPrimary))
+                    }
+
+                    ToolbarItem(placement: .principal) {
+                        Text(viewModel.state.title)
+                            .font(.headline)
+                    }
+
                     ToolbarItem(placement: .navigationBarTrailing) {
                         rightBarButton()
                             .disabled(!viewModel.isRightBarButtonEnabled)
                             .foregroundColor(Color(theme.colors.actionPrimary))
-                    }
-                    ToolbarItem(placement: .navigationBarLeading) {
-                        leftBarButton()
-                            .foregroundColor(Color(theme.isNova ? theme.colors.iconPrimary : theme.colors.actionPrimary))
                     }
                 }
                 .padding(.top, 0)
@@ -248,7 +254,7 @@ struct CreditCardEditView_Previews: PreviewProvider {
     static var previews: some View {
         let sampleCreditCard = CreditCard(guid: "12345678",
                                           ccName: "Tim Apple",
-                                          ccNumberEnc: "12345678",
+                                          ccNumber: "12345678",
                                           ccNumberLast4: "4321",
                                           ccExpMonth: 1234,
                                           ccExpYear: 2026,

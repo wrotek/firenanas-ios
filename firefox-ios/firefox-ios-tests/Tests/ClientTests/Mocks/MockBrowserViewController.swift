@@ -21,6 +21,7 @@ class MockBrowserViewController: BrowserViewController {
 
     var handleQueryCalled = false
     var handleQuery: String?
+    var handleQueryOptions: Set<Route.SearchOptions>?
     var showLibraryCalled = false
     var showLibraryPanel: LibraryPanelType?
 
@@ -55,9 +56,16 @@ class MockBrowserViewController: BrowserViewController {
     var showDocumentLoadingViewCalled = 0
     var removeDocumentLoadingViewCalled = 0
 
+    var showQuickAnswersReturnPillCount = 0
+    var hideQuickAnswersReturnPillCount = 0
+    var lastReturnPillQuestion: String?
+    var lastReturnPillOnTap: ((Bool) -> Void)?
+    var lastReturnPillOnSwipeAway: (() -> Void)?
+
     var mockContentContainer = MockContentContainer()
 
     var viewControllerToPresent: UIViewController?
+    var dismissCalled = 0
 
     // Mock control for frame navigation
     var mockIsMainFrameNavigation = true
@@ -77,6 +85,18 @@ class MockBrowserViewController: BrowserViewController {
 
     override var presentedViewController: UIViewController? {
         return viewControllerToPresent
+    }
+
+    override func present(_ viewControllerToPresent: UIViewController,
+                          animated flag: Bool,
+                          completion: (() -> Void)? = nil) {
+        self.viewControllerToPresent = viewControllerToPresent
+    }
+
+    override func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) {
+        dismissCalled += 1
+        viewControllerToPresent = nil
+        completion?()
     }
 
     override var contentContainer: ContentContainer {
@@ -103,9 +123,13 @@ class MockBrowserViewController: BrowserViewController {
         openBlankNewTabCount += 1
     }
 
-    override func handle(query: String, isPrivate: Bool, shouldOpenNewTab: Bool = true) {
+    override func handle(query: String,
+                         isPrivate: Bool,
+                         shouldOpenNewTab: Bool = true,
+                         options: Set<Route.SearchOptions>? = nil) {
         handleQueryCalled = true
         handleQuery = query
+        handleQueryOptions = options
         handleQueryCount += 1
     }
 
@@ -172,6 +196,21 @@ class MockBrowserViewController: BrowserViewController {
 
     override func removeDocumentLoadingView() {
         removeDocumentLoadingViewCalled += 1
+    }
+
+    override func showQuickAnswersReturnPill(
+        question: String?,
+        onTap: @escaping (Bool) -> Void,
+        onSwipeAway: @escaping () -> Void
+    ) {
+        showQuickAnswersReturnPillCount += 1
+        lastReturnPillQuestion = question
+        lastReturnPillOnTap = onTap
+        lastReturnPillOnSwipeAway = onSwipeAway
+    }
+
+    override func hideQuickAnswersReturnPill() {
+        hideQuickAnswersReturnPillCount += 1
     }
 
     override func willNavigateAway(from tab: Tab?) {}

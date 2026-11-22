@@ -14,6 +14,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
     var aiControlsScreen: AIControlsScreen!
     var translationSettingScreen: TranslationSettingsScreen!
     var summarizeSettingScreen: SummarizeSettingsScreen!
+    var readingListScreen: ReadingListScreen!
 
     override func setUp() async throws {
         try await super.setUp()
@@ -25,16 +26,13 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         aiControlsScreen = AIControlsScreen(app: app)
         translationSettingScreen = TranslationSettingsScreen(app: app)
         summarizeSettingScreen = SummarizeSettingsScreen(app: app)
+        readingListScreen = ReadingListScreen(app: app)
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/3960880
     // Regression
     func testAIFeaturesSetToOffAreNotAvailable() throws {
-        try XCTSkipIf(
-            isFirefox || isFirefoxBeta,
-            "Skipping because on Firefox and FirefoxBeta addLaunchArgument cannot override the default " +
-            "experiment values, so the AI features cannot be forced on/off"
-        )
+        try skipIfAIFeaturesCannotBeForced()
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "ai-kill-switch-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "translations-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "hosted-summarizer-feature")
@@ -45,7 +43,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         toolBarScreen.assertTranslateButtonExists(with: .inactive)
 
         // Configuration 1: Block AI Enhancements ON forces Translation and Page Summaries OFF
-        openSettingsFromToolbarMenu()
+        toolBarScreen.openSettingsFromMenu()
         settingsScreen.openAIControlsSettings()
         aiControlsScreen.assertScreenShown()
         // Establish a known "available" baseline before blocking so the transition to off is meaningful
@@ -59,7 +57,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         assertAIFeaturesAreNotAvailable()
 
         // Configuration 2: Block AI Enhancements OFF, but each feature toggled OFF individually
-        openSettingsFromToolbarMenu()
+        toolBarScreen.openSettingsFromMenu()
         settingsScreen.openAIControlsSettings()
         aiControlsScreen.assertScreenShown()
         // Turning the kill switch off re-enables the features; verify then turn each off individually
@@ -78,11 +76,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
     // https://mozilla.testrail.io/index.php?/cases/view/3965955
     // Regression
     func testTranslationSettingChangesReflectInAIControls() throws {
-        try XCTSkipIf(
-            isFirefox || isFirefoxBeta,
-            "Skipping because on Firefox and FirefoxBeta addLaunchArgument cannot override the default " +
-            "experiment values, so the AI features cannot be forced on/off"
-        )
+        try skipIfAIFeaturesCannotBeForced()
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "ai-kill-switch-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "translations-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "hosted-summarizer-feature")
@@ -99,11 +93,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
     // https://mozilla.testrail.io/index.php?/cases/view/3965956
     // Regression
     func testPageSummariesSettingChangesReflectInAIControls() throws {
-        try XCTSkipIf(
-            isFirefox || isFirefoxBeta,
-            "Skipping because on Firefox and FirefoxBeta addLaunchArgument cannot override the default " +
-            "experiment values, so the AI features cannot be forced on/off"
-        )
+        try skipIfAIFeaturesCannotBeForced()
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "ai-kill-switch-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "translations-feature")
         addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "hosted-summarizer-feature")
@@ -115,13 +105,75 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         verifyStandalonePageSummariesMirrorsAIControls(blockAIEnhancementsFirst: true)
     }
 
+    // https://mozilla.testrail.io/index.php?/cases/view/3135865
+    // [Config] nav:topbar
+    // Regression
+    func testSummarizeButtonReplacesReaderViewWithTopToolbar() throws {
+        try launchWithToolbarSummarizer()
+        if !iPad() {
+            selectToolbarPosition(top: true)
+        }
+
+        navigateToBookOfMozillaPage()
+        assertSummarizeButtonReplacesReaderViewWithContextualHint()
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3135866
+    // [Config] nav:bottombar
+    // Regression
+    func testSummarizeButtonReplacesReaderViewWithBottomToolbar() throws {
+        try XCTSkipIf(iPad(), "The bottom toolbar is not available on iPad")
+        try launchWithToolbarSummarizer()
+        selectToolbarPosition(top: false)
+
+        navigateToBookOfMozillaPage()
+        assertSummarizeButtonReplacesReaderViewWithContextualHint()
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3135867
+    // [Config] nav:bottombar
+    // Regression
+    func testLongPressOnSummarizeButtonAppliesReaderView() throws {
+        try XCTSkipIf(iPad(), "The bottom toolbar is not available on iPad")
+        try launchWithToolbarSummarizer()
+        selectToolbarPosition(top: false)
+
+        navigateToBookOfMozillaPage()
+        toolBarScreen.assertSummarizeContextualHintIsDisplayed()
+        toolBarScreen.closeSummarizeContextualHint()
+        toolBarScreen.assertSummarizeContextualHintIsDismissed()
+
+        toolBarScreen.longPressSummarizeButton()
+        readingListScreen.assertReaderListContentVisible()
+        readingListScreen.assertReaderButtonIsSelected()
+
+        readingListScreen.tapOnReaderView()
+        toolBarScreen.assertSummarizeButtonExists()
+    }
+
+    // https://mozilla.testrail.io/index.php?/cases/view/3409355
+    // Regression
+    func testPageSummariesSettingsSections() throws {
+        try skipIfAIFeaturesCannotBeForced()
+        addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "hosted-summarizer-feature")
+        app.launch()
+
+        toolBarScreen.openSettingsFromMenu()
+        settingsScreen.assertSummarizeSettingsIsInGeneralSection()
+        settingsScreen.openSummarizeSettings()
+        summarizeSettingScreen.assertSummarizeAndShakeTogglesAreOnByDefault()
+        summarizeSettingScreen.assertLanguageSectionShowsWebsiteLanguage()
+        summarizeSettingScreen.openLanguagePicker()
+        summarizeSettingScreen.assertLanguageOptionsExist()
+    }
+
     // MARK: - Helpers
 
     /// Drives the standalone Translation toggle ON → OFF → ON, asserting after each change that the AI
     /// Controls Translation toggle mirrors it and the translate toolbar button availability follows.
     private func verifyStandaloneTranslationMirrorsAIControls(blockAIEnhancementsFirst: Bool) {
         if blockAIEnhancementsFirst {
-            openSettingsFromToolbarMenu()
+            toolBarScreen.openSettingsFromMenu()
             settingsScreen.openAIControlsSettings()
             aiControlsScreen.turnOnBlockAIEnhancements()
             aiControlsScreen.assertTranslationToggleIsOff()
@@ -142,7 +194,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
 
     /// Sets the standalone Translations toggle, then reopens AI Controls to assert it reflects the state.
     private func setStandaloneTranslationAndAssertMirror(on: Bool) {
-        openSettingsFromToolbarMenu()
+        toolBarScreen.openSettingsFromMenu()
         settingsScreen.openTranslationSettings()
         translationSettingScreen.setTranslationSwitch(on: on)
         settingsScreen.tapBackToSettings()
@@ -161,7 +213,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
     /// Summaries toggle mirrors it. When off, the Summarize main-menu entry is absent.
     private func verifyStandalonePageSummariesMirrorsAIControls(blockAIEnhancementsFirst: Bool) {
         if blockAIEnhancementsFirst {
-            openSettingsFromToolbarMenu()
+            toolBarScreen.openSettingsFromMenu()
             settingsScreen.openAIControlsSettings()
             aiControlsScreen.turnOnBlockAIEnhancements()
             aiControlsScreen.assertPageSummariesToggleIsOff()
@@ -187,7 +239,7 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         if fromOpenMenu {
             mainMenuScreen.tapSettings()
         } else {
-            openSettingsFromToolbarMenu()
+            toolBarScreen.openSettingsFromMenu()
         }
         settingsScreen.openSummarizeSettings()
         summarizeSettingScreen.setSummarizeSwitch(on: on)
@@ -225,9 +277,34 @@ final class AIControlsTests: FeatureFlaggedTestBase {
         settingsScreen.closeSettingsWithDoneButton()
     }
 
-    private func openSettingsFromToolbarMenu() {
-        toolBarScreen.tapSettingsMenuButton()
-        mainMenuScreen.tapSettings()
+    private func skipIfAIFeaturesCannotBeForced() throws {
+        try XCTSkipIf(
+            isFirefox || isFirefoxBeta,
+            "Skipping because on Firefox and FirefoxBeta addLaunchArgument cannot override the default " +
+            "experiment values, so the AI features cannot be forced on/off"
+        )
+    }
+
+    /// Launches with the lightning summarize button in the address bar and its contextual hint enabled.
+    private func launchWithToolbarSummarizer() throws {
+        try skipIfAIFeaturesCannotBeForced()
+        addLaunchArgument(jsonFileName: "defaultEnabledOn", featureName: "hosted-summarizer-feature")
+        // Language expansion replaces the summarize button with a combined Reader View one, which has no CFR
+        addLaunchArgument(jsonFileName: "defaultEnabledOff", featureName: "summarizer-language-expansion-feature")
+        // Skipping contextual hints marks every CFR as already shown, so the summarize CFR would never appear
+        app.launchArguments.removeAll { $0 == LaunchArguments.SkipContextualHints }
+        app.launch()
+    }
+
+    private func selectToolbarPosition(top: Bool) {
+        toolBarScreen.openSettingsFromMenu()
+        settingsScreen.setAddressBarPosition(atTop: top)
+    }
+
+    private func assertSummarizeButtonReplacesReaderViewWithContextualHint() {
+        toolBarScreen.assertSummarizeButtonExists()
+        readingListScreen.assertReaderButtonDoesNotExist()
+        toolBarScreen.assertSummarizeContextualHintIsDisplayed()
     }
 
     private func navigateToTranslationTestPage() {
@@ -240,6 +317,10 @@ final class AIControlsTests: FeatureFlaggedTestBase {
 
     private func loadTestPage(_ page: String) {
         browserScreen.tapOnAddressBar()
+        // Closing the Google Lens tip can end editing, so focus the address bar again
+        if toolBarScreen.dismissGoogleLensTipIfPresented() {
+            browserScreen.tapOnAddressBar()
+        }
         browserScreen.typeOnSearchBar(text: path(forTestPage: page))
         browserScreen.typeOnSearchBar(text: "\r")
         waitUntilPageLoad()

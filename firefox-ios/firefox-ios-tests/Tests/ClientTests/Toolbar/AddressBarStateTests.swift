@@ -12,7 +12,6 @@ import SummarizeKit
 
 final class AddressBarStateTests: XCTestCase, StoreTestUtility {
     var mockStore: MockStoreForMiddleware<AppState>!
-    let storeUtilityHelper = StoreTestUtilityHelper()
     let windowUUID: WindowUUID = .XCTestDefaultUUID
     var mockProfile: MockProfile!
 
@@ -36,14 +35,10 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         let initialState = createSubject()
 
         XCTAssertEqual(initialState.windowUUID, windowUUID)
-        XCTAssertEqual(initialState.navigationActions, [])
-        XCTAssertEqual(initialState.trailingPageActions, [])
-        XCTAssertEqual(initialState.browserActions, [])
-        XCTAssertNil(initialState.borderPosition)
         XCTAssertNil(initialState.url)
         XCTAssertNil(initialState.searchTerm)
-        XCTAssertNil(initialState.lockIconButtonA11yId)
-        XCTAssertNil(initialState.lockIconImageName)
+        XCTAssertNil(initialState.hasOnlySecureContent)
+        XCTAssertFalse(initialState.isWebsiteMode)
         XCTAssertNil(initialState.safeListedURLImageName)
         XCTAssertFalse(initialState.isEditing)
         XCTAssertFalse(initialState.shouldShowKeyboard)
@@ -62,23 +57,17 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         let newState = reducer.legacyReducer(
             initialState,
             ToolbarAction(
-                addressBorderPosition: .top,
                 windowUUID: windowUUID,
                 actionType: ToolbarActionType.didLoadToolbars
             )
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions, [])
 
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-        XCTAssertEqual(newState.browserActions.count, 0)
-
-        XCTAssertEqual(newState.borderPosition, .top)
         XCTAssertNil(newState.url)
         XCTAssertNil(newState.searchTerm)
-        XCTAssertNil(newState.lockIconButtonA11yId)
-        XCTAssertNil(newState.lockIconImageName)
+        XCTAssertNil(newState.hasOnlySecureContent)
+        XCTAssertFalse(newState.isWebsiteMode)
         XCTAssertNil(newState.safeListedURLImageName)
         XCTAssertFalse(newState.isEditing)
         XCTAssertFalse(newState.shouldShowKeyboard)
@@ -151,219 +140,20 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertEqual(newState.editingAccessoryAction?.menuElements, expectedMenuElements)
     }
 
-    func test_numberOfTabsChangedAction_withoutNavToolbar_returnsExpectedState() {
-        setupStore(with: initialToolbarState(isShowingNavigationToolbar: false))
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                numberOfTabs: 2,
-                isShowingTopTabs: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.numberOfTabsChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.browserActions.count, 2)
-        XCTAssertEqual(newState.browserActions[0].actionType, .menu)
-        XCTAssertEqual(newState.browserActions[1].actionType, .tabs)
-        XCTAssertEqual(newState.browserActions[1].numberOfTabs, 2)
-    }
-
-    func test_readerModeStateChangedAction_onHomepage_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-    }
-
-    func test_readerModeStateChangedAction_onHomepage_returnsExpectedState_whenSummarizerFeatureOn() {
-        setIsHostedSummarizerFeatureEnabled(enabled: true)
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-    }
-
-    func test_readerModeStateChangedAction_onWebsite_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 2)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .readerMode)
-        XCTAssertEqual(newState.trailingPageActions[0].iconName, StandardImageIdentifiers.Medium.readerView)
-        XCTAssertEqual(newState.trailingPageActions[1].actionType, .reload)
-    }
-
-    func test_readerModeStateChangedAction_onWebsite_returnsExpectedState_whenSummarizeFeatureOn() {
-        setIsHostedSummarizerFeatureEnabled(enabled: true)
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(
-            state: initialState,
-            reducer: reducer
-        )
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                canSummarize: true,
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 2)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .summarizer)
-        XCTAssertEqual(newState.trailingPageActions[0].iconName, StandardImageIdentifiers.Medium.lightning)
-        XCTAssertEqual(newState.trailingPageActions[1].actionType, .reload)
-    }
-
-    func test_readerModeStateChangedAction_onWebsite_returnsExpectedState_whenSummarizeLanguaeExpansionOn() {
-        setIsSummarizerLanguageExpansionEnabled(enabled: true)
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(
-            state: initialState,
-            reducer: reducer
-        )
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                canSummarize: true,
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 2)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .readerModeWithSummarizer)
-        XCTAssertEqual(newState.trailingPageActions[0].iconName, StandardImageIdentifiers.Medium.readerSummarize)
-        XCTAssertEqual(newState.trailingPageActions[1].actionType, .reload)
-    }
-
-    func test_readerModeStateChangedAction_onWebsite_returnsExpectedState_whenSummarizeFeatureOn_readerModeActive() {
-        setIsHostedSummarizerFeatureEnabled(enabled: true)
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(
-            state: initialState,
-            reducer: reducer
-        )
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                canSummarize: true,
-                readerModeState: .active,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 2)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .readerMode)
-        XCTAssertEqual(newState.trailingPageActions[0].iconName, StandardImageIdentifiers.Medium.readerView)
-        XCTAssertEqual(newState.trailingPageActions[1].actionType, .reload)
-    }
-
-    func test_summarizeModeStateChangedAction_onWebsite_returnsExpectedState_whenSummarizeFeatureOn() {
-        setIsHostedSummarizerFeatureEnabled(enabled: true)
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-        let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        // we need this state change in order to populate the AddressBarState
-        // with the reader mode state from the Toolbar action
-        let readerModeStateChange = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                readerModeState: .available,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.readerModeStateChanged
-            )
-        )
-        let newState = reducer.legacyReducer(
-            readerModeStateChange,
-            ToolbarAction(
-                canSummarize: true,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didSummarizeSettingsChange
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 2)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .summarizer)
-        XCTAssertEqual(newState.trailingPageActions[0].iconName, StandardImageIdentifiers.Medium.lightning)
-        XCTAssertEqual(newState.trailingPageActions[1].actionType, .reload)
-    }
-
     func test_websiteLoadingStateDidChangeAction_withLoadingTrue_returnsExpectedState() {
         setupStore()
         let initialState = createSubject()
         let reducer = addressBarReducer()
 
         let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             urlDidChangeState,
-            ToolbarAction(
-                isLoading: true,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.websiteLoadingStateDidChange
-            )
+            ToolbarModernAction.websiteLoadingStateDidChange(isLoading: true),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .stopLoading)
-        XCTAssertEqual(newState.navigationActions.count, 0)
+        XCTAssertTrue(newState.isLoading)
     }
 
     func test_websiteLoadingStateDidChangeAction_withLoadingFalse_returnsExpectedState() {
@@ -372,123 +162,14 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         let reducer = addressBarReducer()
 
         let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             urlDidChangeState,
-            ToolbarAction(
-                isLoading: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.websiteLoadingStateDidChange
-            )
+            ToolbarModernAction.websiteLoadingStateDidChange(isLoading: false),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .reload)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-    }
-
-    func test_websiteLoadingStateDidChangeAction_withouthNavigationToolbar_returnsExcpectedState() {
-        setupStore(with: initialToolbarState(isShowingNavigationToolbar: false))
-
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(state: initialState,
-                                                  isShowingNavigationToolbar: false,
-                                                  reducer: reducer)
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                isLoading: true,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.websiteLoadingStateDidChange
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .stopLoading)
-
-        XCTAssertEqual(newState.navigationActions.count, 2)
-        XCTAssertEqual(newState.navigationActions[0].actionType, .back)
-        XCTAssertEqual(newState.navigationActions[1].actionType, .forward)
-    }
-
-    func test_urlDidChangeAction_withNavigationToolbar_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = loadWebsiteAction(state: initialState, reducer: reducer)
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .reload)
-
-        XCTAssertEqual(newState.browserActions.count, 0)
-    }
-
-    func test_urlDidChangeAction_withoutNavigationToolbar_returnsExpectedState() {
-        setupStore(with: initialToolbarState(isShowingNavigationToolbar: false))
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = loadWebsiteAction(state: initialState, isShowingNavigationToolbar: false, reducer: reducer)
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .reload)
-
-        XCTAssertEqual(newState.browserActions.count, 3)
-        XCTAssertEqual(newState.browserActions[0].actionType, .newTab)
-        XCTAssertEqual(newState.browserActions[1].actionType, .menu)
-        XCTAssertEqual(newState.browserActions[2].actionType, .tabs)
-    }
-
-    func test_backForwardButtonStateChangedAction_withNavigationToolbar_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                canGoBack: true,
-                canGoForward: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.backForwardButtonStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-    }
-
-    func test_backForwardButtonStateChangedAction_withoutNavigationToolbar_returnsExpectedState() {
-        setupStore(with: initialToolbarState(isShowingNavigationToolbar: false))
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let urlDidChangeState = loadWebsiteAction(state: initialState, isShowingNavigationToolbar: false, reducer: reducer)
-        let newState = reducer.legacyReducer(
-            urlDidChangeState,
-            ToolbarAction(
-                canGoBack: true,
-                canGoForward: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.backForwardButtonStateChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 2)
-        XCTAssertEqual(newState.navigationActions[0].actionType, .back)
-        XCTAssertEqual(newState.navigationActions[0].isEnabled, true)
-        XCTAssertEqual(newState.navigationActions[1].actionType, .forward)
-        XCTAssertEqual(newState.navigationActions[1].isEnabled, false)
+        XCTAssertFalse(newState.isLoading)
     }
 
     /// urlDidChange with `.active` config overrides existing Redux state.
@@ -584,128 +265,23 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertNil(newState.translationConfiguration?.translatedToLanguage)
     }
 
-    func test_traitCollectionDidChangedAction_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        // iPhone in landscape
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                isShowingNavigationToolbar: false,
-                isShowingTopTabs: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.traitCollectionDidChange
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 2)
-        XCTAssertEqual(newState.navigationActions[0].actionType, .back)
-        XCTAssertEqual(newState.navigationActions[1].actionType, .forward)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-
-        XCTAssertEqual(newState.browserActions.count, 2)
-        XCTAssertEqual(newState.browserActions[0].actionType, .menu)
-        XCTAssertEqual(newState.browserActions[1].actionType, .tabs)
-
-        XCTAssertEqual(newState.searchTerm, nil)
-    }
-
-    func test_showMenuWarningBadgeAction_withoutNavToolbar_returnsExpectedState() {
-        setupStore(with: initialToolbarState(isShowingNavigationToolbar: false))
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                showMenuWarningBadge: true,
-                isShowingNavigationToolbar: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.showMenuWarningBadge
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 2)
-        XCTAssertEqual(newState.navigationActions[0].actionType, .back)
-        XCTAssertEqual(newState.navigationActions[1].actionType, .forward)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-
-        XCTAssertEqual(newState.browserActions.count, 2)
-        XCTAssertEqual(newState.browserActions[0].actionType, .menu)
-        XCTAssertNotNil(newState.browserActions[0].badgeImageName)
-        XCTAssertNotNil(newState.browserActions[0].maskImageName)
-        XCTAssertEqual(newState.browserActions[1].actionType, .tabs)
-
-        XCTAssertEqual(newState.searchTerm, nil)
-    }
-
-    func test_borderPositionChangedAction_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                addressBorderPosition: .bottom,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.borderPositionChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.borderPosition, .bottom)
-    }
-
-    func test_toolbarPositionChangedAction_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                toolbarPosition: .bottom,
-                addressBorderPosition: .top,
-                displayNavBorder: false,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.toolbarPositionChanged
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.borderPosition, .top)
-    }
-
-    func test_didPasteSearchTermAction_returnsExpectedState() {
+    func test_searchTermDidSetAction_returnsExpectedState() {
         setupStore()
         let initialState = createSubject()
         let reducer = addressBarReducer()
         let searchTerm = "mozilla"
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                searchTerm: searchTerm,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didPasteSearchTerm
-            )
+            ToolbarModernAction.searchTermDidSet(searchTerm: searchTerm),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-        XCTAssertEqual(newState.browserActions.count, 1)
-        XCTAssertEqual(newState.browserActions[0].actionType, .cancelEdit)
 
         XCTAssertEqual(newState.searchTerm, searchTerm)
         XCTAssertTrue(newState.isEditing)
+        XCTAssertTrue(newState.shouldShowKeyboard)
         XCTAssertFalse(newState.shouldSelectSearchTerm)
         XCTAssertFalse(newState.didStartTyping)
         XCTAssertFalse(newState.isEmptySearch)
@@ -726,11 +302,6 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-        XCTAssertEqual(newState.browserActions.count, 1)
-        XCTAssertEqual(newState.browserActions[0].actionType, .cancelEdit)
 
         XCTAssertEqual(newState.searchTerm, nil)
         XCTAssertTrue(newState.isEditing)
@@ -756,11 +327,6 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-        XCTAssertEqual(newState.browserActions.count, 1)
-        XCTAssertEqual(newState.browserActions[0].actionType, .cancelEdit)
 
         XCTAssertEqual(newState.searchTerm, nil)
         XCTAssertTrue(newState.isEditing)
@@ -775,21 +341,57 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         let initialState = createSubject()
         let reducer = addressBarReducer()
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                lockIconButtonA11yId: "test_lock_icon_a11y_id",
-                lockIconImageName: "test_lock_icon_image",
-                lockIconNeedsTheming: true,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.lockIconChanged
-            )
+            ToolbarModernAction.lockIconChanged(hasOnlySecureContent: true, isWebsiteMode: true),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.lockIconButtonA11yId, "test_lock_icon_a11y_id")
-        XCTAssertEqual(newState.lockIconImageName, "test_lock_icon_image")
-        XCTAssertEqual(newState.lockIconNeedsTheming, true)
+        XCTAssertEqual(newState.hasOnlySecureContent, true)
+        XCTAssertTrue(newState.isWebsiteMode)
+    }
+
+    func test_urlDidChangeAction_withLockIconInputs_returnsExpectedState() {
+        setupStore()
+        let initialState = createSubject()
+        let reducer = addressBarReducer()
+
+        let newState = reducer.legacyReducer(
+            initialState,
+            ToolbarAction(
+                url: URL(string: "http://mozilla.com"),
+                hasOnlySecureContent: false,
+                isWebsiteMode: true,
+                windowUUID: windowUUID,
+                actionType: ToolbarActionType.urlDidChange
+            )
+        )
+
+        XCTAssertEqual(newState.hasOnlySecureContent, false)
+        XCTAssertTrue(newState.isWebsiteMode)
+    }
+
+    func test_urlDidChangeAction_withoutLockIconInputs_keepsPreviousValues() {
+        setupStore()
+        let reducer = addressBarReducer()
+        let secureState = reducer.modernReducer(
+            createSubject(),
+            ToolbarModernAction.lockIconChanged(hasOnlySecureContent: true, isWebsiteMode: true),
+            windowUUID
+        )
+
+        let newState = reducer.legacyReducer(
+            secureState,
+            ToolbarAction(
+                url: URL(string: "http://mozilla.com"),
+                windowUUID: windowUUID,
+                actionType: ToolbarActionType.urlDidChange
+            )
+        )
+
+        XCTAssertEqual(newState.hasOnlySecureContent, true)
+        XCTAssertTrue(newState.isWebsiteMode)
     }
 
     func test_userDidScrollAction_returnsExpectedState() {
@@ -872,69 +474,19 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertEqual(newState.isAddressBarMinimized, true)
     }
 
-    func test_cancelEditOnHomepageAction_withURL_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-        let didChangeURLAction = ToolbarAction(url: URL(string: "https://mozilla.com")!,
-                                               windowUUID: windowUUID,
-                                               actionType: ToolbarActionType.urlDidChange
-        )
-
-        let stateWithURL = reducer.legacyReducer(initialState, didChangeURLAction)
-
-        let newState = reducer.legacyReducer(
-            stateWithURL,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.cancelEditOnHomepage
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertFalse(newState.shouldShowKeyboard)
-        XCTAssertEqual(newState.isEditing, initialState.isEditing)
-    }
-
-    func test_cancelEditOnHomepageAction_withNoURL_returnsExpectedState() {
-        setupStore()
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.cancelEditOnHomepage
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertFalse(newState.isEditing)
-        XCTAssertFalse(newState.shouldShowKeyboard)
-    }
-
     func test_cancelEditAction_withWebsite_returnsExpectedState() {
         setupStore()
         let initialState = createSubject()
         let reducer = addressBarReducer()
 
         let urlDidChangeState = loadWebsiteAction(state: initialState, reducer: reducer)
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             urlDidChangeState,
-            ToolbarAction(
-                searchTerm: nil,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.cancelEdit
-            )
+            ToolbarModernAction.cancelEdit(url: nil),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 1)
-        XCTAssertEqual(newState.trailingPageActions[0].actionType, .reload)
-        XCTAssertEqual(newState.browserActions.count, 0)
 
         XCTAssertEqual(newState.searchTerm, nil)
         XCTAssertFalse(newState.isEditing)
@@ -944,34 +496,22 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertFalse(newState.isEmptySearch)
     }
 
-    func test_didSetTextInLocationViewAction_returnsExpectedState() {
+    func test_cancelEditAction_withURL_restoresURL() {
         setupStore()
         let initialState = createSubject()
         let reducer = addressBarReducer()
-        let searchTerm = "mozilla"
+        let url = URL(string: "https://www.mozilla.org")!
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                searchTerm: searchTerm,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didSetTextInLocationView
-            )
+            ToolbarModernAction.cancelEdit(url: url),
+            windowUUID
         )
 
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.navigationActions.count, 0)
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-        XCTAssertEqual(newState.browserActions.count, 1)
-        XCTAssertEqual(newState.browserActions[0].actionType, .cancelEdit)
-
-        XCTAssertEqual(newState.searchTerm, searchTerm)
-        XCTAssertTrue(newState.isEditing)
-        XCTAssertTrue(newState.shouldShowKeyboard)
-        XCTAssertFalse(newState.shouldSelectSearchTerm)
-        XCTAssertFalse(newState.didStartTyping)
+        XCTAssertEqual(newState.url, url)
+        XCTAssertFalse(newState.isEditing)
         XCTAssertFalse(newState.isEmptySearch)
-}
+    }
 
     func test_keyboardRequestChangeAction_whenHiding_returnsExpectedState() {
         setupStore()
@@ -1007,12 +547,12 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertTrue(newState.shouldShowKeyboard)
     }
 
-    /// Regression test for FXIOS-16741: scrolling the homepage while still editing hides the
-    /// keyboard (`cancelEditOnHomepage`) but must not permanently leave `shouldShowKeyboard` at
+    /// Regression test for FXIOS-16741: hiding the keyboard while still editing must not
+    /// permanently leave `shouldShowKeyboard` at
     /// `false`, once the keyboard genuinely finishes presenting again while still editing
     /// (`BrowserViewController.keyboardHelper(_:keyboardDidShowWithState:)` dispatches
     /// `didKeyboardRequestChange(shouldShow: true)`), it must be restored.
-    func test_cancelEditOnHomepageThenKeyboardDidShow_restoresShouldShowKeyboard() {
+    func test_keyboardHiddenWhileEditingThenKeyboardDidShow_restoresShouldShowKeyboard() {
         setupStore()
         let initialState = createSubject()
         let reducer = addressBarReducer()
@@ -1029,12 +569,10 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertTrue(editingState.isEditing)
         XCTAssertTrue(editingState.shouldShowKeyboard)
 
-        let scrolledState = reducer.legacyReducer(
+        let scrolledState = reducer.modernReducer(
             editingState,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.cancelEditOnHomepage
-            )
+            ToolbarModernAction.didKeyboardRequestChange(shouldShow: false),
+            windowUUID
         )
         XCTAssertTrue(scrolledState.isEditing)
         XCTAssertFalse(scrolledState.shouldShowKeyboard)
@@ -1049,85 +587,54 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
         XCTAssertTrue(resumedState.shouldShowKeyboard)
     }
 
-    func test_clearSearchAction_returnsExpectedState() {
-        let initialState = createSubject()
+    func test_searchTermDidClearAction_returnsExpectedState() {
+        let initialState = createSubject().copy(searchTerm: "text").copy(isEmptySearch: false)
         let reducer = addressBarReducer()
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.clearSearch
-            )
+            ToolbarModernAction.searchTermDidClear,
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-
+        XCTAssertNil(newState.searchTerm)
         XCTAssertTrue(newState.isEditing)
         XCTAssertTrue(newState.isEmptySearch)
     }
 
-    func test_didDeleteSearchTermAction_returnsExpectedState() {
+    func test_searchTermDidChangeAction_whenEmpty_returnsExpectedState() {
         let initialState = createSubject()
         let reducer = addressBarReducer()
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didDeleteSearchTerm
-            )
+            ToolbarModernAction.searchTermDidChange(isEmpty: true),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
-
         XCTAssertTrue(newState.isEditing)
         XCTAssertTrue(newState.didStartTyping)
         XCTAssertTrue(newState.isEmptySearch)
         XCTAssertFalse(newState.shouldSelectSearchTerm)
     }
 
-    func test_didEnterSearchTermAction_returnsExpectedState() {
+    func test_searchTermDidChangeAction_whenNotEmpty_returnsExpectedState() {
         let initialState = createSubject()
         let reducer = addressBarReducer()
 
-        let newState = reducer.legacyReducer(
+        let newState = reducer.modernReducer(
             initialState,
-            ToolbarAction(
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didEnterSearchTerm
-            )
+            ToolbarModernAction.searchTermDidChange(isEmpty: false),
+            windowUUID
         )
 
         XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.trailingPageActions.count, 0)
         XCTAssertTrue(newState.isEditing)
         XCTAssertTrue(newState.didStartTyping)
         XCTAssertFalse(newState.isEmptySearch)
         XCTAssertFalse(newState.shouldSelectSearchTerm)
-    }
-
-    func test_didSetSearchTermAction_returnsExpectedState() {
-        let initialState = createSubject()
-        let reducer = addressBarReducer()
-        let searchTerm = "Search Term"
-
-        let newState = reducer.legacyReducer(
-            initialState,
-            ToolbarAction(
-                searchTerm: searchTerm,
-                windowUUID: windowUUID,
-                actionType: ToolbarActionType.didSetSearchTerm
-            )
-        )
-
-        XCTAssertEqual(newState.windowUUID, windowUUID)
-        XCTAssertEqual(newState.searchTerm, searchTerm)
-        XCTAssertFalse(newState.didStartTyping)
     }
 
     func test_didStartTypingAction_returnsExpectedState() {
@@ -1168,7 +675,8 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
                 isShowingNavigationToolbar: isShowingNavigationToolbar,
                 canGoBack: true,
                 canGoForward: false,
-                lockIconImageName: StandardImageIdentifiers.Small.shieldCheckmarkFill,
+                hasOnlySecureContent: true,
+                isWebsiteMode: true,
                 safeListedURLImageName: nil,
                 windowUUID: windowUUID,
                 actionType: ToolbarActionType.urlDidChange
@@ -1177,70 +685,21 @@ final class AddressBarStateTests: XCTestCase, StoreTestUtility {
     }
 
     private func setIsHostedSummarizerFeatureEnabled(enabled: Bool) {
-        FxNimbus.shared.features.hostedSummarizerFeature.with { _, _ in
+        FxNimbus.shared.features.hostedSummarizerFeature.with { _ in
             return HostedSummarizerFeature(enabled: enabled, toolbarEntrypoint: enabled)
         }
     }
 
     private func setIsSummarizerLanguageExpansionEnabled(enabled: Bool) {
-        FxNimbus.shared.features.summarizerLanguageExpansionFeature.with { _, _ in
+        FxNimbus.shared.features.summarizerLanguageExpansionFeature.with { _ in
             return SummarizerLanguageExpansionFeature(enabled: enabled)
         }
     }
 
     private func setTranslationsFeatureEnabled(enabled: Bool) {
-        FxNimbus.shared.features.translationsFeature.with { _, _ in
+        FxNimbus.shared.features.translationsFeature.with { _ in
             return TranslationsFeature(enabled: enabled)
         }
-    }
-
-    // MARK: Helper
-    func setupAppState(with initialToolbarState: ToolbarState) -> AppState {
-        return AppState(
-            presentedComponents: PresentedComponentsState(
-                components: [
-                    .browserViewController(
-                        BrowserViewControllerState(
-                            windowUUID: windowUUID
-                        )
-                    ),
-                    .toolbar(initialToolbarState)
-                ]
-            )
-        )
-    }
-
-    func setupStore(with initialToolbarState: ToolbarState) {
-        StoreTestUtilityHelper.setupStore(
-            with: setupAppState(with: initialToolbarState),
-            middlewares: [ToolbarMiddleware().toolbarProvider]
-        )
-    }
-
-    func initialToolbarState(isShowingNavigationToolbar: Bool) -> ToolbarState {
-        let toolbarState = ToolbarState(windowUUID: windowUUID)
-        return ToolbarState(
-            windowUUID: windowUUID,
-            toolbarPosition: toolbarState.toolbarPosition,
-            toolbarLayout: toolbarState.toolbarLayout,
-            tabTrayButtonStyle: toolbarState.tabTrayButtonStyle,
-            isPrivateMode: toolbarState.isPrivateMode,
-            addressToolbar: toolbarState.addressToolbar,
-            navigationToolbar: toolbarState.navigationToolbar,
-            isShowingNavigationToolbar: isShowingNavigationToolbar,
-            isShowingTopTabs: toolbarState.isShowingTopTabs,
-            canGoBack: toolbarState.canGoBack,
-            canGoForward: toolbarState.canGoForward,
-            numberOfTabs: toolbarState.numberOfTabs,
-            showMenuWarningBadge: toolbarState.showMenuWarningBadge,
-            canShowNavigationHint: toolbarState.canShowNavigationHint,
-            shouldAnimate: toolbarState.shouldAnimate,
-            isTranslucent: toolbarState.isTranslucent,
-            isTranslationsEnabled: toolbarState.isTranslationsEnabled,
-            previousTabScreenshot: toolbarState.previousTabScreenshot,
-            nextTabScreenshot: toolbarState.nextTabScreenshot,
-            isAddressBarMinimized: toolbarState.isAddressBarMinimized,
-            isAccessoryViewVisible: toolbarState.isAccessoryViewVisible)
     }
 
     // MARK: StoreTestUtility

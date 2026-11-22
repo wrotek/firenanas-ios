@@ -123,6 +123,7 @@ final class CreditCardInputViewModel: ObservableObject, @unchecked Sendable {
     @Published var numberIsValid = true
     @Published var showExpirationError = false
     @Published var nameOnCard = ""
+    @Published var isEditing = false
 
     @Published var expirationDate = "" {
         didSet {
@@ -292,8 +293,7 @@ final class CreditCardInputViewModel: ObservableObject, @unchecked Sendable {
     public func setupViewValues() {
         guard let creditCard = creditCard else { return }
         nameOnCard = creditCard.ccName
-        cardNumber = autofill.decryptCreditCardNumber(
-            encryptedCCNum: creditCard.ccNumberEnc) ?? ""
+        cardNumber = creditCard.ccNumber
         let month = creditCard.ccExpMonth
         isRightBarButtonEnabled = initialStateToEnableTopRightButton()
         let formattedMonth = month < 10 ? String(format: "%02d", month) : String(month)

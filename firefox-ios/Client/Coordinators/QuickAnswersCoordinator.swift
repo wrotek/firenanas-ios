@@ -8,13 +8,21 @@ import Common
 import Shared
 import UIKit
 
+enum QuickAnswersReturnPillDismissReason: String {
+    case swipe
+    case newSession = "new_session"
+}
+
 final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHandler {
     private weak var parentCoordinatorDelegate: ParentCoordinatorDelegate?
     private let prefs: Prefs
+    private let sessionStorage: QuickAnswersSessionStorage
     private let windowUUID: WindowUUID
     private let themeManager: ThemeManager
     private let transitionType: QuickAnswersTransitionType
+    private let featureFlagsProvider: FeatureFlagProviding
     private let onNavigate: (QuickAnswersNavigationType) -> Void
+    private let onPark: () -> Void
     private var shouldAnimateTransition: Bool {
         return !UIAccessibility.isReduceMotionEnabled
     }
@@ -24,18 +32,24 @@ final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHand
     init(
         parentCoordinatorDelegate: ParentCoordinatorDelegate?,
         prefs: Prefs,
+        sessionStorage: QuickAnswersSessionStorage,
         windowUUID: WindowUUID,
         themeManager: ThemeManager,
         router: Router,
         transitionType: QuickAnswersTransitionType,
+        featureFlagsProvider: FeatureFlagProviding = AppContainer.shared.resolve(),
         onNavigate: @escaping (QuickAnswersNavigationType) -> Void,
+        onPark: @escaping () -> Void
     ) {
         self.parentCoordinatorDelegate = parentCoordinatorDelegate
         self.prefs = prefs
+        self.sessionStorage = sessionStorage
         self.windowUUID = windowUUID
         self.themeManager = themeManager
         self.transitionType = transitionType
+        self.featureFlagsProvider = featureFlagsProvider
         self.onNavigate = onNavigate
+        self.onPark = onPark
         super.init(router: router)
     }
 
@@ -44,14 +58,18 @@ final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHand
             navigationHandler: self,
             transitionType: transitionType,
             prefs: prefs,
+            sessionStorage: sessionStorage,
             windowUUID: windowUUID,
             themeManager: themeManager,
             telemetry: DefaultQuickAnswersTelemetry(),
-            configFetcher: RemoteQuickAnswersConfigFetcher(model: resolvedModel()),
+            configFetcher: RemoteQuickAnswersConfigFetcher(feature: resolvedFeature()),
             learnMoreURL: Self.learnMoreURL,
             stringsConfiguration: makeStringsConfiguration()
         )
-        router.present(controller, animated: shouldAnimateTransition)
+        let navigationController = UINavigationController(rootViewController: controller)
+        navigationController.modalPresentationStyle = controller.modalPresentationStyle
+        navigationController.transitioningDelegate = controller.transitioningDelegate
+        router.present(navigationController, animated: shouldAnimateTransition)
     }
 
     private func makeStringsConfiguration() -> QuickAnswersViewConfiguration {
@@ -63,12 +81,28 @@ final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHand
                 learnMore: .QuickAnswers.OptIn.LearnMore,
                 continueButton: .QuickAnswers.OptIn.ContinueButton
             ),
+            optInRedesign: .init(
+                title: .QuickAnswers.OptInRedesign.Title,
+                description: .QuickAnswers.OptInRedesign.Description,
+                nothingGetsSavedTitle: .QuickAnswers.OptInRedesign.NothingGetsSavedTitle,
+                nothingGetsSavedDescription: .QuickAnswers.OptInRedesign.NothingGetsSavedDescription,
+                privateByDesignTitle: .QuickAnswers.OptInRedesign.PrivateByDesignTitle,
+                privateByDesignDescription: .QuickAnswers.OptInRedesign.PrivateByDesignDescription,
+                noTrainingTitle: .QuickAnswers.OptInRedesign.NoTrainingTitle,
+                noTrainingDescription: .QuickAnswers.OptInRedesign.NoTrainingDescription,
+                learnMore: .QuickAnswers.LearnMore,
+                continueButton: .QuickAnswers.OptIn.ContinueButton
+            ),
             contentView: .init(
-                placeholder: .QuickAnswers.ContentView.Placeholder,
+                placeholder: .QuickAnswers.ContentView.Listening,
+                followUpPlaceholder: .QuickAnswers.ContentView.ListeningFollowUp,
+                followUpButton: .QuickAnswers.ContentView.FollowUpButton,
+                newQuestionButton: .QuickAnswers.ContentView.NewQuestionButton,
                 answering: .QuickAnswers.ContentView.Answering,
                 footerFormat: .QuickAnswers.ContentView.FooterFormat,
                 sources: .QuickAnswers.ContentView.Sources,
-                aboutYourPrivacy: .QuickAnswers.ContentView.AboutYourPrivacy
+                aboutYourPrivacy: .QuickAnswers.ContentView.AboutYourPrivacy,
+                answerHeader: .QuickAnswers.ContentView.ResultHeader
             ),
             privacyBanner: .init(
                 title: .QuickAnswers.PrivacyBanner.Title,
@@ -94,6 +128,15 @@ final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHand
         )
     }
 
+    func resolvedFeature() -> QuickAnswersKit.QuickAnswersFeature {
+        return QuickAnswersKit.QuickAnswersFeature(
+            model: resolvedModel(),
+            isOptInRedesignEnabled: featureFlagsProvider.isEnabled(.quickAnswersOptInRedesign),
+            isFollowUpEnabled: featureFlagsProvider.isEnabled(.quickAnswersFollowUp),
+            isReturnToAnswerEnabled: featureFlagsProvider.isEnabled(.quickAnswersReturnToAnswer)
+        )
+    }
+
     /// The model backing Quick Answers: the debug override set from the hidden settings when
     /// present, the Nimbus configured one otherwise.
     func resolvedModel() -> QuickAnswersKit.QuickAnswersModel {
@@ -116,6 +159,13 @@ final class QuickAnswersCoordinator: BaseCoordinator, QuickAnswersNavigationHand
         if let navigationType {
             onNavigate(navigationType)
         }
+        router.dismiss(animated: shouldAnimateTransition)
+        parentCoordinatorDelegate?.didFinish(from: self)
+    }
+
+    func parkQuickAnswers(with navigationType: QuickAnswersNavigationType) {
+        onNavigate(navigationType)
+        onPark()
         router.dismiss(animated: shouldAnimateTransition)
         parentCoordinatorDelegate?.didFinish(from: self)
     }

@@ -549,6 +549,16 @@ final class SettingsCoordinatorTests: XCTestCase {
         XCTAssertTrue(mockRouter.pushedViewController is ContentBlockerSettingViewController)
     }
 
+    func testPrivacySettingsDelegate_pushedVPN() {
+        guard #available(iOS 27.2, *) else { return }
+        let subject = createSubject()
+
+        subject.pressedVPN()
+
+        XCTAssertEqual(mockRouter.pushCalled, 1)
+        XCTAssertTrue(mockRouter.pushedViewController is VPNSettingsViewController)
+    }
+
     func testPrivacySettingsDelegate_handlePasswordRoute() {
         let subject = createSubject()
         subject.settingsViewController = mockSettingsVC
@@ -696,7 +706,7 @@ final class SettingsCoordinatorTests: XCTestCase {
     }
 
     private func setLanguagePickerEnabled(_ enabled: Bool) {
-        FxNimbus.shared.features.translationsFeature.with { _, _ in
+        FxNimbus.shared.features.translationsFeature.with { _ in
             TranslationsFeature(languagePickerEnabled: enabled)
         }
     }

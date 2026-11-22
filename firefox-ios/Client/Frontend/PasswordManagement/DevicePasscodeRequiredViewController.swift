@@ -13,7 +13,7 @@ enum ParentControllerType {
 }
 
 class DevicePasscodeRequiredViewController: SettingsViewController {
-    private struct UX {
+    private enum UX {
         static let maxLabelLines = 0
         static let standardSpacing: CGFloat = 20
     }
@@ -88,7 +88,7 @@ class DevicePasscodeRequiredViewController: SettingsViewController {
     func learnMoreButtonTapped(_ sender: UIButton) {
         let viewController = SettingsContentViewController(
             windowUUID: windowUUID,
-            shouldUsePrivateOverride: true,
+            shouldUsePrivateOverride: shouldUsePrivateOverride,
             shouldBeInPrivateTheme: false
         )
         viewController.url = SupportUtils.URLForTopic("manage-saved-passwords-firefox-ios")

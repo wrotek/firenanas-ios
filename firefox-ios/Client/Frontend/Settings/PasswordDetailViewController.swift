@@ -9,8 +9,9 @@ import Common
 import struct MozillaAppServices.LoginEntry
 
 class PasswordDetailViewController: SensitiveViewController,
+                                    FeatureFlaggable,
                                     Themeable {
-    private struct UX {
+    private enum UX {
         static let horizontalMargin: CGFloat = 14
     }
 
@@ -33,6 +34,10 @@ class PasswordDetailViewController: SensitiveViewController,
 
     var shouldUsePrivateOverride: Bool { return true }
     var shouldBeInPrivateTheme: Bool { return false }
+
+    private var usesUpdatedSyncStrings: Bool {
+        featureFlagsProvider.isEnabled(.syncStringUpdates)
+    }
 
     private var isEditingFieldData = false {
         didSet {
@@ -405,15 +410,16 @@ extension PasswordDetailViewController {
         viewModel.profile.hasSyncedLogins()
             .uponQueue(.main) { yes in
                 // FXIOS-13228 It should be safe to assumeIsolated here because of `.main` queue above
-                MainActor.assumeIsolated {
-                    self.deleteAlert = UIAlertController.deleteLoginAlertWithDeleteCallback({ [unowned self] _ in
+                MainActor.assumeIsolated { [unowned self] in
+                    self.deleteAlert = UIAlertController.deleteLoginAlertWithDeleteCallback({ _ in
                         self.sendLoginsDeletedTelemetry()
                         self.viewModel.profile.logins.deleteLogin(id: self.viewModel.login.id) { _ in
                             DispatchQueue.main.async { [weak self] in
                                 _ = self?.navigationController?.popViewController(animated: true)
                             }
                         }
-                    }, hasSyncedLogins: yes.successValue ?? true)
+                    }, hasSyncedLogins: yes.successValue ?? true,
+                       usesUpdatedSyncStrings: self.usesUpdatedSyncStrings)
 
                     self.present(self.deleteAlert!, animated: true, completion: nil)
                 }

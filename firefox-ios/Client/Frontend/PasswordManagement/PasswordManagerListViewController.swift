@@ -9,8 +9,9 @@ import Common
 import struct MozillaAppServices.LoginEntry
 
 class PasswordManagerListViewController: SensitiveViewController,
+                                         FeatureFlaggable,
                                          Themeable {
-    private struct UX {
+    private enum UX {
         static let separatorInset: CGFloat = 20
         static let selectAllButtonMargin: CGFloat = 16
     }
@@ -32,6 +33,10 @@ class PasswordManagerListViewController: SensitiveViewController,
 
     var shouldUsePrivateOverride: Bool { return true }
     var shouldBeInPrivateTheme: Bool { return false }
+
+    private var usesUpdatedSyncStrings: Bool {
+        featureFlagsProvider.isEnabled(.syncStringUpdates)
+    }
 
     private func currentTheme() -> Theme {
         return themeManager.resolveTheme(for: windowUUID,
@@ -312,8 +317,10 @@ extension PasswordManagerListViewController: UISearchControllerDelegate {
 // MARK: - Selectors
 private extension PasswordManagerListViewController {
     func loadLogins(_ query: String? = nil) {
-        loadingView.isHidden = false
-        loadingView.applyTheme(theme: currentTheme())
+        if let query, !query.isEmpty {
+            loadingView.isHidden = false
+            loadingView.applyTheme(theme: currentTheme())
+        }
         viewModel.loadLogins(query, loginDataSource: self.loginDataSource)
     }
 
@@ -360,8 +367,8 @@ private extension PasswordManagerListViewController {
         viewModel.profile.hasSyncedLogins()
             .uponQueue(.main) { yes in
                 // FXIOS-13228 It should be safe to assumeIsolated here because of `.main` queue above
-                MainActor.assumeIsolated {
-                    self.deleteAlert = UIAlertController.deleteLoginAlertWithDeleteCallback({ [unowned self] _ in
+                MainActor.assumeIsolated { [unowned self] in
+                    self.deleteAlert = UIAlertController.deleteLoginAlertWithDeleteCallback({ _ in
                         // Delete here
                         let guidsToDelete = self.tableView.allLoginIndexPaths.compactMap { index in
                             if let loginRecord = self.viewModel.loginAtIndexPath(index),
@@ -378,7 +385,8 @@ private extension PasswordManagerListViewController {
                                 self?.sendLoginsDeletedTelemetry()
                             }
                         }
-                    }, hasSyncedLogins: yes.successValue ?? true)
+                    }, hasSyncedLogins: yes.successValue ?? true,
+                       usesUpdatedSyncStrings: self.usesUpdatedSyncStrings)
 
                     self.present(self.deleteAlert!, animated: true, completion: nil)
                 }

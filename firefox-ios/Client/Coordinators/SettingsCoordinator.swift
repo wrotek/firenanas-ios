@@ -367,6 +367,12 @@ final class SettingsCoordinator: BaseCoordinator,
         router.push(viewController)
     }
 
+    func pressedVPN() {
+        guard #available(iOS 27.2, *) else { return }
+        let viewController = VPNSettingsViewController(windowUUID: windowUUID)
+        router.push(viewController)
+    }
+
     func pressedContentBlocker() {
         let viewController = ContentBlockerSettingViewController(windowUUID: windowUUID, prefs: profile.prefs)
         viewController.settingsDelegate = self
@@ -595,7 +601,7 @@ final class SettingsCoordinator: BaseCoordinator,
         let viewModel = WallpaperSettingsViewModel(
             wallpaperManager: wallpaperManager,
             tabManager: tabManager,
-            theme: themeManager.getCurrentTheme(for: windowUUID),
+            theme: themeManager.resolveTheme(for: windowUUID, privateOverride: false),
             windowUUID: windowUUID
         )
         let viewController = WallpaperSettingsViewController(viewModel: viewModel, windowUUID: windowUUID)

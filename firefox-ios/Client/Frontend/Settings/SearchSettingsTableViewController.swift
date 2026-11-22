@@ -18,7 +18,7 @@ protocol SearchEnginePickerDelegate: AnyObject {
 final class SearchSettingsTableViewController: ThemedTableViewController,
                                                FeatureFlaggable,
                                                UserFeaturePreferenceProvider {
-    private struct UX {
+    private enum UX {
         static let imageViewCornerRadius: CGFloat = 4
         static let textLabelMinimumScaleFactor: CGFloat = 0.5
         static let textLabelLinesLimit = 0
@@ -587,7 +587,7 @@ final class SearchSettingsTableViewController: ThemedTableViewController,
             guard indexPath.item == FirefoxSuggestItem.suggestionLearnMore.rawValue else { return nil }
             let viewController = SettingsContentViewController(
                 windowUUID: windowUUID,
-                shouldUsePrivateOverride: true,
+                shouldUsePrivateOverride: shouldUsePrivateOverride,
                 shouldBeInPrivateTheme: false
             )
             viewController.url = SupportUtils.URLForTopic("search-suggestions-firefox")

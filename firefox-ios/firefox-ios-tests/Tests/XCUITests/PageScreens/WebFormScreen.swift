@@ -9,6 +9,10 @@ final class WebFormScreen {
     private let app: XCUIApplication
     private let webForm: WebFormSelectorsSet
 
+    private var usernameField: XCUIElement {
+        app.webViews.textFields.element(boundBy: 0)
+    }
+
     init(app: XCUIApplication, webForm: WebFormSelectorsSet = WebFormSelectors()) {
         self.app = app
         self.webForm = webForm
@@ -20,7 +24,6 @@ final class WebFormScreen {
     }
 
     func fillLoginForm(username: String, password: String) {
-        let usernameField = app.webViews.textFields.element(boundBy: 0)
         let passwordField = app.webViews.secureTextFields.element(boundBy: 0)
 
         BaseTestCase().mozWaitForElementToExist(usernameField)
@@ -31,12 +34,11 @@ final class WebFormScreen {
     }
 
     func waitForUsernameField() {
-        let usernameField = app.webViews.textFields.element(boundBy: 0)
         BaseTestCase().mozWaitForElementToExist(usernameField)
     }
 
     func tapUsernameField() {
-        app.webViews.textFields.element(boundBy: 0).waitAndTap()
+        usernameField.waitAndTap()
     }
 
     /// The "Use saved password" pill is missing from the accessibility tree on iOS 26, so when it can't be
@@ -45,10 +47,6 @@ final class WebFormScreen {
         let savedPasswordButton = webForm.USE_SAVED_PASSWORD_BUTTON.element(in: app)
         if savedPasswordButton.mozWaitForElementToExist(timeout: TIMEOUT_PICKER_PROBE, failOnTimeout: false) {
             savedPasswordButton.waitAndTap()
-            return
-        }
-        if BaseTestCase().iPad() {
-            tapUseSavedPasswordPillOnIPad()
             return
         }
         let nextButton = webForm.KEYBOARD_NEXT_BUTTON.element(in: app)
@@ -61,27 +59,27 @@ final class WebFormScreen {
         app.coordinate(withNormalizedOffset: .zero).withOffset(pillCenter).tap()
     }
 
-    /// iPad has no Next and Done on the accessory bar, so the pill is trailing-aligned and sits right above
-    /// the system shortcut bar; its Previous button lies horizontally within the pill.
-    private func tapUseSavedPasswordPillOnIPad() {
-        let pillOffsetAboveShortcutBar: CGFloat = 32
-        let previousButton = webForm.IPAD_ASSISTANT_PREVIOUS_BUTTON.element(in: app)
-        BaseTestCase().mozWaitForElementToExist(previousButton)
-        let pillPoint = CGVector(
-            dx: previousButton.frame.midX,
-            dy: previousButton.frame.minY - pillOffsetAboveShortcutBar
-        )
-        app.coordinate(withNormalizedOffset: .zero).withOffset(pillPoint).tap()
-    }
-
     func closeSavedLoginsSheet() {
         let closeButton = webForm.SAVED_LOGINS_SHEET_CLOSE_BUTTON.element(in: app)
         closeButton.waitAndTap()
         BaseTestCase().mozWaitForElementToNotExist(closeButton)
     }
 
+    func getUsernameField() -> XCUIElement {
+        return usernameField
+    }
+
+    func assertUsernameFieldValue(_ expected: String, timeout: TimeInterval = TIMEOUT) {
+        BaseTestCase().mozWaitForElementToExist(usernameField, timeout: timeout)
+        let predicate = NSPredicate(format: "value == %@", expected)
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: usernameField)
+        guard XCTWaiter().wait(for: [expectation], timeout: timeout) == .completed else {
+            XCTFail("Expected the username field to show '\(expected)', found '\(usernameField.value as? String ?? "nil")'")
+            return
+        }
+    }
+
     func assertUsernameFieldIsEmpty() {
-        let usernameField = app.webViews.textFields.element(boundBy: 0)
         BaseTestCase().mozWaitForElementToExist(usernameField)
         let value = usernameField.value as? String ?? ""
         XCTAssertTrue(value.isEmpty, "The username should not be autofilled, found: \(value)")
