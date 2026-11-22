@@ -449,7 +449,6 @@ final class AddressToolbarContainer: UIView,
         if !showsSearch, separateSearchField.isFirstResponder { separateSearchField.resignFirstResponder() }
         separateSearchField.isHidden = !showsSearch
         searchFieldWidth?.constant = width
-        toolbarTrailingConstraint?.constant = showsSearch ? -(width + UX.toolbarHorizontalPadding) : 0
         super.layoutSubviews()
         guard #available(iOS 26.0, *) else { return }
 
@@ -568,14 +567,10 @@ final class AddressToolbarContainer: UIView,
 
         setupToolbarConstraints(isBottomSearchBar: isBottomSearchBar)
         setupSkeletonAddressBarsLayout(isBottomSearchBar: isBottomSearchBar)
-        addSubview(separateSearchField)
+        toolbar.installSeparateSearchField(separateSearchField)
         let width = separateSearchField.widthAnchor.constraint(equalToConstant: 0)
         searchFieldWidth = width
-        NSLayoutConstraint.activate([
-            width,
-            separateSearchField.leadingAnchor.constraint(equalTo: toolbar.trailingAnchor),
-            separateSearchField.centerYAnchor.constraint(equalTo: toolbar.centerYAnchor),
-        ])
+        width.isActive = true
 
         addSubview(addNewTabView)
         addNewTabLeadingConstraint = addNewTabView.leadingAnchor.constraint(equalTo: trailingAnchor)

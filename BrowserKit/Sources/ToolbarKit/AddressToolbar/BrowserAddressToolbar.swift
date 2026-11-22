@@ -83,6 +83,16 @@ public class BrowserAddressToolbar: UIView,
     private lazy var toolbarTopBorderView: UIView = .build()
     private lazy var toolbarBottomBorderView: UIView = .build()
 
+    private lazy var fieldsStack: UIStackView = .build { stack in
+        stack.axis = .horizontal
+        stack.alignment = .center
+        stack.spacing = UX.horizontalSpace
+    }
+
+    public func installSeparateSearchField(_ field: UISearchTextField) {
+        fieldsStack.addArrangedSubview(field)
+    }
+
     private var leadingBrowserActionConstraint: NSLayoutConstraint?
     private var leadingLocationContainerConstraint: NSLayoutConstraint?
     private var dividerWidthConstraint: NSLayoutConstraint?
@@ -267,16 +277,17 @@ public class BrowserAddressToolbar: UIView,
         locationView.addInteraction(UIContextMenuInteraction(delegate: self))
 
         toolbarContainerView.addSubview(navigationActionStack)
-        toolbarContainerView.addSubview(locationContainer)
+        toolbarContainerView.addSubview(fieldsStack)
+        fieldsStack.addArrangedSubview(locationContainer)
         toolbarContainerView.addSubview(browserActionStack)
 
         leadingLocationContainerConstraint = navigationActionStack.trailingAnchor.constraint(
-            equalTo: locationContainer.leadingAnchor,
+            equalTo: fieldsStack.leadingAnchor,
             constant: -UX.horizontalSpace)
         leadingLocationContainerConstraint?.isActive = true
 
         leadingBrowserActionConstraint = browserActionStack.leadingAnchor.constraint(
-            equalTo: locationContainer.trailingAnchor,
+            equalTo: fieldsStack.trailingAnchor,
             constant: UX.horizontalSpace)
         leadingBrowserActionConstraint?.isActive = true
 
@@ -345,8 +356,9 @@ public class BrowserAddressToolbar: UIView,
             navigationActionStack.topAnchor.constraint(equalTo: toolbarContainerView.topAnchor),
             navigationActionStack.bottomAnchor.constraint(equalTo: toolbarContainerView.bottomAnchor),
 
-            locationContainer.topAnchor.constraint(equalTo: toolbarContainerView.topAnchor),
-            locationContainer.bottomAnchor.constraint(equalTo: toolbarContainerView.bottomAnchor),
+            fieldsStack.topAnchor.constraint(equalTo: toolbarContainerView.topAnchor),
+            fieldsStack.bottomAnchor.constraint(equalTo: toolbarContainerView.bottomAnchor),
+            locationContainer.heightAnchor.constraint(equalTo: fieldsStack.heightAnchor),
 
             leadingPageActionStack.leadingAnchor.constraint(equalTo: locationContainer.leadingAnchor),
             leadingPageActionStack.topAnchor.constraint(equalTo: locationContainer.topAnchor),

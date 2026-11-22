@@ -150,6 +150,10 @@ final class SearchViewController: SiteTableViewController,
 
         searchEngineScrollView.addSubview(searchEngineStackView)
 
+        if viewModel.suggestionScope == .addresses {
+            searchEngineContainerView.isHidden = true
+            searchEngineScrollView.heightAnchor.constraint(equalToConstant: 0).isActive = true
+        }
         layoutTable()
         setupSearchEngineScrollViewConstraints()
         layoutSearchEngineScrollView()

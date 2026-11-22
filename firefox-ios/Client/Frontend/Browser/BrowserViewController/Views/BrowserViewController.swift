@@ -3966,9 +3966,10 @@ class BrowserViewController: UIViewController,
     // Dimming view appears if private mode search suggest is disabled
     // Otherwise shows search suggests screen
     func configureOverlayView() {
-        if shouldDisableSearchSuggestsForPrivateMode {
+        if addressToolbarContainer.separateSearchField.isHidden && shouldDisableSearchSuggestsForPrivateMode {
             configureDimmingView()
         } else {
+            privateModeDimmingView.removeFromSuperview()
             showSearchController()
         }
     }

@@ -375,6 +375,30 @@ class SearchTests: FeatureFlaggedTestBase {
         validateSearchSuggestionText(typeText: "localhost")
     }
 
+    func testSplitAddressSuggestionsAndToolbarOrder() throws {
+        guard iPad() else { throw XCTSkip("Requires a wide iPad window") }
+        launchIntoSettings()
+        navigator.goto(SearchSettings)
+        let splitSwitch = app.tables.switches["SeparateSearchField"]
+        for _ in 0..<4 where !splitSwitch.isHittable { app.tables.firstMatch.swipeUp() }
+        splitSwitch.waitAndTap()
+        app.navigationBars["Search"].buttons["Settings"].waitAndTap()
+        app.navigationBars["Settings"].buttons[AccessibilityIdentifiers.Settings.navigationBarItem].waitAndTap()
+
+        navigator.nowAt(NewTabScreen)
+        navigator.openURL(path(forTestPage: TestPages.findInPage))
+        waitUntilPageLoad()
+        typeOnSearchBar(text: "localhost")
+        let search = app.descendants(matching: .any)["SeparateWebSearchField"].firstMatch
+        let cancel = app.buttons[AccessibilityIdentifiers.Browser.UrlBar.cancelButton]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(search.frame.maxX, cancel.frame.minX)
+        let results = app.tables["SiteTable"]
+        XCTAssertTrue(results.cells.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(results.cells.firstMatch.isHittable)
+        XCTAssertFalse(results.staticTexts["Google Search"].exists)
+    }
+
     func testKeyboardOpensSelectedSearchSuggestion() throws {
         guard #available(iOS 17.0, *) else { throw XCTSkip("Requires hardware key event support") }
         app.launch()
