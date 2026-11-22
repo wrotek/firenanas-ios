@@ -73,6 +73,14 @@ final class SettingsCoordinator: BaseCoordinator,
         )
         self.settingsViewController = settingsViewController
         router.setRootViewController(settingsViewController)
+        (router.navigationController as? SettingsNavigationController)?.onEscape = { [weak self] in
+            guard let self else { return }
+            if self.router.navigationController.viewControllers.count > 1 {
+                self.router.popViewController(reason: .user)
+            } else {
+                self.didFinish()
+            }
+        }
     }
 
     func start(with settingsSection: Route.SettingsSection, shouldResetNavigationStack: Bool = false) {

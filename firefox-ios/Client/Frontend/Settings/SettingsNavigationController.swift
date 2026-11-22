@@ -6,6 +6,22 @@ import UIKit
 import Common
 
 class SettingsNavigationController: ThemedNavigationController {
+    var onEscape: (() -> Void)?
+
+    override var keyCommands: [UIKeyCommand]? {
+        var commands = super.keyCommands ?? []
+        guard presentedViewController == nil else { return commands }
+        let escape = UIKeyCommand(input: UIKeyCommand.inputEscape, modifierFlags: [], action: #selector(handleEscape))
+        escape.wantsPriorityOverSystemBehavior = true
+        commands.append(escape)
+        return commands
+    }
+
+    @objc private func handleEscape() {
+        guard presentedViewController == nil, transitionCoordinator == nil else { return }
+        onEscape?()
+    }
+
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
 

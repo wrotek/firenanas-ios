@@ -39,6 +39,15 @@ class KeyboardShortcutsTests: BaseTestCase {
         XCTAssertEqual(app.state, .runningForeground)
     }
 
+    func testEscapeReturnsFromAppIconThenClosesSettings() {
+        let settings = app.tables[AccessibilityIdentifiers.Settings.tableViewController]
+        navigator.goto(AppIconSettings)
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(settings.waitForExistence(timeout: shortcutAttemptTimeout))
+        app.typeKey(.escape, modifierFlags: [])
+        toolbarScreen.assertTabsButtonValue(expectedCount: "1")
+    }
+
     func testQuitDiscardsPrivateTabsWhenReopenedOnIPad() throws {
         guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("Requires an iPad window") }
         pressShortcut("p", modifierFlags: [.command, .shift],
