@@ -168,9 +168,20 @@ extension BrowserViewController {
                                          object: .keyCommand,
                                          extras: ["action": "close-tab"])
             guard let currentTab = self.tabManager.selectedTab else { return }
+            defer { self.keyboardPressesHandler().reset() }
+            let isEmptyPage = currentTab.isFxHomeTab || currentTab.url == nil || currentTab.url?.absoluteString == "about:blank"
+            if self.traitCollection.userInterfaceIdiom == .pad,
+               self.tabManager.tabs.count == 1,
+               isEmptyPage,
+               currentTab.webView?.canGoBack != true,
+               currentTab.webView?.canGoForward != true,
+               !currentTab.isLoading,
+               let window = self.viewIfLoaded?.window as? BrowserWindow {
+                window.closeWindowAndPrivateTabs()
+                return
+            }
             self.tabsPanelTelemetry.tabClosed(mode: currentTab.isPrivate ? .private : .normal)
             self.tabManager.removeTab(currentTab.tabUUID)
-            self.keyboardPressesHandler().reset()
         }
     }
 

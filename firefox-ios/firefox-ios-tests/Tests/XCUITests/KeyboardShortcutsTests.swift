@@ -48,6 +48,16 @@ class KeyboardShortcutsTests: BaseTestCase {
         toolbarScreen.assertTabsButtonValue(expectedCount: "1")
     }
 
+    func testCommandWClosesWindowOnLastEmptyTabOnIPad() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("Requires an iPad window") }
+        toolbarScreen.assertTabsButtonValue(expectedCount: "1")
+        waitUntilAppAcceptsKeyboardShortcuts()
+        app.typeKey("w", modifierFlags: .command)
+        let closed = NSPredicate { _, _ in self.app.state != .runningForeground }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: closed, object: nil)],
+                                     timeout: 10), .completed)
+    }
+
     func testQuitDiscardsPrivateTabsWhenReopenedOnIPad() throws {
         guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("Requires an iPad window") }
         pressShortcut("p", modifierFlags: [.command, .shift],
