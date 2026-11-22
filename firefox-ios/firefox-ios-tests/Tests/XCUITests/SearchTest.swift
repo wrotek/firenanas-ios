@@ -388,14 +388,26 @@ class SearchTests: FeatureFlaggedTestBase {
         navigator.nowAt(NewTabScreen)
         navigator.openURL(path(forTestPage: TestPages.findInPage))
         waitUntilPageLoad()
+        mozWaitForValueContains(browserScreen.getAddressBarElement(), value: TestPages.findInPage)
         typeOnSearchBar(text: "localhost")
         let search = app.descendants(matching: .any)["SeparateWebSearchField"].firstMatch
         let cancel = app.buttons[AccessibilityIdentifiers.Browser.UrlBar.cancelButton]
         XCTAssertTrue(search.waitForExistence(timeout: 5))
-        XCTAssertLessThanOrEqual(search.frame.maxX, cancel.frame.minX)
+        XCTAssertFalse(cancel.exists)
+        let menu = app.buttons[AccessibilityIdentifiers.Toolbar.settingsMenuButton]
+        XCTAssertLessThanOrEqual(search.frame.maxX, menu.frame.minX)
         let results = app.tables["SiteTable"]
         XCTAssertTrue(results.cells.firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(results.cells.firstMatch.isHittable)
+        XCTAssertFalse(results.staticTexts["Google Search"].exists)
+
+        app.typeKey("k", modifierFlags: .command)
+        app.typeText("keyboard search")
+        mozWaitForValueContains(search, value: "keyboard search")
+        app.typeKey(.tab, modifierFlags: .shift)
+        app.typeText("localhost")
+        mozWaitForValueContains(browserScreen.getAddressBarElement(), value: "localhost")
+        XCTAssertTrue(results.cells.firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(results.staticTexts["Google Search"].exists)
     }
 

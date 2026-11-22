@@ -78,6 +78,7 @@ final class AddressToolbarContainer: UIView,
     private let toolbarHelper: ToolbarHelperInterface
     private var windowUUID: WindowUUID?
     private var profile: Profile?
+    private var latestLens: AddressToolbarContainerLens?
     private var model: AddressToolbarContainerModel?
     private var state: ToolbarState?
     private(set) weak var delegate: AddressToolbarContainerDelegate?
@@ -423,6 +424,7 @@ final class AddressToolbarContainer: UIView,
     func newState(state: AddressToolbarContainerLens) {
         let wasShowingAccessoryGradient = shouldShowAccessoryGradient(for: self.state)
         self.state = state.toolbarState
+        latestLens = state
         updateModel(addressToolbarContainerLens: state)
         if shouldShowAccessoryGradient(for: self.state) != wasShowingAccessoryGradient {
             setNeedsLayout()
@@ -447,7 +449,10 @@ final class AddressToolbarContainer: UIView,
         let showsSearch = separateSearchEnabled && traitCollection.userInterfaceIdiom == .pad && bounds.width >= 700
         let width = showsSearch ? min(260, bounds.width * 0.25) : 0
         if !showsSearch, separateSearchField.isFirstResponder { separateSearchField.resignFirstResponder() }
-        separateSearchField.isHidden = !showsSearch
+        if separateSearchField.isHidden == showsSearch {
+            separateSearchField.isHidden = !showsSearch
+            if let latestLens { updateModel(addressToolbarContainerLens: latestLens) }
+        }
         searchFieldWidth?.constant = width
         super.layoutSubviews()
         guard #available(iOS 26.0, *) else { return }
@@ -485,6 +490,7 @@ final class AddressToolbarContainer: UIView,
         let newModel = AddressToolbarContainerModel(state: toolbarState,
                                                     addressToolbarContainerLens: addressToolbarContainerLens,
                                                     profile: profile,
+                                                    isAlwaysEditable: !separateSearchField.isHidden,
                                                     longPressMenuProvider: { [weak self] actionType in
                                                         self?.delegate?.contextMenu(for: actionType)
                                                     },
@@ -861,7 +867,14 @@ final class AddressToolbarContainer: UIView,
         let defaultCommands: [UIKeyCommand]? = super.keyCommands
         guard UIDevice.current.userInterfaceIdiom == .pad else { return defaultCommands }
 
-        return (defaultCommands ?? []) + [
+        var commands = defaultCommands ?? []
+        if separateSearchField.isFirstResponder {
+            let backTab = UIKeyCommand(input: "\t", modifierFlags: .shift,
+                                       action: #selector(BrowserViewController.selectLocationBarKeyCommand))
+            backTab.wantsPriorityOverSystemBehavior = true
+            commands.append(backTab)
+        }
+        return commands + [
             UIKeyCommand(
                 action: #selector(escapeKeyCommand),
                 input: UIKeyCommand.inputEscape,

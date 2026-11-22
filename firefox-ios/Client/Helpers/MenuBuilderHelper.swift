@@ -72,6 +72,12 @@ class MenuBuilderHelper {
                     discoverabilityTitle: .KeyboardShortcuts.SelectLocationBar
                 ),
                 UIKeyCommand(
+                    title: "Focus Search Bar",
+                    action: #selector(BrowserViewController.selectSearchBarKeyCommand),
+                    input: "k",
+                    modifierFlags: .command
+                ),
+                UIKeyCommand(
                     title: .KeyboardShortcuts.CloseCurrentTab,
                     action: #selector(BrowserViewController.closeTabKeyCommand),
                     input: "w",

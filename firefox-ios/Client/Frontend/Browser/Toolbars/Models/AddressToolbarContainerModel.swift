@@ -28,6 +28,7 @@ final class AddressToolbarContainerModel: Equatable {
     let url: URL?
     let isEmptySearch: Bool
     let searchTerm: String?
+    let isAlwaysEditable: Bool
     let isEditing: Bool
     let didStartTyping: Bool
     let shouldShowKeyboard: Bool
@@ -48,7 +49,8 @@ final class AddressToolbarContainerModel: Equatable {
 
     @MainActor
     var addressToolbarConfig: AddressToolbarConfiguration {
-        let locationURL = isEmptySearch ? nil : url
+        let showsHomePlaceholder = isAlwaysEditable && url?.isFxHomeUrl == true
+        let locationURL = isEmptySearch || showsHomePlaceholder ? nil : url
         let urlSearchTerm = searchTermFromURL(locationURL)
         let term = searchTerm ?? urlSearchTerm
         let backgroundAlpha = toolbarHelper.glassEffectAlpha
@@ -82,6 +84,7 @@ final class AddressToolbarContainerModel: Equatable {
             droppableUrl: droppableUrl,
             searchTerm: isEmptySearch ? nil : term,
             shouldDisplaySearchTerm: shouldDisplaySearchTerm(urlSearchTerm),
+            isAlwaysEditable: isAlwaysEditable,
             isEditing: isEditing,
             didStartTyping: didStartTyping,
             shouldShowKeyboard: shouldShowKeyboard,
@@ -208,6 +211,7 @@ final class AddressToolbarContainerModel: Equatable {
         state: ToolbarState,
         addressToolbarContainerLens: AddressToolbarContainerLens,
         profile: Profile,
+        isAlwaysEditable: Bool = false,
         searchEnginesManager: SearchEnginesManager = AppContainer.shared.resolve(),
         toolbarHelper: ToolbarHelperInterface = ToolbarHelper(),
         featureFlagsProvider: FeatureFlagProviding = AppContainer.shared.resolve(),
@@ -225,7 +229,11 @@ final class AddressToolbarContainerModel: Equatable {
         self.trailingPageActions = Self.mapActions(addressToolbarContainerLens.trailingPageActions,
                                                    longPressMenuProvider: longPressMenuProvider,
                                                    windowUUID: windowUUID)
-        self.browserActions = Self.mapActions(addressToolbarContainerLens.browserActions,
+        self.isAlwaysEditable = isAlwaysEditable
+        let browserActions = addressToolbarContainerLens.browserActions.filter {
+            !isAlwaysEditable || $0.actionType != .cancelEdit
+        }
+        self.browserActions = Self.mapActions(browserActions,
                                               longPressMenuProvider: longPressMenuProvider,
                                               windowUUID: windowUUID)
         self.editingAccessoryAction = state.addressToolbar.editingAccessoryAction.map {
@@ -415,6 +423,7 @@ final class AddressToolbarContainerModel: Equatable {
         lhs.url == rhs.url &&
         lhs.isEmptySearch == rhs.isEmptySearch &&
         lhs.searchTerm == rhs.searchTerm &&
+        lhs.isAlwaysEditable == rhs.isAlwaysEditable &&
         lhs.isEditing == rhs.isEditing &&
         lhs.didStartTyping == rhs.didStartTyping &&
         lhs.shouldShowKeyboard == rhs.shouldShowKeyboard &&

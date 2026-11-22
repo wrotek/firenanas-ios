@@ -22,6 +22,7 @@ public struct LocationViewConfiguration {
     public let droppableUrl: URL?
     public let searchTerm: String?
     public let shouldDisplaySearchTerm: Bool
+    public let isAlwaysEditable: Bool
     public let isEditing: Bool
     public let didStartTyping: Bool
     public let shouldShowKeyboard: Bool
@@ -44,6 +45,7 @@ public struct LocationViewConfiguration {
         droppableUrl: URL?,
         searchTerm: String?,
         shouldDisplaySearchTerm: Bool = false,
+        isAlwaysEditable: Bool = false,
         isEditing: Bool,
         didStartTyping: Bool,
         shouldShowKeyboard: Bool,
@@ -65,6 +67,7 @@ public struct LocationViewConfiguration {
         self.droppableUrl = droppableUrl
         self.searchTerm = searchTerm
         self.shouldDisplaySearchTerm = shouldDisplaySearchTerm
+        self.isAlwaysEditable = isAlwaysEditable
         self.isEditing = isEditing
         self.didStartTyping = didStartTyping
         self.shouldShowKeyboard = shouldShowKeyboard

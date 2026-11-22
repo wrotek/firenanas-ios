@@ -195,7 +195,7 @@ final class LocationView: UIView,
                    uxConfig: AddressToolbarUXConfiguration,
                    addressBarPosition: AddressToolbarPosition) {
         self.config = config
-        isURLTextFieldCentered = uxConfig.isLocationTextCentered
+        isURLTextFieldCentered = uxConfig.isLocationTextCentered && !config.isAlwaysEditable
         hasAlternativeLocationColor = uxConfig.hasAlternativeLocationColor
 
         // TODO FXIOS-10210 Once the Unified Search experiment is complete, we won't need this extra layout logic and can
@@ -206,7 +206,7 @@ final class LocationView: UIView,
 
         searchEngineContentView.configure(
             config,
-            isLocationTextCentered: uxConfig.isLocationTextCentered,
+            isLocationTextCentered: isURLTextFieldCentered,
             delegate: delegate
         )
 
@@ -542,7 +542,7 @@ final class LocationView: UIView,
     // MARK: - `urlTextField` Configuration
     private func configureURLTextField(_ config: LocationViewConfiguration) {
         let configurationIsEditing = config.isEditing
-        urlTextField.isUserInteractionEnabled = configurationIsEditing && !isAddressBarMinimized
+        urlTextField.isUserInteractionEnabled = (configurationIsEditing || config.isAlwaysEditable) && !isAddressBarMinimized
         configureURLPlaceholder(basedOn: config)
         // This code is fragile and needs to be called in this exact location or it will break.
         // This is because when we rotate the device, a `keyboardWillHide` notification is fired
@@ -615,7 +615,7 @@ final class LocationView: UIView,
     /// - Truncating from the head if the text is too long.
     /// - Setting the styled result as the text field's attributed text.
     private func formatAndTruncateURLTextField() {
-        guard !isEditing else { return }
+        guard !isEditing, config?.isAlwaysEditable != true else { return }
 
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineBreakMode = .byTruncatingTail

@@ -128,6 +128,18 @@ extension BrowserViewController: AddressBarSuggestionNavigating {
     }
 
     @objc
+    func selectSearchBarKeyCommand() {
+        let field = addressToolbarContainer.separateSearchField
+        guard !field.isHidden else {
+            selectLocationBarKeyCommand()
+            return
+        }
+        scrollController.showToolbars(animated: true)
+        field.becomeFirstResponder()
+        field.selectAll(nil)
+    }
+
+    @objc
     func newTabKeyCommand() {
         TelemetryWrapper.recordEvent(category: .action,
                                      method: .press,

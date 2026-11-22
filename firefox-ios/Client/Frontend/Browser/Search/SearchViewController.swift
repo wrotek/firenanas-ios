@@ -713,7 +713,7 @@ final class SearchViewController: SiteTableViewController,
             return viewModel.shouldShowTrendingSearches ? viewModel.trendingSearches.count : 0
         case .searchSuggestions:
             guard let count = viewModel.suggestions?.count else { return 0 }
-            return count < 4 ? count : 4
+            return viewModel.suggestionScope == .engine ? count : min(count, 4)
         case .openedTabs:
             return !viewModel.isZeroSearchState ? viewModel.filteredOpenedTabs.count : 0
         case .remoteTabs:

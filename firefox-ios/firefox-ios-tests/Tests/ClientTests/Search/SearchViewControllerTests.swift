@@ -69,6 +69,16 @@ class SearchViewControllerTest: XCTestCase {
         XCTAssertEqual(searchViewController.data.count, 3)
     }
 
+    func testSeparateSearchDisplaysEveryReturnedSuggestion() {
+        let model = searchViewController.viewModel
+        model.suggestions = (1...12).map { "Suggestion \($0)" }
+        model.suggestionScope = .engine
+
+        let rows = searchViewController.tableView(searchViewController.tableView,
+                                                  numberOfRowsInSection: SearchListSection.searchSuggestions.rawValue)
+        XCTAssertEqual(rows, 12)
+    }
+
     // MARK: - Empty title fallback
 
     func testHistoryCell_withTitle_showsTitleAndURL() throws {
