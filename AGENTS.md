@@ -1,3 +1,5 @@
+# Repository instructions
+
 ## Global instructions
 
 - Commit the changes for each completed task before reporting it finished. Leave unrelated working-tree changes out of the commit.
@@ -6,46 +8,25 @@
 - Limit the amount of comments you put in the code to a strict minimum. You should almost never add comments, except sometimes on non-trivial code, function definitions if the arguments aren't self-explanatory, and class definitions and their members.
 - Do not remove existing comments unless they are directly related to what you are changing.
 
-## Repository Structure
+## Projects and architecture
 
-This is a monorepo containing three main projects:
+- Develop Firefox in `firefox-ios/Client.xcodeproj` with the `Fennec` scheme. Channel configuration lives in `firefox-ios/Client/Configuration/`. Focus uses the `Focus` scheme in `focus-ios/Blockzilla.xcodeproj`.
+- Put reusable modules in `BrowserKit/`. Read the relevant decision in `adr/` before changing Redux, navigation, feature flags, or logging. Redux screens, tab managers, and themes are scoped by `WindowUUID`. Coordinators own navigation. **Full guide: [docs-ai/architecture-guide.md](docs-ai/architecture-guide.md)**.
+- Built-in WebKit scripts live in `Client/Frontend/UserContent/UserScripts/`. After JavaScript changes run `npm run build` and commit the generated assets. Use `npm run dev` for watch mode with source maps.
+- Personal userscripts live in `Client/Frontend/TabContentsScripts/`. Settings and the expanded site menu expose the editor and per-tab controls. Registration changes affect future documents. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**. [Design rationale](docs-ai/plans/2026-11-21-userscripts.md).
 
-- `firefox-ios/` - Firefox for iOS (main app, scheme: `Fennec`)
-- `focus-ios/` - Firefox Focus for iOS (scheme: `Focus`)
-- `BrowserKit/` - Shared Swift Package mostly used in Firefox
+## Build and test
 
-## Common Commands
+Run `./bootstrap.sh` for Firefox or `./bootstrap.sh focus` for Focus. Bootstrap installs the SwiftLint version pinned in `.swiftlint-version`. The Client build phase and pre-push hook run SwiftLint using `.swiftlint.yml`. Check the root README for the required Xcode version and follow [the Xcode upgrade runbook](docs/xcode-upgrade.md) when changing it.
 
-### Build & Test
+Use `fxios test` to build Firefox for testing. Prefer the Xcode MCP build and test tools when connected. For CLI tests, use the Fennec scheme and select a plan from `firefox-ios/firefox-ios-tests/Tests/`. **Full guide: [docs-ai/build-guide.md](docs-ai/build-guide.md)**.
 
-```bash
-# Build for testing (Firefox)
-fxios test
-```
+## Contributions
 
-### JavaScript User Scripts
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the repository’s Swift style. Keep each PR scoped to one issue and each commit buildable. Use the provided PR template and update the relevant sections. Find the GitHub ticket number at the bottom of the Jira ticket. Use the commit and PR title format `<Add|Bugfix|Refactor|Remove|Bump> FXIOS-<jira #> [Area] <description>`, or `NO_TICKET` when applicable.
 
-Needed to be ran whenever we make JavaScript changes.
+## Local checkout
 
-```bash
-npm run build   # production build
-npm run dev     # watch mode with source maps
-```
+Work on `boothw/dev`. Keep commits local and never push this branch to upstream `origin`. Use the per-commit Git identity documented in the local guide. The VM and host share one working tree. Run Git from one side and serialize builds across both machines because Nimbus and Glean write into the checkout. **Full guide: [docs-ai/local-checkout-guide.md](docs-ai/local-checkout-guide.md)**.
 
-### Linting
-
-SwiftLint runs automatically via Xcode build phases on the Client target. Install via `brew install swiftlint`. Configuration is in `.swiftlint.yml`.
-SwiftLint also runs whenever code is pushed to the remote, using hooks.
-
-### Pull requests
-
-Pull requests needs to be opened with the provided `PULL_REQUEST_TEMPLATE`. Update relevant section. 
-GitHub ticket number can be found at the bottom of the JIRA ticket.
-
-## Runbooks
-
-- **Xcode version upgrade.** When bumping the Xcode version used by CI/local builds, follow [docs/xcode-upgrade.md](docs/xcode-upgrade.md).
-
-## Personal userscripts
-
-Client's TabContentsScripts directory contains the library, matcher, runtime and native handlers. Settings and the expanded site menu expose the editor and per-tab controls. Changes to WebKit registrations affect future documents. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**. [Design rationale](docs-ai/plans/2026-11-21-userscripts.md).
+Build and test on the simulator in the VM. Deploy to the physical iPad with `build-ipad.fish` on the host and inspect `.host-logs/latest.log` for failures. Keep personal signing changes in their own commit. **Full guide: [docs-ai/ipad-deploy-guide.md](docs-ai/ipad-deploy-guide.md)**.
