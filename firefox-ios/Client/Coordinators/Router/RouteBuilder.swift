@@ -9,7 +9,11 @@ import Shared
 import Common
 
 final class RouteBuilder {
-    private var isPrivate = false
+    private var lastSessionWasPrivate = false
+    private var privateBrowsingByDefault: Bool {
+        prefs?.boolForKey(PrefsKeys.Settings.privateBrowsingByDefault) == true
+    }
+    private var isPrivate: Bool { privateBrowsingByDefault || lastSessionWasPrivate }
     private var prefs: Prefs?
     private let actionExtensionTelemetry: ActionExtensionTelemetry
     private let shareExtensionTelemetry: ShareExtensionTelemetry
@@ -26,7 +30,7 @@ final class RouteBuilder {
 
     func configure(isPrivate: Bool,
                    prefs: Prefs) {
-        self.isPrivate = isPrivate
+        self.lastSessionWasPrivate = isPrivate
         self.prefs = prefs
     }
 
@@ -51,8 +55,6 @@ final class RouteBuilder {
         if let host = parseURLHost(url) {
             let urlQuery = urlScanner.fullURLQueryItem()?.asURL
             guard host.isValidURL(urlQuery: urlQuery) else { return nil }
-            // Unless the `open-url` URL specifies a `private` parameter,
-            // use the last browsing mode the user was in.
             let isPrivate = Bool(urlScanner.value(query: "private") ?? "") ?? isPrivate
 
             recordTelemetry(input: host, isPrivate: isPrivate)
@@ -118,7 +120,6 @@ final class RouteBuilder {
             prefs?.setTimestamp(Date.now(), forKey: PrefsKeys.LastOpenedAsDefaultBrowser)
             GleanMetrics.App.lastOpenedAsDefaultBrowser.set(Date())
             DefaultBrowserUtility().isDefaultBrowser = true
-            // Use the last browsing mode the user was in
             return .search(url: url, isPrivate: isPrivate, options: [.focusLocationField])
         } else {
             return nil
@@ -178,7 +179,7 @@ final class RouteBuilder {
         if let uuid = urlScanner.value(query: "uuid"), !tabs.isEmpty, let tab = tabs[uuid] {
             return .searchURL(url: tab.url, tabId: uuid)
         } else {
-            return .search(url: nil, isPrivate: false)
+            return .search(url: nil, isPrivate: privateBrowsingByDefault)
         }
     }
 
@@ -188,7 +189,7 @@ final class RouteBuilder {
             let tab = tabs[uuid]
             return .searchURL(url: tab?.url, tabId: uuid)
         } else {
-            return .search(url: nil, isPrivate: false)
+            return .search(url: nil, isPrivate: privateBrowsingByDefault)
         }
     }
 
@@ -216,7 +217,7 @@ final class RouteBuilder {
                 try? await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 self?.siriOpenTabThrottleIsActive = false
             }
-            return .search(url: nil, isPrivate: false, options: [.forceNewTab])
+            return .search(url: nil, isPrivate: privateBrowsingByDefault, options: [.forceNewTab])
         }
 
         // If the user activity has a webpageURL, it's a deep link or an old history item.
@@ -228,7 +229,7 @@ final class RouteBuilder {
             case .invalidPairing:
                 return nil
             case .notPairing:
-                return .search(url: url, isPrivate: false)
+                return .search(url: url, isPrivate: privateBrowsingByDefault)
             }
         }
 
@@ -241,7 +242,7 @@ final class RouteBuilder {
             else {
                 return nil
             }
-            return .search(url: url, isPrivate: false)
+            return .search(url: url, isPrivate: privateBrowsingByDefault)
         }
 
         // If the user activity does not match any of the above criteria, return nil to indicate that
@@ -258,7 +259,7 @@ final class RouteBuilder {
 
         switch shortcutType {
         case .newTab:
-            return .search(url: nil, isPrivate: false, options: options)
+            return .search(url: nil, isPrivate: privateBrowsingByDefault, options: options)
         case .newPrivateTab:
             TelemetryWrapper.recordEvent(category: .action,
                                          method: .tap,

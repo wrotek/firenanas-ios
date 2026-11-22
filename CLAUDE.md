@@ -50,3 +50,7 @@ Architectural decisions are recorded in `adr/` — read the relevant ADR before 
 ## Contributing conventions
 
 From `CONTRIBUTING.md`: Ray Wenderlich Swift style + SwiftLint; one issue per PR, no drive-by refactors; each commit builds on its own (PRs are squashed). Commit/PR titles: `<Add|Bugfix|Refactor|Remove|Bump> FXIOS-<jira #> [Area] <description>` (or `NO_TICKET`) — see recent `git log`.
+
+## Personal userscripts
+
+See Client/Frontend/TabContentsScripts for the runtime and native handlers. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**.

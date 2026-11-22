@@ -3,6 +3,7 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
 import XCTest
+import Shared
 @testable import Client
 
 @MainActor
@@ -99,6 +100,17 @@ final class RouteBuilderTests: XCTestCase {
 
         let routeAfterThrottleReset = routeBuilder.makeRoute(userActivity: userActivity)
         XCTAssertNotNil(routeAfterThrottleReset)
+    }
+
+    func testPrivateDefaultAppliesToIncomingWebpageAfterSettingsChange() {
+        let prefs = makeProfile().prefs
+        let builder = createSubject()
+        builder.configure(isPrivate: false, prefs: prefs)
+        prefs.setBool(true, forKey: PrefsKeys.Settings.privateBrowsingByDefault)
+        guard case .search(_, let isPrivate, _) = builder.makeRoute(userActivity: universalLinkUserActivity) else {
+            return XCTFail("Expected a search route")
+        }
+        XCTAssertTrue(isPrivate)
     }
 
     private func createSubject() -> RouteBuilder {

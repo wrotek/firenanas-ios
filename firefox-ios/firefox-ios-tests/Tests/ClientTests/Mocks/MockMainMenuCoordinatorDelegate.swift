@@ -35,6 +35,8 @@ class MockMainMenuCoordinatorDelegate: MainMenuCoordinatorDelegate {
         showSettingsCalled += 1
     }
 
+    func showUserscripts() {}
+
     func showFindInPage() {
         showFindInPageCalled += 1
     }

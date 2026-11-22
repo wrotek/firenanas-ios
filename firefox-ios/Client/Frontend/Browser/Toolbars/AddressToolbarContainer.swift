@@ -180,7 +180,7 @@ final class AddressToolbarContainer: UIView,
         self.toolbarHelper = toolbarHelper
         super.init(frame: .zero)
 
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         if #available(iOS 27.1, *) {
             registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _) in
                 self.updateSkeletonAddressBarsFixedHorizontalSafeAreaInsets()

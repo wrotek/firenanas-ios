@@ -3,12 +3,28 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
 import Foundation
+import Shared
 import TabDataStore
 import WebKit
 import XCTest
 @testable import Client
 
 final class TabManagerTests: TabManagerTestsBase {
+    @MainActor
+    func testWindowCloseDiscardsRememberedPrivateTabsBeforeReturning() async {
+        mockProfile.prefs.setBool(false, forKey: PrefsKeys.Settings.closePrivateTabs)
+        let subject = createSubject()
+        let normal = subject.addTab(zombie: true)
+        let privateTab = subject.addTab(zombie: true, isPrivate: true)
+        subject.selectTab(privateTab)
+
+        await subject.discardPrivateTabsForWindowClose()
+
+        XCTAssertEqual(subject.tabs, [normal])
+        XCTAssertEqual(mockTabStore.saveWindowData?.tabData.map { $0.id.uuidString }, [normal.tabUUID])
+        XCTAssertTrue(mockTabStore.saveWindowDataForcedValue)
+    }
+
     @MainActor
     func testAddTab_withGroupID_preservesNormalBrowsing() {
         let subject: any TabManager = createSubject()

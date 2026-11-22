@@ -9,6 +9,29 @@ class BrowserWindow: UIWindow {
     let uuid: WindowUUID
     private var safeAreaDebugGuides: SafeAreaDebugGuides?
 
+    private var isClosingFromKeyboard = false
+
+    @objc func closeWindowAndPrivateTabs() {
+        guard !isClosingFromKeyboard, windowScene != nil else { return }
+        isClosingFromKeyboard = true
+        AppEventQueue.wait(for: .tabRestoration(uuid)) { [weak self] in
+            Task { @MainActor in
+                guard let self, let scene = self.windowScene else { return }
+                guard let manager = (AppContainer.shared.resolve() as WindowManager).tabManager(for: self.uuid) else {
+                    self.isClosingFromKeyboard = false
+                    return
+                }
+                await manager.discardPrivateTabsForWindowClose()
+                UIApplication.shared.requestSceneSessionDestruction(scene.session, options: nil) { error in
+                    self.isClosingFromKeyboard = false
+                    DefaultLogger.shared.log("Could not close window: \(error.localizedDescription)",
+                                             level: .warning,
+                                             category: .lifecycle)
+                }
+            }
+        }
+    }
+
     var showsSafeAreaDebugGuides: Bool {
         get { safeAreaDebugGuides != nil }
         set {

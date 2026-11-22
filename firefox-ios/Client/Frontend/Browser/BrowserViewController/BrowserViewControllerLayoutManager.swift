@@ -94,7 +94,7 @@ final class BrowserViewControllerLayoutManager {
 
     func updateHeaderBarLayout(isBottomSearchBar: Bool, addressToolbar: UIView) -> UILayoutGuide? {
         var guide: UILayoutGuide?
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         let traits = parentView.traitCollection
         if #available(iOS 27.1, *),
            !isBottomSearchBar,

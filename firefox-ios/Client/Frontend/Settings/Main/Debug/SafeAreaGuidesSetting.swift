@@ -55,7 +55,7 @@ final class SafeAreaDebugGuides {
         unsafeArea.path = unsafePath.cgPath
 
         let reservedPath = UIBezierPath()
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         if #available(iOS 27.1, *) {
             let regions = view.reservedRegions(kind: .occlusion) + view.reservedRegions(kind: .division)
             for region in regions where region.isActive {

@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 import TabDataStore
 import Common
+import Shared
 @testable import Client
 
 final class TabManagerRestoreTabsTests: TabManagerTestsBase {
@@ -35,6 +36,28 @@ final class TabManagerRestoreTabsTests: TabManagerTestsBase {
             }
         }
         wait(for: [expectation])
+    }
+
+    @MainActor
+    func testPrivateDefaultRestoresNormalTabsAndSelectsPrivateTab() {
+        mockProfile.prefs.setBool(true, forKey: PrefsKeys.Settings.privateBrowsingByDefault)
+        for refactorEnabled in [false, true] {
+            setIsDeeplinkOptimizationRefactorEnabled(refactorEnabled)
+            let uuid = UUID()
+            let subject = createSubject(windowUUID: uuid)
+            let saved = getMockTabData(count: 1)
+            mockTabStore.fetchTabWindowData = WindowData(id: uuid, activeTabId: saved[0].id, tabData: saved)
+            let restored = expectation(description: "Tabs restored")
+            subject.restoreTabs()
+            AppEventQueue.wait(for: .tabRestoration(uuid)) {
+                ensureMainThread {
+                    XCTAssertEqual(subject.normalTabs.count, 1)
+                    XCTAssertEqual(subject.selectedTab?.isPrivate, true)
+                    restored.fulfill()
+                }
+            }
+            wait(for: [restored], timeout: 5)
+        }
     }
 
     // MARK: - Deeplink-optimization refactor path (snapshot-and-merge)

@@ -62,6 +62,7 @@ struct ReaderModeConfiguration: Equatable {
 }
 
 struct MainMenuTabInfo: Equatable {
+    var isPrivate = false
     let tabID: TabUUID
     let url: URL?
     let canonicalURL: URL?

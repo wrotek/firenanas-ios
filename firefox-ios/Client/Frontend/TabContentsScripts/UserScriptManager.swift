@@ -32,7 +32,31 @@ class UserScriptManager {
         injectionTime: .atDocumentEnd,
         forMainFrameOnly: false)
 
-    private init() {
+    private let suspended = NSHashTable<WKWebView>.weakObjects()
+
+    func reload(_ view: WKWebView, withScripts: Bool) {
+        guard let flags = activeViews.object(forKey: view) else { return }
+        if withScripts { suspended.remove(view) } else { suspended.add(view) }
+        injectUserScriptsIntoWebView(view, nightMode: flags.nightMode, noImageMode: flags.noImageMode, backgroundAudio: flags.backgroundAudio)
+        view.reload()
+    }
+
+    private final class ViewSettings {
+        let nightMode: Bool
+        let noImageMode: Bool
+        let backgroundAudio: Bool
+        init(nightMode: Bool, noImageMode: Bool, backgroundAudio: Bool) {
+            self.nightMode = nightMode
+            self.noImageMode = noImageMode
+            self.backgroundAudio = backgroundAudio
+        }
+    }
+    private let activeViews = NSMapTable<WKWebView, ViewSettings>.weakToStrongObjects()
+
+    private let personalScripts: PersonalScriptLibrary
+
+    init(personalScripts: PersonalScriptLibrary = .shared) {
+        self.personalScripts = personalScripts
         var compiledUserScripts: [String: WKUserScript] = [:]
 
         // Cache all of the pre-compiled user scripts so they don't
@@ -48,6 +72,13 @@ class UserScriptManager {
         }
 
         self.compiledUserScripts = compiledUserScripts
+        personalScripts.didChange = { [weak self] in
+            guard let self else { return }
+            for case let view as WKWebView in self.activeViews.keyEnumerator().allObjects {
+                guard let flags = self.activeViews.object(forKey: view) else { continue }
+                self.injectUserScriptsIntoWebView(view, nightMode: flags.nightMode, noImageMode: flags.noImageMode, backgroundAudio: flags.backgroundAudio)
+            }
+        }
     }
 
     private static func addScripts(mainFrameOnly: Bool,
@@ -109,6 +140,7 @@ class UserScriptManager {
     }
 
     public func injectUserScriptsIntoWebView(_ webView: WKWebView?,
+                                             isPrivateTab: Bool = false,
                                              nightMode: Bool,
                                              noImageMode: Bool,
                                              backgroundAudio: Bool) {
@@ -155,6 +187,12 @@ class UserScriptManager {
         // that it gets enabled immediately when the DOM loads.
         if noImageMode {
             webView?.configuration.userContentController.addUserScript(noImageModeUserScript)
+        }
+        if let webView, !isPrivateTab || !webView.configuration.websiteDataStore.isPersistent {
+            let settings = ViewSettings(nightMode: nightMode, noImageMode: noImageMode, backgroundAudio: backgroundAudio)
+            activeViews.setObject(settings, forKey: webView)
+            personalScripts.install(on: webView.configuration.userContentController, enabled: !suspended.contains(webView),
+                                    isPrivate: !webView.configuration.websiteDataStore.isPersistent)
         }
         if backgroundAudio {
             webView?.configuration.userContentController.addUserScript(backgroundAudioUserScript)

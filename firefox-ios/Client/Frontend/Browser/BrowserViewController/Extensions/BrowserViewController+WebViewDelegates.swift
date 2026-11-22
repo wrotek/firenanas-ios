@@ -337,13 +337,22 @@ extension BrowserViewController: WKUIDelegate {
 
             let isPrivate = currentTab.isPrivate
 
-            let actions = createActions(isPrivate: isPrivate,
+            var actions = createActions(isPrivate: isPrivate,
                                         url: url,
                                         addTab: self.addTab,
                                         title: elements.title,
                                         image: elements.image,
                                         currentTab: currentTab,
                                         webView: webView)
+            if !isPrivate, url.scheme == "https", url.lastPathComponent.lowercased().hasSuffix(".user.js") {
+                actions.append(UIAction(title: "Review userscript") { [weak self] _ in
+                    guard let self else { return }
+                    let list = PersonalScriptList(style: .insetGrouped)
+                    self.present(UINavigationController(rootViewController: list), animated: true) {
+                        list.download(url)
+                    }
+                })
+            }
             return UIMenu(title: url.normalizedHostWithLRI ?? url.absoluteString, children: actions)
         }
     }

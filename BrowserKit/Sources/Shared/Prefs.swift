@@ -204,6 +204,7 @@ public enum PrefsKeys {
 
     // Firefox settings
     public enum Settings {
+        public static let privateBrowsingByDefault = "PrivateBrowsingByDefault"
         public static let closePrivateTabs = "ClosePrivateTabs"
         public static let sentFromFirefoxWhatsApp = "SentFromFirefoxWhatsApp"
         public static let navigationToolbarMiddleButton = "settings.navigationToolbarMiddleButton"

@@ -24,7 +24,7 @@ class FxAWebViewController: UIViewController {
     fileprivate let viewModel: FxAWebViewModel
     private let logger: Logger
 
-    #if compiler(>=6.4)
+    #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
     @available(iOS 27.1, *)
     override var preferredVerticalBarBehavior: UIVerticalBarBehavior {
         return .disabled

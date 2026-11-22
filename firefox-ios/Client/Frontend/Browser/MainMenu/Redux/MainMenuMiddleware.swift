@@ -177,6 +177,7 @@ final class MainMenuMiddleware {
                                     isHomepage: Bool,
                                     and urlToVisit: URL?) {
         switch navigationDestination {
+        case .userscripts: break
         case .findInPage:
             telemetry.mainMenuOptionTapped(with: isHomepage, and: TelemetryAction.findInPage)
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Userscript lifecycle fixture</title>
+<script>
+  window.seen = window.fixture?.();
+</script>
+<body>
+<h1>Userscript lifecycle fixture</h1>
+<p id="start"></p>
+<p id="frame"></p>
+<button id="route">Change route</button>
+<button id="add-frame">Create iframe</button>
+<script>
+  document.getElementById('start').textContent = 'Document-start hook: ' + (window.seen || 'absent');
+  document.getElementById('route').onclick = () => history.pushState({}, '', '?route=' + Date.now());
+  document.getElementById('add-frame').onclick = () => {
+    const frame = document.createElement('iframe');
+    frame.src = 'userscripts-frame.html';
+    document.body.append(frame);
+  };
+  addEventListener('message', event => {
+    if (event.origin === location.origin && event.data === 'userscript-frame-ready') {
+      document.getElementById('frame').textContent = 'Frame loaded';
+    }
+  });
+</script>
+</body>
+</html>

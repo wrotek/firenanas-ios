@@ -44,3 +44,7 @@ GitHub ticket number can be found at the bottom of the JIRA ticket.
 ## Runbooks
 
 - **Xcode version upgrade.** When bumping the Xcode version used by CI/local builds, follow [docs/xcode-upgrade.md](docs/xcode-upgrade.md).
+
+## Personal userscripts
+
+Client's TabContentsScripts directory contains the library, matcher, runtime and native handlers. Settings and the expanded site menu expose the editor and per-tab controls. Changes to WebKit registrations affect future documents. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**. [Design rationale](docs-ai/plans/2026-11-21-userscripts.md).

@@ -78,6 +78,8 @@ protocol TabManager: AnyObject {
     /// - Parameter tabUUID: UUID from the tab
     func removeTab(_ tabUUID: TabUUID)
 
+    func discardPrivateTabsForWindowClose() async
+
     /// Remove all tabs indicating if is on private mode or not
     /// - Parameter isPrivateMode: Is private mode enabled or not
     func removeAllTabs(isPrivateMode: Bool)

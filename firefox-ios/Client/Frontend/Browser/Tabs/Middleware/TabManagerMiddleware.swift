@@ -819,6 +819,7 @@ final class TabManagerMiddleware: FeatureFlaggable, CanRemoveQuickActionBookmark
                 windowUUID: windowUUID,
                 actionType: MainMenuActionType.updateCurrentTabInfo,
                 currentTabInfo: MainMenuTabInfo(
+                    isPrivate: selectedTab.isPrivate,
                     tabID: selectedTab.tabUUID,
                     url: selectedTab.url,
                     canonicalURL: selectedTab.canonicalURL?.displayURL,

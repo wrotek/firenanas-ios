@@ -377,6 +377,7 @@ class Tab: NSObject,
 
             UserScriptManager.shared.injectUserScriptsIntoWebView(
                 webView,
+                isPrivateTab: isPrivate,
                 nightMode: nightMode,
                 noImageMode: noImageMode,
                 backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
@@ -395,6 +396,7 @@ class Tab: NSObject,
             )
             UserScriptManager.shared.injectUserScriptsIntoWebView(
                 webView,
+                isPrivateTab: isPrivate,
                 nightMode: nightMode,
                 noImageMode: noImageMode,
                 backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
@@ -560,19 +562,20 @@ class Tab: NSObject,
         // which allows the content appear beneath the toolbars in the BrowserViewController
         webView.scrollView.layer.masksToBounds = false
 
-        restore(webView, interactionState: restoreSessionData)
-
-        self.webView = webView
-
-        configureEdgeSwipeGestureRecognizers()
-
         UserScriptManager.shared.injectUserScriptsIntoWebView(
             webView,
+            isPrivateTab: isPrivate,
             nightMode: nightMode,
             noImageMode: noImageMode,
             backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
                 && BackgroundAudioHelper.isEnabled(profile.prefs)
         )
+
+        restore(webView, interactionState: restoreSessionData)
+
+        self.webView = webView
+
+        configureEdgeSwipeGestureRecognizers()
 
         tabDelegate?.tab(self, didCreateWebView: webView)
         webViewLoadingObserver = webView.observe(\.isLoading) { [weak self] _, _ in

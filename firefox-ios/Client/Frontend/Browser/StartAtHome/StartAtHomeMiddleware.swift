@@ -63,16 +63,17 @@ final class StartAtHomeMiddleware {
         }
 
         if startAtHomeManager.shouldStartAtHome(with: dateProvider.now()) {
-            let wasLastSessionPrivate = tabManager.selectedTab?.isPrivate ?? false
-            let scannableTabs = wasLastSessionPrivate ? tabManager.privateTabs : tabManager.normalTabs
+            let usePrivateTab = prefs.boolForKey(PrefsKeys.Settings.privateBrowsingByDefault) == true
+                || tabManager.selectedTab?.isPrivate == true
+            let scannableTabs = usePrivateTab ? tabManager.privateTabs : tabManager.normalTabs
             let existingHomeTab = startAtHomeManager.scanForExistingHomeTab(in: scannableTabs,
                                                                             with: prefs)
             let tabToSelect = createStartAtHomeTab(tabManager: tabManager,
                                                    withExistingTab: existingHomeTab,
-                                                   inPrivateMode: wasLastSessionPrivate,
+                                                   inPrivateMode: usePrivateTab,
                                                    and: prefs)
 
-            logger.log("Start at home triggered with last session private \(wasLastSessionPrivate)",
+            logger.log("Start at home triggered with private mode \(usePrivateTab)",
                        level: .debug,
                        category: .tabs)
             tabManager.selectTab(tabToSelect)
@@ -110,6 +111,7 @@ final class StartAtHomeMiddleware {
             return home
         }
 
-        return tabManager.selectedTab ?? tabManager.addTab()
+        if let selected = tabManager.selectedTab, selected.isPrivate == privateMode { return selected }
+        return tabManager.addTab(isPrivate: privateMode)
     }
 }

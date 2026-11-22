@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Userscript frame fixture</title>
+<body>
+<p id="marker">Child document</p>
+<script>parent.postMessage('userscript-frame-ready', location.origin);</script>
+</body>
+</html>

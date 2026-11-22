@@ -294,7 +294,7 @@ class BrowserViewController: UIViewController,
     private weak var observedVerticalBarWebView: WKWebView?
 
     private var shouldUseVerticalBarBackground: Bool {
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         if #available(iOS 27.1, *) {
             return traitCollection.verticalBarEdge != .unspecified
         }
@@ -578,7 +578,7 @@ class BrowserViewController: UIViewController,
         return traitCollection.duoExpanded && !scrollController.isToolbarFullyExpanded
     }
 
-    #if compiler(>=6.4)
+    #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
     @available(iOS 27.1, *)
     override var preferredVerticalBarBehavior: UIVerticalBarBehavior {
         // `disabled` state forces the Duo's status bar to be laid out horizontally.
@@ -587,7 +587,7 @@ class BrowserViewController: UIViewController,
     #endif
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         // For iPhone Duo we let the system style the status bar based on the content beneath.
         if #available(iOS 27.1, *), traitCollection.verticalBarEdge != .unspecified {
             return .default
@@ -1156,7 +1156,7 @@ class BrowserViewController: UIViewController,
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         if #available(iOS 27.1, *) {
             registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _) in
                 self.updateVerticalBarBackground()
@@ -1690,7 +1690,7 @@ class BrowserViewController: UIViewController,
             // Skip other trait changes like Dark Mode, App Moving to Background State that don't affect layout.
             if traitCollection.verticalSizeClass != previousTraitCollection?.verticalSizeClass ||
                 traitCollection.horizontalSizeClass != previousTraitCollection?.horizontalSizeClass {
-                #if compiler(>=6.4)
+                #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
                 if #available(iOS 27.1, *) {
                     setNeedsUpdateOfVerticalBarConfiguration()
                 }
@@ -3547,7 +3547,7 @@ class BrowserViewController: UIViewController,
 
         if let uuid = uuid, let tab = tabManager.getTabForUUID(uuid: uuid) {
             tabManager.selectTab(tab)
-        } else if let tab = tabManager.getTabForURL(url) {
+        } else if let tab = tabManager.tabs.first(where: { $0.isPrivate == isPrivate && $0.webView?.url == url }) {
             tabManager.selectTab(tab)
         } else {
             openURLInNewTab(url, isPrivate: isPrivate)

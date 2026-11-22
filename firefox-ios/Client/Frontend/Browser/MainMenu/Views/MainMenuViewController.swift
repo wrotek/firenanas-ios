@@ -238,7 +238,7 @@ class MainMenuViewController: UIViewController,
     private func updateCloseButtonPlacement() {
         guard let navigationController else { return }
         let usesVerticalBar: Bool = {
-            #if compiler(>=6.4)
+            #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
             if #available(iOS 27.1, *) {
                 switch traitCollection.verticalBarEdge {
                 case .leading, .trailing:

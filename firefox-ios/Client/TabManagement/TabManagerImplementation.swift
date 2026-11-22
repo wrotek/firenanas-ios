@@ -100,6 +100,10 @@ final class TabManagerImplementation: NSObject,
         return uuid
     }
 
+    private var privateBrowsingByDefault: Bool {
+        profile.prefs.boolForKey(PrefsKeys.Settings.privateBrowsingByDefault) == true
+    }
+
     private var shouldClearPrivateTabs: Bool {
         // FXIOS-9519: By default if no bool value is set we close the private tabs and mark it true
         return profile.prefs.boolForKey(PrefsKeys.Settings.closePrivateTabs) ?? true
@@ -227,6 +231,15 @@ final class TabManagerImplementation: NSObject,
         for tab in tabsToRemove {
             removeTab(tab.tabUUID)
         }
+    }
+
+    func discardPrivateTabsForWindowClose() async {
+        guard !privateTabs.isEmpty else { return }
+        removeAllTabs(isPrivateMode: true)
+        let window = WindowData(id: windowUUID,
+                                activeTabId: selectedTabUUID ?? UUID(),
+                                tabData: generateTabDataForSaving())
+        await tabDataStore.saveWindowData(window: window, forced: true)
     }
 
     func removeAllTabs(isPrivateMode: Bool) {
@@ -541,7 +554,7 @@ final class TabManagerImplementation: NSObject,
 
     private func ensureAtLeastOneSelectedTab() {
         guard tabs.isEmpty else { return }
-        let newTab = addTab()
+        let newTab = addTab(isPrivate: privateBrowsingByDefault)
         selectTab(newTab)
     }
 
@@ -613,10 +626,7 @@ final class TabManagerImplementation: NSObject,
             AppEventQueue.completed(.tabRestoration(windowUUID))
         }
 
-        let nonPrivateTabs = window?.tabData.filter { !$0.isPrivate }
-
         guard let windowData = window else {
-            // Always make sure there is a single normal tab
             // Note: this is where the first tab in a newly-created browser window will be added
             legacyGenerateEmptyTab()
             logger.log("Not restoring tabs because there is no window data.",
@@ -625,10 +635,8 @@ final class TabManagerImplementation: NSObject,
             return
         }
 
-        guard let nonPrivateTabs,
-              !nonPrivateTabs.isEmpty else {
-            // Always make sure there is a single normal tab
-            // Note: this is where the first tab in a newly-created browser window will be added
+        let canRestorePrivateTabs = privateBrowsingByDefault && !shouldClearPrivateTabs
+        guard windowData.tabData.contains(where: { !$0.isPrivate || canRestorePrivateTabs }) else {
             legacyGenerateEmptyTab()
             logger.log("Not restoring tabs because there is no tab data on the window data.",
                        level: .warning,
@@ -723,7 +731,9 @@ final class TabManagerImplementation: NSObject,
 
     private func handleTabSelectionAfterRestore(tabToSelect: Tab?) {
         assert(Thread.isMainThread)
-        if let tabToSelect {
+        if privateBrowsingByDefault, tabToSelect?.isPrivate != true {
+            selectTab(mostRecentTab(inTabs: privateTabs) ?? addTab(isPrivate: true))
+        } else if let tabToSelect {
             selectTab(tabToSelect)
         } else {
             // If `tabToSelect` is nil after restoration, force selection of the most recent normal tab if one exists.
@@ -760,7 +770,7 @@ final class TabManagerImplementation: NSObject,
 
     /// Creates the webview so needs to live on the main thread
     private func legacyGenerateEmptyTab() {
-        let newTab = addTab()
+        let newTab = addTab(isPrivate: privateBrowsingByDefault)
         selectTab(newTab)
     }
 

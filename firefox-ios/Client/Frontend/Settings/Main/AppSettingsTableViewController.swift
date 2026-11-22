@@ -375,6 +375,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
 
     private func getGeneralSettings() -> [SettingSection] {
         var generalSettings: [Setting] = [
+            PersonalScriptSetting(title: NSAttributedString(string: "Userscripts")),
             BrowsingSetting(settings: self, settingsDelegate: parentCoordinator),
             SearchSetting(
                 settingsDelegate: parentCoordinator,
@@ -435,6 +436,14 @@ class AppSettingsTableViewController: SettingsTableViewController,
         privacySettings.append(ClearPrivateDataSetting(settings: self, settingsDelegate: parentCoordinator))
 
         if let profile {
+            privacySettings.append(BoolSetting(
+                prefs: profile.prefs,
+                theme: currentTheme(),
+                prefKey: PrefsKeys.Settings.privateBrowsingByDefault,
+                defaultValue: false,
+                titleText: .PrivateBrowsingByDefaultTitle,
+                statusText: .PrivateBrowsingByDefaultDescription
+            ))
             privacySettings.append(
                 BoolSetting(
                     prefs: profile.prefs,

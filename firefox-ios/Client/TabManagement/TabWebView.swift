@@ -119,7 +119,7 @@ class TabWebView: WKWebView, MenuHelperWebViewInterface, ThemeApplicable, Notifi
         fatalError("init(coder:) has not been implemented")
     }
 
-    #if compiler(>=6.4)
+    #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
     // One-way opt-in: WebKit exposes no reset to automatic obscured insets after an explicit value.
     // Keep updating insets after the vertical bar disappears.
     private var usesVerticalBarInsets = false
@@ -276,7 +276,7 @@ class TabWebView: WKWebView, MenuHelperWebViewInterface, ThemeApplicable, Notifi
     // MARK: - ThemeApplicable
 
     func updateBackgroundForNightMode(_ enabled: Bool) {
-        #if compiler(>=6.4)
+        #if compiler(>=6.4) && !FIREFOX_IOS_27_0_SDK
         let useAutomaticBackground = !enabled || usesVerticalBarInsets
         #else
         let useAutomaticBackground = !enabled

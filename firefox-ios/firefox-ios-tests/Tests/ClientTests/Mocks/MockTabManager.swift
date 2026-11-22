@@ -93,6 +93,8 @@ class MockTabManager: TabManager {
         removeTabCalledWith.append(tabUUID)
     }
 
+    func discardPrivateTabsForWindowClose() async { removeAllTabs(isPrivateMode: true) }
+
     func removeAllTabs(isPrivateMode: Bool) {
         removeAllTabsCalledWith.append(isPrivateMode)
     }

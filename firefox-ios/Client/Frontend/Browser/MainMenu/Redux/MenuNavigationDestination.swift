@@ -11,6 +11,7 @@ enum MainMenuNavigationDestination: Equatable {
     case defaultBrowser
     case downloads
     case editBookmark
+    case userscripts
     case findInPage
     case history
     case passwords

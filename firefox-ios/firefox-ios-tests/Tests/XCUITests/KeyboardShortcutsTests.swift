@@ -32,6 +32,32 @@ class KeyboardShortcutsTests: BaseTestCase {
         tabTrayScreen = TabTrayScreen(app: app)
     }
 
+    func testCommandCommaOpensFirefoxSettings() {
+        let settings = app.tables[AccessibilityIdentifiers.Settings.tableViewController]
+        pressShortcut(",", until: { settings.waitForExistence(timeout: shortcutAttemptTimeout) },
+                      failureMessage: "Command-comma did not open Firefox Settings")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    func testQuitDiscardsPrivateTabsWhenReopenedOnIPad() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("Requires an iPad window") }
+        pressShortcut("p", modifierFlags: [.command, .shift],
+                      until: { homePageScreen.privateHomeTitleExists(timeout: shortcutAttemptTimeout) },
+                      failureMessage: "Could not open private browsing")
+        pressShortcut("t", until: { toolbarScreen.tabsButtonHasValue("2", timeout: shortcutAttemptTimeout) },
+                      failureMessage: "Could not open a second private tab")
+
+        app.typeKey("q", modifierFlags: [.command, .alternate])
+        let closed = NSPredicate { _, _ in self.app.state != .runningForeground }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: closed, object: nil)],
+                                     timeout: 10), .completed)
+        app.activate()
+        pressShortcut("p", modifierFlags: [.command, .shift],
+                      until: { homePageScreen.privateHomeTitleExists(timeout: shortcutAttemptTimeout) },
+                      failureMessage: "Could not reopen private browsing")
+        toolbarScreen.assertTabsButtonValue(expectedCount: "1")
+    }
+
     // https://mozilla.testrail.io/index.php?/cases/view/2307079
     // Regression
     func testOpenAndCloseTabWithKeyboardShortcut() {

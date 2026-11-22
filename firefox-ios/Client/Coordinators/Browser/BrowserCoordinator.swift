@@ -710,6 +710,17 @@ final class BrowserCoordinator: BaseCoordinator,
         browserViewController.openBookmarkEditPanel(urlString: urlString)
     }
 
+    func showUserscripts() {
+        guard let tab = tabManager.selectedTab, let webView = tab.webView else { return }
+        let list = PersonalScriptList(style: .insetGrouped)
+        let isPrivate = tab.isPrivate
+        list.siteView = webView
+        list.openTab = { [weak self, weak list] url in
+            list?.dismiss(animated: true) { self?.browserViewController.openURLInNewTab(url, isPrivate: isPrivate) }
+        }
+        router.present(UINavigationController(rootViewController: list), animated: true)
+    }
+
     func showFindInPage() {
         browserViewController.updateFindInPageVisibility(isVisible: true)
     }

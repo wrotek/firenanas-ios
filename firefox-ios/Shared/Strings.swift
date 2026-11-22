@@ -1360,6 +1360,11 @@ extension String {
             tableName: nil,
             value: "Clear Recent History",
             comment: "A label indicating the keyboard shortcut of clearing recent history. This label is displayed in the Discoverability overlay when a user presses the Command key. The Discoverability overlay and shortcut become available only when a user has connected a hardware keyboard to an iPad. See https://drive.google.com/file/d/1gH3tbvDceg7yG5N67NIHS-AXgDgCzBHN/view?usp=sharing for more details.")
+        public static let CloseWindowAndPrivateTabs = MZLocalizedString(
+            key: "Hotkeys.CloseWindowAndPrivateTabs",
+            tableName: nil,
+            value: "Close Window and Discard Private Tabs",
+            comment: "Command-Option-Q menu item on iPad. Closes this window and discards its private tabs.")
         public static let CloseCurrentTab = MZLocalizedString(
             key: "Hotkeys.CloseTab.DiscoveryTitle",
             tableName: nil,
@@ -9407,6 +9412,16 @@ extension String {
         tableName: nil,
         value: nil,
         comment: "Block pop-up windows setting")
+    public static let PrivateBrowsingByDefaultTitle = MZLocalizedString(
+        key: "Settings.PrivateBrowsingByDefault.Title",
+        tableName: "PrivateBrowsing",
+        value: "Private Browsing by Default",
+        comment: "Title of the private browsing default switch in Settings.")
+    public static let PrivateBrowsingByDefaultDescription = MZLocalizedString(
+        key: "Settings.PrivateBrowsingByDefault.Description",
+        tableName: "PrivateBrowsing",
+        value: "Start Firefox in a private tab and open links from other apps privately.",
+        comment: "Explanation of when Firefox uses the private browsing default.")
     public static let AppSettingsClosePrivateTabsTitle = MZLocalizedString(
         key: "Close Private Tabs",
         tableName: "PrivateBrowsing",

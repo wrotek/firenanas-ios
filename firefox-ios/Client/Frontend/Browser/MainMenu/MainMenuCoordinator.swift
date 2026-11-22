@@ -18,6 +18,9 @@ protocol MainMenuCoordinatorDelegate: AnyObject {
     func showSettings(at destination: Route.SettingsSection)
 
     @MainActor
+    func showUserscripts()
+
+    @MainActor
     func showFindInPage()
 
     @MainActor
@@ -123,6 +126,9 @@ class MainMenuCoordinator: BaseCoordinator {
 
         case .editBookmark:
             navigationHandler?.editBookmarkForCurrentTab()
+
+        case .userscripts:
+            navigationHandler?.showUserscripts()
 
         case .findInPage:
             navigationHandler?.showFindInPage()

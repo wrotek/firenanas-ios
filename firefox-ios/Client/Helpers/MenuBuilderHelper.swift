@@ -13,6 +13,7 @@ class MenuBuilderHelper {
     }
 
     func mainMenu(for builder: UIMenuBuilder) {
+        builder.remove(menu: .preferences)
         builder.insertChild(makeApplicationMenu(), atStartOfMenu: .application)
         builder.insertChild(makeFileMenu(), atStartOfMenu: .file)
         builder.replace(menu: .find, with: makeFindMenu())
@@ -25,18 +26,17 @@ class MenuBuilderHelper {
     }
 
     private func makeApplicationMenu() -> UIMenu {
-        return UIMenu(
-            options: .displayInline,
-            children: [
-                UIKeyCommand(
-                    title: .AppSettingsTitle,
-                    action: #selector(BrowserViewController.openSettingsKeyCommand),
-                    input: ",",
-                    modifierFlags: [.command, .alternate],
-                    discoverabilityTitle: .AppSettingsTitle
-                )
-            ]
-        )
+        let settings = UIKeyCommand(title: .AppSettingsTitle,
+                                    action: #selector(BrowserViewController.openSettingsKeyCommand),
+                                    input: ",",
+                                    modifierFlags: .command)
+        settings.wantsPriorityOverSystemBehavior = true
+        let closeWindow = UIKeyCommand(title: .KeyboardShortcuts.CloseWindowAndPrivateTabs,
+                                       action: #selector(BrowserWindow.closeWindowAndPrivateTabs),
+                                       input: "q",
+                                       modifierFlags: [.command, .alternate])
+        closeWindow.wantsPriorityOverSystemBehavior = true
+        return UIMenu(options: .displayInline, children: [settings, closeWindow])
     }
 
     private func makeFileMenu() -> UIMenu {

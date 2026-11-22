@@ -31,3 +31,8 @@
 /* Will be displayed in Settings under 'Close Private Tabs' */
 "When Leaving Private Browsing" = "When Leaving Private Browsing";
 
+/* Title of the private browsing default switch in Settings. */
+"Settings.PrivateBrowsingByDefault.Title" = "Private Browsing by Default";
+
+/* Explanation of when Firefox uses the private browsing default. */
+"Settings.PrivateBrowsingByDefault.Description" = "Start Firefox in a private tab and open links from other apps privately.";
