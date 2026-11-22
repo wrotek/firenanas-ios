@@ -1,5 +1,6 @@
 ## Global instructions
 
+- Commit the changes for each completed task before reporting it finished. Leave unrelated working-tree changes out of the commit.
 - When refactoring existing code, check relevant files for existing tests and update them if necessary.
 - When adding new code, prefer to write easily mockable and testable code, and include tests where applicable.
 - Limit the amount of comments you put in the code to a strict minimum. You should almost never add comments, except sometimes on non-trivial code, function definitions if the arguments aren't self-explanatory, and class definitions and their members.
