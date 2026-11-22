@@ -1040,13 +1040,16 @@ final class SearchViewController: SiteTableViewController,
 
 // MARK: - Keyboard shortcuts
 extension SearchViewController {
+    var hasSelectedSuggestion: Bool {
+        tableView.indexPathForSelectedRow != nil
+    }
+
     func handleKeyCommands(sender: UIKeyCommand) {
         let initialSection: Int = firstNonEmptySection() ?? 0
         guard let current = tableView.indexPathForSelectedRow else {
             let initialSectionCount = tableView(tableView, numberOfRowsInSection: initialSection)
             if sender.input == UIKeyCommand.inputDownArrow, initialSectionCount > 0 {
                 let next = IndexPath(item: 0, section: initialSection)
-                self.tableView(tableView, didHighlightRowAt: next)
                 tableView.selectRow(at: next, animated: false, scrollPosition: .top)
             }
             return
@@ -1056,13 +1059,17 @@ extension SearchViewController {
         let nextItem: Int
         guard let input = sender.input else { return }
         switch input {
+        case "\r":
+            guard current.row < self.tableView(tableView, numberOfRowsInSection: current.section) else { return }
+            self.tableView(tableView, didSelectRowAt: current)
+            return
         case UIKeyCommand.inputUpArrow:
             // we're going down, we should check if we've reached the first item in this section.
             if current.item == 0 {
                 // We have, so check if we can decrement the section.
                 if current.section == initialSection {
                     // We've reached the first item in the first section.
-                    searchDelegate?.searchViewController(self, didHighlightText: viewModel.searchQuery, search: false)
+                    tableView.deselectRow(at: current, animated: false)
                     return
                 } else {
                     let currentSection = current.section
@@ -1096,7 +1103,6 @@ extension SearchViewController {
         }
         guard nextItem >= 0 else { return }
         let next = IndexPath(item: nextItem, section: nextSection)
-        self.tableView(tableView, didHighlightRowAt: next)
         tableView.selectRow(at: next, animated: false, scrollPosition: .middle)
     }
 }

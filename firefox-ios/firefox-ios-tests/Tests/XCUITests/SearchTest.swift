@@ -375,6 +375,22 @@ class SearchTests: FeatureFlaggedTestBase {
         validateSearchSuggestionText(typeText: "localhost")
     }
 
+    func testKeyboardOpensSelectedSearchSuggestion() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Requires hardware key event support") }
+        app.launch()
+        typeTextAndValidateSearchSuggestions(text: "g", isSwitchOn: true)
+        let cells = app.tables["SiteTable"].cells
+        let expectedQuery = cells.element(boundBy: 1).staticTexts.firstMatch.label
+        app.typeKey(.downArrow, modifierFlags: [])
+        app.typeKey(.downArrow, modifierFlags: [])
+        app.typeKey(.downArrow, modifierFlags: [])
+        app.typeKey(.upArrow, modifierFlags: [])
+        XCTAssertTrue(cells.element(boundBy: 1).isSelected)
+        app.typeKey(.return, modifierFlags: [])
+        mozWaitForElementToNotExist(app.tables["SiteTable"])
+        mozWaitForValueContains(urlBarAddress, value: expectedQuery)
+    }
+
     // https://mozilla.testrail.io/index.php?/cases/view/2306886
     // SmokeTest
     func testBottomViewURLBar_trendingRecentSearchesExperimentOff() throws {

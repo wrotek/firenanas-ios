@@ -344,12 +344,6 @@ extension BrowserViewController {
     // MARK: - KeyCommands
 
     override var keyCommands: [UIKeyCommand]? {
-        let searchLocationCommands = [
-            // Navigate the suggestions
-            UIKeyCommand(action: #selector(moveURLCompletionKeyCommand(sender:)), input: UIKeyCommand.inputDownArrow),
-            UIKeyCommand(action: #selector(moveURLCompletionKeyCommand(sender:)), input: UIKeyCommand.inputUpArrow),
-        ]
-
         let overridesTextEditing = [
             UIKeyCommand(
                 action: #selector(nextTabKeyCommand),
@@ -379,11 +373,10 @@ extension BrowserViewController {
             UIKeyCommand(action: #selector(showTabTrayKeyCommand), input: "\\", modifierFlags: [.command, .shift]),
         ]
 
-        searchLocationCommands.forEach { $0.wantsPriorityOverSystemBehavior = true }
         overridesTextEditing.forEach { $0.wantsPriorityOverSystemBehavior = true }
         windowShortcuts.forEach { $0.wantsPriorityOverSystemBehavior = true }
 
-        let commands = [
+        var commands = [
             UIKeyCommand(action: #selector(undoLastTabClosedKeyCommand), input: "t", modifierFlags: [.command, .shift]),
             UIKeyCommand(action: #selector(newNormalTabKeyCommand), input: "n", modifierFlags: [.command, .shift]),
             UIKeyCommand(action: #selector(zoomIn), input: "=", modifierFlags: .command),
@@ -400,6 +393,18 @@ extension BrowserViewController {
             UIKeyCommand(action: #selector(selectTabSeven), input: "7", modifierFlags: .command),
             UIKeyCommand(action: #selector(selectTabEight), input: "8", modifierFlags: .command),
         ] + windowShortcuts
+
+        if let searchController, searchController.viewIfLoaded?.superview != nil {
+            var inputs = [UIKeyCommand.inputDownArrow, UIKeyCommand.inputUpArrow]
+            if searchController.hasSelectedSuggestion {
+                inputs.append("\r")
+            }
+            commands += inputs.map { input in
+                let command = UIKeyCommand(action: #selector(moveURLCompletionKeyCommand(sender:)), input: input)
+                command.wantsPriorityOverSystemBehavior = true
+                return command
+            }
+        }
 
         let isEditingText = tabManager.selectedTab?.isEditing ?? false
 
