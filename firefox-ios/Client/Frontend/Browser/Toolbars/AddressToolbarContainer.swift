@@ -4,6 +4,7 @@
 
 import Common
 import Redux
+import Shared
 import ToolbarKit
 import UIKit
 
@@ -92,6 +93,24 @@ final class AddressToolbarContainer: UIView,
 
     private var toolbar: BrowserAddressToolbar {
         return regularToolbar
+    }
+
+    private(set) lazy var separateSearchField: UISearchTextField = .build { field in
+        field.placeholder = "Search"
+        field.accessibilityLabel = "Web search"
+        field.accessibilityIdentifier = "SeparateWebSearchField"
+        field.returnKeyType = .search
+        field.autocorrectionType = .no
+        field.autocapitalizationType = .none
+        field.clearButtonMode = .whileEditing
+        field.isHidden = true
+    }
+    private var separateSearchEnabled = false
+    private var searchFieldWidth: NSLayoutConstraint?
+
+    func refreshSeparateSearchPreference() {
+        separateSearchEnabled = profile?.prefs.boolForKey(PrefsKeys.SearchSettings.separateSearchField) ?? false
+        setNeedsLayout()
     }
 
     private var searchTerm = ""
@@ -222,6 +241,7 @@ final class AddressToolbarContainer: UIView,
         self.profile = profile
         self.delegate = delegate
         self.isUnifiedSearchEnabled = isUnifiedSearchEnabled
+        refreshSeparateSearchPreference()
         setupLayout(isBottomSearchBar: isBottomSearchBar)
         subscribeToRedux()
     }
@@ -424,6 +444,12 @@ final class AddressToolbarContainer: UIView,
     }
 
     override func layoutSubviews() {
+        let showsSearch = separateSearchEnabled && traitCollection.userInterfaceIdiom == .pad && bounds.width >= 700
+        let width = showsSearch ? min(260, bounds.width * 0.25) : 0
+        if !showsSearch, separateSearchField.isFirstResponder { separateSearchField.resignFirstResponder() }
+        separateSearchField.isHidden = !showsSearch
+        searchFieldWidth?.constant = width
+        toolbarTrailingConstraint?.constant = showsSearch ? -(width + UX.toolbarHorizontalPadding) : 0
         super.layoutSubviews()
         guard #available(iOS 26.0, *) else { return }
 
@@ -542,6 +568,14 @@ final class AddressToolbarContainer: UIView,
 
         setupToolbarConstraints(isBottomSearchBar: isBottomSearchBar)
         setupSkeletonAddressBarsLayout(isBottomSearchBar: isBottomSearchBar)
+        addSubview(separateSearchField)
+        let width = separateSearchField.widthAnchor.constraint(equalToConstant: 0)
+        searchFieldWidth = width
+        NSLayoutConstraint.activate([
+            width,
+            separateSearchField.leadingAnchor.constraint(equalTo: toolbar.trailingAnchor),
+            separateSearchField.centerYAnchor.constraint(equalTo: toolbar.centerYAnchor),
+        ])
 
         addSubview(addNewTabView)
         addNewTabLeadingConstraint = addNewTabView.leadingAnchor.constraint(equalTo: trailingAnchor)
@@ -638,6 +672,8 @@ final class AddressToolbarContainer: UIView,
 
     // MARK: - ThemeApplicable
     func applyTheme(theme: Theme) {
+        separateSearchField.textColor = theme.colors.textPrimary
+        separateSearchField.backgroundColor = theme.colors.layer5
         regularToolbar.applyTheme(theme: theme)
         if toolbarHelper.isSwipingTabsEnabled {
             leftSkeletonAddressBar.applyTheme(theme: theme)
@@ -841,6 +877,10 @@ final class AddressToolbarContainer: UIView,
 
     @objc
     private func escapeKeyCommand() {
+        if separateSearchField.isFirstResponder {
+            separateSearchField.resignFirstResponder()
+            return
+        }
         guard let windowUUID else { return }
         guard state?.addressToolbar.isEditing ?? false else { return }
 

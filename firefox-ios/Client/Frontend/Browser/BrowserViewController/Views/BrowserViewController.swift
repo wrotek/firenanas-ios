@@ -1414,6 +1414,7 @@ class BrowserViewController: UIViewController,
     }
 
     private func onSettingsDismissed() {
+        addressToolbarContainer.refreshSeparateSearchPreference()
         // FXIOS-13959: Changing address toolbar position from settings prevents content interaction homepage/webpage
         // This bug is only happening in iOS 15 + 16
         // Trigger a layout refresh to correctly position mask for translucent toolbars
@@ -1448,6 +1449,10 @@ class BrowserViewController: UIViewController,
             isUnifiedSearchEnabled: isUnifiedSearchEnabled,
             isBottomSearchBar: isBottomSearchBar
         )
+        let searchField = addressToolbarContainer.separateSearchField
+        searchField.delegate = self
+        searchField.addTarget(self, action: #selector(updateSeparateSearch), for: [.editingDidBegin, .editingChanged])
+        searchField.addTarget(self, action: #selector(endSeparateSearch), for: .editingDidEnd)
         addressToolbarContainer.applyTheme(theme: currentTheme())
         addressToolbarContainer.addToParent(parent: isBottomSearchBar ? overKeyboardContainer : header)
 
@@ -2234,6 +2239,16 @@ class BrowserViewController: UIViewController,
     // MARK: - SearchViewController
 
     fileprivate func createSearchControllerIfNeeded() {
+        let field = addressToolbarContainer.separateSearchField
+        let scope: SearchViewModel.SuggestionScope
+        if field.isHidden {
+            scope = .combined
+        } else {
+            scope = field.isFirstResponder ? .engine : .addresses
+        }
+        if let searchController, searchController.viewModel.suggestionScope != scope {
+            destroySearchController()
+        }
         guard self.searchController == nil else { return }
 
         let isPrivate = tabManager.selectedTab?.isPrivate ?? false
@@ -2251,6 +2266,7 @@ class BrowserViewController: UIViewController,
             trendingSearchClient: trendingClient,
             recentSearchProvider: recentSearchProvider
         )
+        searchViewModel.suggestionScope = scope
         let searchController = SearchViewController(profile: profile,
                                                     viewModel: searchViewModel,
                                                     tabManager: tabManager)
@@ -4664,6 +4680,9 @@ extension BrowserViewController: SearchViewControllerDelegate {
     ) {
         guard let tab = tabManager.selectedTab else { return }
 
+        if searchViewController.viewModel.suggestionScope == .engine {
+            addressToolbarContainer.separateSearchField.resignFirstResponder()
+        }
         searchTelemetry.shouldSetUrlTypeSearch = true
         finishEditingAndSubmit(url, visitType: VisitType.typed, forTab: tab)
     }
@@ -4725,11 +4744,16 @@ extension BrowserViewController: SearchViewControllerDelegate {
         didHighlightText text: String,
         search: Bool
     ) {
+        guard searchViewController.viewModel.suggestionScope != .engine else { return }
         searchViewController.searchTelemetry?.interactionType = .refined
         setLocationView(text: text, search: search)
     }
 
     func searchViewController(_ searchViewController: SearchViewController, didAppend text: String) {
+        if searchViewController.viewModel.suggestionScope == .engine {
+            addressToolbarContainer.separateSearchField.text = text
+            return
+        }
         searchViewController.searchTelemetry?.interactionType = .pasted
         setLocationView(text: text, search: false)
     }
@@ -4781,6 +4805,7 @@ extension BrowserViewController: SearchViewControllerDelegate {
 
 extension BrowserViewController: TabManagerDelegate {
     func tabManager(_ tabManager: TabManager, didSelectedTabChange selectedTab: Tab, previousTab: Tab?, isRestoring: Bool) {
+        addressToolbarContainer.separateSearchField.resignFirstResponder()
         // Failing to have a non-nil webView by this point will cause the toolbar scrolling behaviour to regress,
         // back/forward buttons never to become enabled, etc. on tab restore after launch. [FXIOS-9785, FXIOS-9781]
         assert(selectedTab.webView != nil, "Setup will fail if the webView is not initialized for selectedTab")
@@ -5333,5 +5358,31 @@ extension BrowserViewController {
 
     func trackNotificationPermission() async {
         _ = await NotificationManager().getNotificationSettings(sendTelemetry: true)
+    }
+}
+
+extension BrowserViewController: UITextFieldDelegate {
+    @objc private func updateSeparateSearch(_ field: UITextField) {
+        if addressToolbarContainer.inOverlayMode { overlayManager.finishEditing(shouldCancelLoading: false) }
+        guard let query = field.text, !query.isEmpty else {
+            hideSearchController()
+            return
+        }
+        showSearchController()
+        searchController?.viewModel.searchQuery = query
+    }
+
+    @objc private func endSeparateSearch(_ field: UITextField) {
+        field.text = ""
+        if searchController?.viewModel.suggestionScope == .engine { destroySearchController() }
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        guard let tab = tabManager.selectedTab,
+              let query = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !query.isEmpty else { return false }
+        textField.resignFirstResponder()
+        submitSearchText(query, forTab: tab)
+        return false
     }
 }

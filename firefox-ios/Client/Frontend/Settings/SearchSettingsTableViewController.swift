@@ -109,6 +109,7 @@ final class SearchSettingsTableViewController: ThemedTableViewController,
     private enum SearchSuggestItem: Int, CaseIterable {
         case defaultSuggestions
         case privateSuggestions
+        case separateSearchField
     }
 
     private enum FirefoxSuggestItem: Int, CaseIterable {
@@ -255,6 +256,14 @@ final class SearchSettingsTableViewController: ThemedTableViewController,
             switch indexPath.item {
             case SearchSuggestItem.defaultSuggestions.rawValue:
                 configureCellForDefaultSuggestionsAction(cell: cell)
+
+            case SearchSuggestItem.separateSearchField.rawValue:
+                buildSettingWith(prefKey: PrefsKeys.SearchSettings.separateSearchField,
+                                 defaultValue: false,
+                                 titleText: "Separate search field",
+                                 statusText: "Show address and search suggestions in separate fields in wide iPad windows.",
+                                 cell: cell,
+                                 selector: #selector(didToggleSeparateSearchField))
 
             case SearchSuggestItem.privateSuggestions.rawValue:
                 configureCellForPrivateSuggestionsAction(cell: cell)
@@ -550,7 +559,9 @@ final class SearchSettingsTableViewController: ThemedTableViewController,
         case .googleLens:
             return 1
         case .searchEnginesSuggestions:
-            return SearchSuggestItem.allCases.count
+            return SearchSuggestItem.allCases.filter {
+                $0 != .separateSearchField || traitCollection.userInterfaceIdiom == .pad
+            }.count
         case .firefoxSuggestSettings:
             return isFirefoxSuggestFeatureEnabled ? FirefoxSuggestItem.allCases.count : 3
         }
@@ -869,6 +880,10 @@ extension SearchSettingsTableViewController {
     func didToggleSearchSuggestions(_ toggle: ThemedSwitch) {
         // Setting the value in settings dismisses any opt-in.
         model.shouldShowSearchSuggestions = toggle.isOn
+    }
+
+    @objc private func didToggleSeparateSearchField(_ toggle: ThemedSwitch) {
+        profile.prefs.setBool(toggle.isOn, forKey: PrefsKeys.SearchSettings.separateSearchField)
     }
 
     @objc

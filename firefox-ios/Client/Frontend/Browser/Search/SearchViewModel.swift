@@ -58,6 +58,18 @@ class SearchViewModel: FeatureFlaggable,
     weak var delegate: SearchViewDelegate?
     private let isPrivate: Bool
     public private(set) var isBottomSearchBar: Bool
+    enum SuggestionScope {
+        case combined, addresses, engine
+
+        func includes(_ section: SearchListSection) -> Bool {
+            switch section {
+            case .searchSuggestions, .recentSearches, .trendingSearches: return self != .addresses
+            default: return self != .engine
+            }
+        }
+    }
+
+    var suggestionScope: SuggestionScope = .combined
     var savedQuery = ""
     @MainActor
     var searchQuery = "" {
@@ -123,7 +135,9 @@ class SearchViewModel: FeatureFlaggable,
     @MainActor
     var shouldShowSearchEngineSuggestions: Bool {
         let shouldShowSuggestions = searchEnginesManager?.shouldShowSearchSuggestions ?? false
-        return shouldShowSuggestions && !isZeroSearchState
+        guard suggestionScope != .addresses else { return false }
+        let allowsEngineQuery = suggestionScope != .engine || !isPrivate || model.shouldShowPrivateModeSearchSuggestions
+        return shouldShowSuggestions && !isZeroSearchState && allowsEngineQuery
     }
 
     var shouldShowSyncedTabsSuggestions: Bool {
@@ -191,7 +205,7 @@ class SearchViewModel: FeatureFlaggable,
     var shouldShowRecentSearches: Bool {
         let isFeatureOn = featureFlagsProvider.isEnabled(.recentSearches)
         let isSettingsToggleOn = model.shouldShowRecentSearches
-        return isFeatureOn && isSettingsToggleOn && isZeroSearchState
+        return suggestionScope != .addresses && isFeatureOn && isSettingsToggleOn && isZeroSearchState
     }
 
     // Show list of trending searches if user puts focus in the address bar but does not enter any text.
@@ -199,7 +213,7 @@ class SearchViewModel: FeatureFlaggable,
     var shouldShowTrendingSearches: Bool {
         let isFeatureOn = featureFlagsProvider.isEnabled(.trendingSearches)
         let isSettingsToggleOn = model.shouldShowTrendingSearches
-        return isFeatureOn && isSettingsToggleOn && isZeroSearchState
+        return suggestionScope != .addresses && isFeatureOn && isSettingsToggleOn && isZeroSearchState
     }
 
     init(
@@ -231,6 +245,8 @@ class SearchViewModel: FeatureFlaggable,
 
     @MainActor
     func shouldShowHeader(for section: Int) -> Bool {
+        guard let listSection = SearchListSection(rawValue: section),
+              suggestionScope.includes(listSection) else { return false }
         switch section {
         case SearchListSection.recentSearches.rawValue:
             guard !recentSearches.isEmpty else { return false }
@@ -251,8 +267,21 @@ class SearchViewModel: FeatureFlaggable,
     func querySuggestClient() {
         suggestClient?.cancelPendingRequest()
 
+        if suggestionScope == .addresses {
+            suggestions = []
+            searchTabs(for: searchQuery)
+            searchRemoteTabs(for: searchQuery)
+            savedQuery = searchQuery
+            delegate?.reloadTableView()
+            return
+        }
+        if suggestionScope == .engine {
+            suggestions = []
+            delegate?.reloadTableView()
+            guard shouldShowSearchEngineSuggestions else { return }
+        }
         if searchQuery.isEmpty
-            || searchQuery.looksLikeAURL() {
+            || (suggestionScope == .combined && searchQuery.looksLikeAURL()) {
             suggestions = []
             delegate?.reloadTableView()
             return
@@ -287,8 +316,10 @@ class SearchViewModel: FeatureFlaggable,
                     self.suggestions = [self.searchQuery]
                 }
 
-                self.searchTabs(for: self.searchQuery)
-                self.searchRemoteTabs(for: self.searchQuery)
+                if self.suggestionScope != .engine {
+                    self.searchTabs(for: self.searchQuery)
+                    self.searchRemoteTabs(for: self.searchQuery)
+                }
                 self.savedQuery = tempSearchQuery
                 self.searchTelemetry.savedQuery = tempSearchQuery
                 self.delegate?.reloadTableView()
@@ -301,6 +332,7 @@ class SearchViewModel: FeatureFlaggable,
     /// This behaviour is currently geo-locked to the US, so to debug locally ensure your simulator region is set to US.
     @MainActor
     func loadFirefoxSuggestions() async {
+        guard suggestionScope == .combined else { return }
         let includeNonSponsored = shouldShowNonSponsoredSuggestions
         let includeSponsored = shouldShowSponsoredSuggestions
 

@@ -145,6 +145,7 @@ public enum PrefsKeys {
     }
 
     public enum SearchSettings {
+        public static let separateSearchField = "SeparateSearchField"
         public static let showFirefoxBrowsingHistorySuggestions = "FirefoxSuggestBrowsingHistorySuggestions"
         public static let showFirefoxBookmarksSuggestions = "FirefoxSuggestBookmarksSuggestions"
         public static let showFirefoxSyncedTabsSuggestions = "FirefoxSuggestSyncedTabsSuggestions"

@@ -48,6 +48,27 @@ final class SearchViewModelTests: XCTestCase {
         try await super.tearDown()
     }
 
+    func testSeparateFieldsPartitionSuggestionSections() {
+        let engines: Set<SearchListSection> = [.searchSuggestions, .recentSearches, .trendingSearches]
+        for section in SearchListSection.allCases {
+            XCTAssertEqual(SearchViewModel.SuggestionScope.engine.includes(section), engines.contains(section))
+            XCTAssertEqual(SearchViewModel.SuggestionScope.addresses.includes(section), !engines.contains(section))
+            XCTAssertTrue(SearchViewModel.SuggestionScope.combined.includes(section))
+        }
+    }
+
+    func testSeparateSearchFieldRespectsPrivateSuggestionPreference() {
+        let subject = createSubject(isPrivate: true)
+        subject.suggestionScope = .engine
+        searchEnginesManager.shouldShowSearchSuggestions = true
+        searchEnginesManager.shouldShowPrivateModeSearchSuggestions = false
+        subject.searchEnginesManager = searchEnginesManager
+        subject.searchQuery = "test"
+        XCTAssertFalse(subject.shouldShowSearchEngineSuggestions)
+        searchEnginesManager.shouldShowPrivateModeSearchSuggestions = true
+        XCTAssertTrue(subject.shouldShowSearchEngineSuggestions)
+    }
+
     func testHasFirefoxSuggestionsWhenAllConditionsAreFalse() {
         let subject = createSubject()
         searchEnginesManager.shouldShowBookmarksSuggestions = false

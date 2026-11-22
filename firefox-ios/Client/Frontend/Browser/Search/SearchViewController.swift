@@ -337,6 +337,8 @@ final class SearchViewController: SiteTableViewController,
         // their first frames from a later, possibly animated, layout pass.
         defer { settleSearchEngineBarLayout() }
 
+        guard viewModel.suggestionScope != .addresses else { return }
+
         // Add search button first
         searchEngineStackView.addArrangedSubview(searchButton)
         searchButton.widthAnchor.constraint(equalToConstant: UX.buttonsHeight).isActive = true
@@ -698,7 +700,9 @@ final class SearchViewController: SiteTableViewController,
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        switch SearchListSection(rawValue: section)! {
+        guard let listSection = SearchListSection(rawValue: section),
+              viewModel.suggestionScope.includes(listSection) else { return 0 }
+        switch listSection {
         case .recentSearches:
             return viewModel.shouldShowRecentSearches ? viewModel.recentSearches.count : 0
         case .trendingSearches:
