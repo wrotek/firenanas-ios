@@ -37,7 +37,12 @@ class UserScriptManager {
     func reload(_ view: WKWebView, withScripts: Bool) {
         guard let flags = activeViews.object(forKey: view) else { return }
         if withScripts { suspended.remove(view) } else { suspended.add(view) }
-        injectUserScriptsIntoWebView(view, nightMode: flags.nightMode, noImageMode: flags.noImageMode, backgroundAudio: flags.backgroundAudio)
+        injectUserScriptsIntoWebView(
+            view,
+            nightMode: flags.nightMode,
+            noImageMode: flags.noImageMode,
+            backgroundAudio: flags.backgroundAudio
+        )
         view.reload()
     }
 
@@ -76,7 +81,12 @@ class UserScriptManager {
             guard let self else { return }
             for case let view as WKWebView in self.activeViews.keyEnumerator().allObjects {
                 guard let flags = self.activeViews.object(forKey: view) else { continue }
-                self.injectUserScriptsIntoWebView(view, nightMode: flags.nightMode, noImageMode: flags.noImageMode, backgroundAudio: flags.backgroundAudio)
+                self.injectUserScriptsIntoWebView(
+                    view,
+                    nightMode: flags.nightMode,
+                    noImageMode: flags.noImageMode,
+                    backgroundAudio: flags.backgroundAudio
+                )
             }
         }
     }
@@ -189,10 +199,17 @@ class UserScriptManager {
             webView?.configuration.userContentController.addUserScript(noImageModeUserScript)
         }
         if let webView, !isPrivateTab || !webView.configuration.websiteDataStore.isPersistent {
-            let settings = ViewSettings(nightMode: nightMode, noImageMode: noImageMode, backgroundAudio: backgroundAudio)
+            let settings = ViewSettings(
+                nightMode: nightMode,
+                noImageMode: noImageMode,
+                backgroundAudio: backgroundAudio
+            )
             activeViews.setObject(settings, forKey: webView)
-            personalScripts.install(on: webView.configuration.userContentController, enabled: !suspended.contains(webView),
-                                    isPrivate: !webView.configuration.websiteDataStore.isPersistent)
+            personalScripts.install(
+                on: webView.configuration.userContentController,
+                enabled: !suspended.contains(webView),
+                isPrivate: !webView.configuration.websiteDataStore.isPersistent
+            )
         }
         if backgroundAudio {
             webView?.configuration.userContentController.addUserScript(backgroundAudioUserScript)

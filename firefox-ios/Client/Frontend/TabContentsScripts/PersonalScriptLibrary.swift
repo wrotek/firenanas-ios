@@ -19,9 +19,11 @@ struct PersonalScript: Codable, Identifiable, Equatable {
     var lastUpdateCheck: Date?
     var updateStatus: String?
     var previousSource: String?
-    var watchURL: Bool? = nil
-    var dependencies: [String: Data]? = nil
-    var worldName: String { "personal-script-" + id.uuidString + "-" + String(modified.timeIntervalSinceReferenceDate.bitPattern) }
+    var watchURL: Bool?
+    var dependencies: [String: Data]?
+    var worldName: String {
+        "personal-script-" + id.uuidString + "-" + String(modified.timeIntervalSinceReferenceDate.bitPattern)
+    }
     let installed: Date
     var modified: Date
 }
@@ -32,7 +34,9 @@ final class PersonalScriptLibrary {
     private static let syntaxConstructor = syntaxContext?.evaluateScript("(async function(){}).constructor")
     private static let runtimeSource = Bundle.main.url(forResource: "PersonalScriptRuntime", withExtension: "js")
         .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
-    static let actionAliases = ["setClipboard": "GM_setClipboard", "openInTab": "GM_openInTab", "notification": "GM_notification"]
+    static let actionAliases = [
+        "setClipboard": "GM_setClipboard", "openInTab": "GM_openInTab", "notification": "GM_notification",
+    ]
     @MainActor
     final class Interaction {
         weak var view: WKWebView?
@@ -42,8 +46,13 @@ final class PersonalScriptLibrary {
         let openTab: (URL) -> Void
         let notify: (String, String) async throws -> Void
 
-        init(view: WKWebView, script: UUID, copyText: @escaping (String) -> Void, openTab: @escaping (URL) -> Void,
-             notify: @escaping (String, String) async throws -> Void) {
+        init(
+            view: WKWebView,
+            script: UUID,
+            copyText: @escaping (String) -> Void,
+            openTab: @escaping (URL) -> Void,
+            notify: @escaping (String, String) async throws -> Void
+        ) {
             self.view = view
             self.script = script
             self.copyText = copyText
@@ -52,7 +61,10 @@ final class PersonalScriptLibrary {
         }
     }
     var interaction: Interaction?
-    private static let operations = ["getValue", "setValue", "deleteValue", "listValues", "xmlHttpRequest", "setClipboard", "openInTab", "notification"]
+    private static let operations = [
+        "getValue", "setValue", "deleteValue", "listValues", "xmlHttpRequest", "setClipboard", "openInTab",
+        "notification",
+    ]
     private var installed = NSMapTable<WKUserContentController, NSArray>.weakToStrongObjects()
     static let shared = PersonalScriptLibrary()
     private struct Archive: Codable {
@@ -86,7 +98,9 @@ final class PersonalScriptLibrary {
         do {
             let data = try Data(contentsOf: self.file)
             let archive = try JSONDecoder().decode(Archive.self, from: data)
-            guard (1...2).contains(archive.version) else { throw PersonalScriptMetadata.Invalid(reason: "Unknown userscript library version.") }
+            guard (1...2).contains(archive.version) else {
+                throw PersonalScriptMetadata.Invalid(reason: "Unknown userscript library version.")
+            }
             (parsed, compiled) = try prepare(archive.scripts)
             scripts = archive.scripts
         } catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileReadNoSuchFileError {
@@ -158,14 +172,18 @@ final class PersonalScriptLibrary {
     fileprivate static func allows(_ operation: String, _ metadata: PersonalScriptMetadata) -> Bool {
         let grants = metadata.fields["grant"] ?? []
         let legacyAllowed = actionAliases[operation].map(grants.contains) ?? false
-        return legacyAllowed || operation == "reportError" || grants.contains("GM." + operation) || (operation == "xmlHttpRequest" && grants.contains("GM_xmlhttpRequest"))
+        return legacyAllowed || operation == "reportError" || grants.contains("GM." + operation)
+            || (operation == "xmlHttpRequest" && grants.contains("GM_xmlhttpRequest"))
     }
 
     func install(on controller: WKUserContentController, enabled: Bool = true, isPrivate: Bool = false) {
         if let previous = installed.object(forKey: controller) as? [ScriptValueHandler] {
             for handler in previous {
                 handler.invalidate()
-                controller.removeScriptMessageHandler(forName: handler.operation, contentWorld: .world(name: handler.worldName))
+                controller.removeScriptMessageHandler(
+                    forName: handler.operation,
+                    contentWorld: .world(name: handler.worldName)
+                )
             }
         }
         installed.removeObject(forKey: controller)
@@ -187,10 +205,15 @@ final class PersonalScriptLibrary {
     }
 
     func run(_ script: PersonalScript, in view: WKWebView) async throws {
-        guard scripts.contains(script), view.configuration.websiteDataStore.isPersistent || script.allowInPrivateTabs == true,
+        guard scripts.contains(script),
+            view.configuration.websiteDataStore.isPersistent || script.allowInPrivateTabs == true,
               let registration = compiled[script.id] else { return }
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            view.evaluateJavaScript(registration.source, in: nil, in: script.pageWorld ? .page : .world(name: script.worldName)) { result in
+            view.evaluateJavaScript(
+                registration.source,
+                in: nil,
+                in: script.pageWorld ? .page : .world(name: script.worldName)
+            ) { result in
                 continuation.resume(with: result.map { _ in () })
             }
         }
@@ -219,33 +242,50 @@ final class PersonalScriptLibrary {
         sources.append(script.source)
         let body = sources.joined(separator: "\n;\n")
         let grants = meta.fields["grant"] ?? []
-        let storageGrants = script.pageWorld ? [] : operations.map { "GM." + $0 } + ["GM_xmlhttpRequest"] + Array(actionAliases.values)
-        guard (!grants.contains("none") || grants.count == 1),
-              grants.allSatisfy({ (["none", "GM_addStyle", "GM.addStyle", "GM_getResourceText", "GM_getResourceURL", "GM.getResourceText", "GM.getResourceUrl", "GM.getResourceURL", "GM_registerMenuCommand", "GM_unregisterMenuCommand", "GM.registerMenuCommand", "GM.unregisterMenuCommand"] + storageGrants).contains($0) }) else {
+        let storageGrants =
+            script.pageWorld ? [] : operations.map { "GM." + $0 } + ["GM_xmlhttpRequest"] + Array(actionAliases.values)
+        guard !grants.contains("none") || grants.count == 1,
+            grants.allSatisfy({
+                ([
+                    "none", "GM_addStyle", "GM.addStyle", "GM_getResourceText", "GM_getResourceURL",
+                    "GM.getResourceText", "GM.getResourceUrl", "GM.getResourceURL", "GM_registerMenuCommand",
+                    "GM_unregisterMenuCommand", "GM.registerMenuCommand", "GM.unregisterMenuCommand",
+                ] + storageGrants).contains($0)
+            })
+        else {
             throw PersonalScriptMetadata.Invalid(reason: "This script requests an unsupported GM API.")
         }
         guard let context = syntaxContext, let constructor = syntaxConstructor else {
             throw PersonalScriptMetadata.Invalid(reason: "JavaScript validation unavailable.")
         }
-        let arguments = ["GM", "GM_addStyle", "GM_xmlhttpRequest", "GM_getResourceText", "GM_getResourceURL",
-                         "GM_registerMenuCommand", "GM_unregisterMenuCommand", "GM_setClipboard", "GM_openInTab", "GM_notification"]
+        let arguments = [
+            "GM", "GM_addStyle", "GM_xmlhttpRequest", "GM_getResourceText", "GM_getResourceURL",
+            "GM_registerMenuCommand", "GM_unregisterMenuCommand", "GM_setClipboard", "GM_openInTab", "GM_notification",
+        ]
         context.exception = nil
         _ = constructor.construct(withArguments: arguments + [body])
         if let exception = context.exception { throw PersonalScriptMetadata.Invalid(reason: exception.toString()) }
         guard script.canRun else { return nil }
-        let config: [String: Any] = ["inclusions": meta.inclusions, "exclusions": meta.exclusions,
-                                     "name": meta.name, "resources": resources, "enabled": script.enabled,
-                                     "siteOverrides": script.siteOverrides ?? [:],
-                                     "operations": operations.filter { grants.contains("GM." + $0) },
-                                     "grants": grants, "idle": meta.runAt == "document-idle",
-                                     "isolated": !script.pageWorld, "watchURL": script.watchURL ?? false, "state": script.worldName]
+        let config: [String: Any] = [
+            "inclusions": meta.inclusions, "exclusions": meta.exclusions,
+            "name": meta.name, "resources": resources, "enabled": script.enabled,
+            "siteOverrides": script.siteOverrides ?? [:],
+            "operations": operations.filter { grants.contains("GM." + $0) },
+            "grants": grants, "idle": meta.runAt == "document-idle",
+            "isolated": !script.pageWorld, "watchURL": script.watchURL ?? false, "state": script.worldName
+        ]
         let data = try JSONSerialization.data(withJSONObject: config)
-        guard let runtime = runtimeSource else { throw PersonalScriptMetadata.Invalid(reason: "Missing userscript runtime.") }
+        guard let runtime = runtimeSource else {
+            throw PersonalScriptMetadata.Invalid(reason: "Missing userscript runtime.")
+        }
         let function = "async function(" + arguments.joined(separator: ",") + ") {\n" + body + "\n}"
         let source = runtime + "(" + String(decoding: data, as: UTF8.self) + ", " + function + ")"
-        return WKUserScript(source: source, injectionTime: meta.runAt == "document-start" ? .atDocumentStart : .atDocumentEnd,
-                            forMainFrameOnly: meta.fields["noframes"] != nil,
-                            in: script.pageWorld ? .page : .world(name: script.worldName))
+        return WKUserScript(
+            source: source,
+            injectionTime: meta.runAt == "document-start" ? .atDocumentStart : .atDocumentEnd,
+            forMainFrameOnly: meta.fields["noframes"] != nil,
+            in: script.pageWorld ? .page : .world(name: script.worldName)
+        )
     }
 }
 
@@ -273,10 +313,15 @@ private final class ScriptValueHandler: NSObject, WKScriptMessageHandlerWithRepl
         library = nil
     }
 
-    private func performInteraction(_ args: [Any], message: WKScriptMessage, library: PersonalScriptLibrary,
-                                    replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
+    private func performInteraction(
+        _ args: [Any],
+        message: WKScriptMessage,
+        library: PersonalScriptLibrary,
+        replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void
+    ) {
         guard message.frameInfo.isMainFrame, let gesture = library.interaction, gesture.script == id,
-              gesture.view === message.webView, gesture.expires >= ProcessInfo.processInfo.systemUptime else {
+            gesture.view === message.webView, gesture.expires >= ProcessInfo.processInfo.systemUptime
+        else {
             replyHandler(nil, "Use the script's command in the site menu to authorize an interaction.")
             return
         }
@@ -297,23 +342,29 @@ private final class ScriptValueHandler: NSObject, WKScriptMessageHandlerWithRepl
             gesture.openTab(url)
         default:
             guard args.count == 2, let title = args[0] as? String, let body = args[1] as? String,
-                  title.count <= 128, body.count <= 2048 else { replyHandler(nil, "Invalid notification"); return }
+                title.count <= 128, body.count <= 2048
+            else { replyHandler(nil, "Invalid notification"); return }
             Task {
-                do { try await gesture.notify(title, body); replyHandler(true, nil) }
-                catch { replyHandler(nil, error.localizedDescription) }
+                do { try await gesture.notify(title, body); replyHandler(true, nil) } catch {
+                    replyHandler(nil, error.localizedDescription)
+                }
             }
             return
         }
         replyHandler(true, nil)
     }
 
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
-                               replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage,
+        replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void
+    ) {
         let frame = message.frameInfo
         let origin = frame.securityOrigin
         guard let library, let entry = library.scripts.first(where: { $0.id == id }), !entry.pageWorld,
-              entry.modified == revision, PersonalScriptLibrary.allows(operation, metadata),
-              let view = message.webView, view.configuration.websiteDataStore.isPersistent || entry.allowInPrivateTabs == true,
+            entry.modified == revision, PersonalScriptLibrary.allows(operation, metadata),
+            let view = message.webView,
+            view.configuration.websiteDataStore.isPersistent || entry.allowInPrivateTabs == true,
               frame.isMainFrame || metadata.fields["noframes"] == nil,
               let url = frame.request.url, let host = url.host?.lowercased(), entry.isEnabled(on: host),
               ["https", "http"].contains(url.scheme), origin.protocol == url.scheme,
@@ -357,7 +408,8 @@ private final class ScriptValueHandler: NSObject, WKScriptMessageHandlerWithRepl
                     replyHandler(true, nil)
                     return
                 }
-                guard requests.count < 4, requests[id] == nil, args.count == 2, let options = args[1] as? [String: Any] else {
+                guard requests.count < 4, requests[id] == nil, args.count == 2, let options = args[1] as? [String: Any]
+                else {
                     replyHandler(nil, "Expected request options")
                     return
                 }

@@ -47,7 +47,10 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
                     self?.dismiss(animated: true)
                 }
             }
-            navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "arrow.clockwise"), menu: UIMenu(children: actions))
+            navigationItem.rightBarButtonItem = UIBarButtonItem(
+                image: UIImage(systemName: "arrow.clockwise"),
+                menu: UIMenu(children: actions)
+            )
             return
         }
         let create = UIAction(title: "New script") { [weak self] _ in
@@ -59,8 +62,16 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
             // ==/UserScript==
 
             """
-            self?.edit(PersonalScript(id: UUID(), source: template, enabled: true, pageWorld: false,
-                                      installed: Date(), modified: Date()))
+            self?.edit(
+                PersonalScript(
+                    id: UUID(),
+                    source: template,
+                    enabled: true,
+                    pageWorld: false,
+                    installed: Date(),
+                    modified: Date()
+                )
+            )
         }
         let local = UIAction(title: "Import file") { [weak self] _ in
             let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.javaScript, .plainText], asCopy: true)
@@ -77,7 +88,10 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
             })
             self?.present(alert, animated: true)
         }
-        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "plus"), menu: UIMenu(children: [create, local, remote]))
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "plus"),
+            menu: UIMenu(children: [create, local, remote])
+        )
         navigationItem.rightBarButtonItem?.accessibilityLabel = "Add userscript"
     }
 
@@ -85,7 +99,9 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
         guard let url = urls.first else { return }
         do {
             let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize
-            guard let size, size <= 1024 * 1024 else { throw PersonalScriptMetadata.Invalid(reason: "Import limit is 1 MiB.") }
+            guard let size, size <= 1024 * 1024 else {
+                throw PersonalScriptMetadata.Invalid(reason: "Import limit is 1 MiB.")
+            }
             try review(String(contentsOf: url, encoding: .utf8))
         } catch { show(error) }
     }
@@ -97,7 +113,9 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
                     throw PersonalScriptMetadata.Invalid(reason: "Enter an HTTPS URL without credentials.")
                 }
                 let data = try await ScriptDownloadPolicy.data(url)
-                guard let source = String(data: data, encoding: .utf8) else { throw PersonalScriptMetadata.Invalid(reason: "Expected UTF-8 JavaScript.") }
+                guard let source = String(data: data, encoding: .utf8) else {
+                    throw PersonalScriptMetadata.Invalid(reason: "Expected UTF-8 JavaScript.")
+                }
                 if let item {
                     let status = source == item.source ? "Up to date" : "Update available"
                     let checked = try library.recordCheck(for: item, status: status)
@@ -128,8 +146,19 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
         let alert = UIAlertController(title: meta.name, message: summary, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
         alert.addAction(UIAlertAction(title: "Review source", style: .default) { [weak self] _ in
-            self?.edit(PersonalScript(id: item?.id ?? UUID(), source: source, enabled: false, pageWorld: false, lastUpdateCheck: item?.lastUpdateCheck,
-                                      updateStatus: item == nil ? nil : "Update installed", previousSource: item?.source, installed: item?.installed ?? Date(), modified: Date()))
+                self?.edit(
+                    PersonalScript(
+                        id: item?.id ?? UUID(),
+                        source: source,
+                        enabled: false,
+                        pageWorld: false,
+                        lastUpdateCheck: item?.lastUpdateCheck,
+                        updateStatus: item == nil ? nil : "Update installed",
+                        previousSource: item?.source,
+                        installed: item?.installed ?? Date(),
+                        modified: Date()
+                    )
+                )
         })
         present(alert, animated: true)
     }
@@ -155,7 +184,9 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
         let version = meta?.fields["version"]?.first
         let checked = item.lastUpdateCheck.map { "Checked " + $0.formatted(date: .abbreviated, time: .omitted) }
         cell.detailTextLabel?.numberOfLines = 2
-        cell.detailTextLabel?.text = [version, scope, item.updateStatus, checked, library.lastError(item.id)].compactMap { $0 }.joined(separator: " · ")
+        cell.detailTextLabel?.text = [version, scope, item.updateStatus, checked, library.lastError(item.id)]
+            .compactMap { $0 }
+            .joined(separator: " · ")
         if siteView?.configuration.websiteDataStore.isPersistent == false {
             cell.accessoryType = .disclosureIndicator
             return cell
@@ -190,8 +221,11 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
         edit(visibleScripts[indexPath.row])
     }
 
-    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle,
-                            forRowAt indexPath: IndexPath) {
+    override func tableView(
+        _ tableView: UITableView,
+        commit editingStyle: UITableViewCell.EditingStyle,
+        forRowAt indexPath: IndexPath
+    ) {
         guard editingStyle == .delete else { return }
         do {
             var updated = library.scripts
@@ -202,14 +236,30 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
         } catch { show(error) }
     }
 
-    override func tableView(_ tableView: UITableView, contextMenuConfigurationForRowAt indexPath: IndexPath,
-                            point: CGPoint) -> UIContextMenuConfiguration? {
+    private func duplicate(_ item: PersonalScript) {
+        edit(
+            PersonalScript(
+                id: UUID(),
+                source: item.source,
+                enabled: false,
+                pageWorld: item.pageWorld,
+                watchURL: item.watchURL,
+                dependencies: item.dependencies,
+                installed: Date(),
+                modified: Date()
+            )
+        )
+    }
+
+    override func tableView(
+        _ tableView: UITableView,
+        contextMenuConfigurationForRowAt indexPath: IndexPath,
+        point: CGPoint
+    ) -> UIContextMenuConfiguration? {
         let item = visibleScripts[indexPath.row]
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
             let duplicate = UIAction(title: "Duplicate") { _ in
-                self?.edit(PersonalScript(id: UUID(), source: item.source, enabled: false, pageWorld: item.pageWorld,
-                                          watchURL: item.watchURL, dependencies: item.dependencies,
-                                          installed: Date(), modified: Date()))
+                self?.duplicate(item)
             }
             let export = UIAction(title: "Export .user.js") { _ in
                 self?.export(item)
@@ -261,7 +311,8 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
     private func authorizeCommand(item: PersonalScript, in view: WKWebView) {
         guard !item.pageWorld else { return }
         library.interaction = .init(
-            view: view, script: item.id,
+            view: view,
+            script: item.id,
             copyText: { UIPasteboard.general.string = $0 },
             openTab: { [weak self] url in self?.openTab?(url) },
             notify: { title, text in
@@ -280,26 +331,42 @@ final class PersonalScriptList: UITableViewController, UIDocumentPickerDelegate 
 
     private func showCommands(_ item: PersonalScript, in view: WKWebView) {
         guard library.scripts.contains(item),
-              view.configuration.websiteDataStore.isPersistent || item.allowInPrivateTabs == true else { return }
+            view.configuration.websiteDataStore.isPersistent || item.allowInPrivateTabs == true
+        else { return }
         let world: WKContentWorld = item.pageWorld ? .page : .world(name: item.worldName)
         let script = """
             const state = globalThis[key];
-            return { error: state?.error ?? '', commands: Array.from(state?.commands ?? [], ([id, command]) => [id, command.label]) };
+            const commands = Array.from(state?.commands ?? [], ([id, command]) => [id, command.label]);
+            return { error: state?.error ?? '', commands };
             """
-        view.callAsyncJavaScript(script, arguments: ["key": item.worldName], in: nil, in: world) { [weak self, weak view] result in
+        view.callAsyncJavaScript(
+            script,
+            arguments: ["key": item.worldName],
+            in: nil,
+            in: world
+        ) { [weak self, weak view] result in
             guard let self, let view else { return }
             do {
                 let info = try result.get() as? [String: Any]
                 let commands = info?["commands"] as? [[String]] ?? []
                 let error = info?["error"] as? String ?? ""
-                let alert = UIAlertController(title: "Userscript commands", message: error.isEmpty ? "No execution error reported." : error, preferredStyle: .alert)
+                let alert = UIAlertController(
+                    title: "Userscript commands",
+                    message: error.isEmpty ? "No execution error reported." : error,
+                    preferredStyle: .alert
+                )
                 for entry in commands.prefix(32) where entry.count == 2 {
                     alert.addAction(UIAlertAction(title: entry[1], style: .default) { _ in
                         guard self.library.scripts.contains(item) else { return }
                         self.authorizeCommand(item: item, in: view)
-                        view.callAsyncJavaScript("await globalThis[key]?.commands.get(id)?.callback()", arguments: ["key": item.worldName, "id": entry[0]], in: nil, in: world) { result in
+                            view.callAsyncJavaScript(
+                                "await globalThis[key]?.commands.get(id)?.callback()",
+                                arguments: ["key": item.worldName, "id": entry[0]],
+                                in: nil,
+                                in: world
+                            ) { result in
                             if case .failure(let error) = result { self.show(error) }
-                        }
+                            }
                     })
                 }
                 alert.addAction(UIAlertAction(title: "Close", style: .cancel))
@@ -379,7 +446,11 @@ private final class PersonalScriptEditor: UIViewController {
                 let dependencies = try PersonalScriptMetadata(source: self.item.source).dependencies()
                 let uncached = dependencies.map(\.url).filter { self.item.dependencies?[$0.absoluteString] == nil }
                 if uncached.isEmpty { try self.save(); return }
-                let alert = UIAlertController(title: "Download dependencies?", message: uncached.map(\.absoluteString).joined(separator: "\n"), preferredStyle: .alert)
+                    let alert = UIAlertController(
+                        title: "Download dependencies?",
+                        message: uncached.map(\.absoluteString).joined(separator: "\n"),
+                        preferredStyle: .alert
+                    )
                 alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
                 alert.addAction(UIAlertAction(title: "Download and save", style: .default) { _ in
                     Task {
@@ -403,7 +474,9 @@ private final class PersonalScriptEditor: UIViewController {
         var updated = library.scripts
         let index = updated.firstIndex(where: { $0.id == item.id })
         guard index.map({ updated[$0].modified }) == originalRevision else {
-            throw PersonalScriptMetadata.Invalid(reason: "The script changed in another editor. Reopen it to edit the latest version.")
+            throw PersonalScriptMetadata.Invalid(
+                reason: "The script changed in another editor. Reopen it to edit the latest version."
+            )
         }
         if let idx = index {
             updated[idx] = item
@@ -411,9 +484,7 @@ private final class PersonalScriptEditor: UIViewController {
         try library.replace(updated)
         navigationController?.popViewController(animated: true)
     }
-
 }
-
 
 private final class ScriptDownloadPolicy: NSObject, URLSessionTaskDelegate {
     static func data(_ url: URL) async throws -> Data {
@@ -429,18 +500,24 @@ private final class ScriptDownloadPolicy: NSObject, URLSessionTaskDelegate {
         }
         var data = Data()
         for try await byte in bytes {
-            guard data.count < 1024 * 1024 else { throw PersonalScriptMetadata.Invalid(reason: "Import limit is 1 MiB.") }
+            guard data.count < 1024 * 1024 else {
+                throw PersonalScriptMetadata.Invalid(reason: "Import limit is 1 MiB.")
+            }
             data.append(byte)
         }
         return data
     }
 
-    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
-                    newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+    func urlSession(
+        _ session: URLSession,
+        task: URLSessionTask,
+        willPerformHTTPRedirection response: HTTPURLResponse,
+        newRequest request: URLRequest,
+        completionHandler: @escaping @Sendable (URLRequest?) -> Void
+    ) {
         completionHandler(nil)
     }
 }
-
 
 private final class ScriptSourceView: UITextView {
     override func draw(_ rect: CGRect) {
@@ -457,8 +534,13 @@ private final class ScriptSourceView: UITextView {
             let index = self.layoutManager.characterIndexForGlyph(at: range.location)
             guard index == 0 || content.character(at: index - 1) == 10 else { return }
             let label = String(number) as NSString
-            label.draw(at: CGPoint(x: self.textContainerInset.left - 8 - label.size(withAttributes: attributes).width,
-                                  y: used.minY + self.textContainerInset.top), withAttributes: attributes)
+            label.draw(
+                at: CGPoint(
+                    x: self.textContainerInset.left - 8 - label.size(withAttributes: attributes).width,
+                    y: used.minY + self.textContainerInset.top
+                ),
+                withAttributes: attributes
+            )
             number += 1
         }
     }

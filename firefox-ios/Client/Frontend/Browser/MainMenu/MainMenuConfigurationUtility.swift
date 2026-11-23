@@ -271,17 +271,32 @@ struct MainMenuConfigurationUtility: Equatable, FeatureFlaggable {
         } else {
             if let scheme = tabInfo.url?.scheme, ["https", "http"].contains(scheme) {
                 options.append(MenuElement(
-                    title: "Userscripts for this site", iconName: Icons.settings, isEnabled: true, isActive: false,
-                    a11yLabel: "Userscripts for this site", a11yHint: "", a11yId: "MainMenu.Userscripts",
-                    action: {
-                        store.dispatch(MainMenuAction(windowUUID: uuid, actionType: MainMenuActionType.tapNavigateToDestination,
-                                                      navigationDestination: MenuNavigationDestination(.userscripts),
-                                                      telemetryInfo: TelemetryInfo(isHomepage: tabInfo.isHomepage)))
-                    }
-                ))
+                        title: "Userscripts for this site",
+                        iconName: Icons.settings,
+                        isEnabled: true,
+                        isActive: false,
+                        a11yLabel: "Userscripts for this site",
+                        a11yHint: "",
+                        a11yId: "MainMenu.Userscripts",
+                        action: {
+                            store.dispatch(
+                                MainMenuAction(
+                                    windowUUID: uuid,
+                                    actionType: MainMenuActionType.tapNavigateToDestination,
+                                    navigationDestination: MenuNavigationDestination(.userscripts),
+                                    telemetryInfo: TelemetryInfo(isHomepage: tabInfo.isHomepage)
+                                )
+                            )
+                        }
+                    )
+                )
             }
             options.append(configureZoomItem(with: uuid, and: tabInfo))
-            if let translationItem = configureTranslationItem(with: uuid, tabInfo: tabInfo, localeProvider: localeProvider) {
+            if let translationItem = configureTranslationItem(
+                with: uuid,
+                tabInfo: tabInfo,
+                localeProvider: localeProvider
+            ) {
                 options.append(translationItem)
             }
             if isSummarizerLanguageExpansionEnabled {

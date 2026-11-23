@@ -33,7 +33,9 @@ enum PersonalScriptNetwork {
                 lines.append("\(name): \(value)")
             }
         }
-        guard options["data"] == nil || options["data"] is String else { throw Failure(reason: "Expected text request body.") }
+        guard options["data"] == nil || options["data"] is String else {
+            throw Failure(reason: "Expected text request body.")
+        }
         let body = Data((options["data"] as? String ?? "").utf8)
         if !body.isEmpty { lines.append("Content-Length: \(body.count)") }
         let request = Data((lines.joined(separator: "\r\n") + "\r\n\r\n").utf8) + body
@@ -46,7 +48,9 @@ enum PersonalScriptNetwork {
         hints.ai_family = AF_INET
         hints.ai_socktype = SOCK_STREAM
         var addresses: UnsafeMutablePointer<addrinfo>?
-        guard getaddrinfo(host, nil, &hints, &addresses) == 0, let addresses else { throw Failure(reason: "DNS lookup failed.") }
+        guard getaddrinfo(host, nil, &hints, &addresses) == 0, let addresses else {
+            throw Failure(reason: "DNS lookup failed.")
+        }
         defer { freeaddrinfo(addresses) }
         var current: UnsafeMutablePointer<addrinfo>? = addresses
         var selected: String?
@@ -88,9 +92,11 @@ enum PersonalScriptNetwork {
             if name == "content-length", Int(value) != body.count { throw Failure(reason: "Incomplete response.") }
             if !["set-cookie", "set-cookie2"].contains(name) { headers.append(line) }
         }
-        var result: [String: Any] = ["status": status, "statusText": statusLine.count > 2 ? String(statusLine[2]) : "",
-                "finalUrl": url.absoluteString, "responseHeaders": headers.joined(separator: "\r\n"),
-                "responseText": binary ? "" : String(decoding: body, as: UTF8.self)]
+        var result: [String: Any] = [
+            "status": status, "statusText": statusLine.count > 2 ? String(statusLine[2]) : "",
+            "finalUrl": url.absoluteString, "responseHeaders": headers.joined(separator: "\r\n"),
+            "responseText": binary ? "" : String(decoding: body, as: UTF8.self)
+        ]
         if binary { result["encoded"] = body.base64EncodedString() }
         return result
     }
@@ -105,11 +111,13 @@ private final class ScriptConnection: @unchecked Sendable {
     init(host: String, address: String) {
         let tls = NWProtocolTLS.Options()
         sec_protocol_options_set_tls_server_name(tls.securityProtocolOptions, host)
-        sec_protocol_options_set_verify_block(tls.securityProtocolOptions, { _, trust, complete in
+        sec_protocol_options_set_verify_block(
+            tls.securityProtocolOptions,
+            { _, trust, complete in
             let reference = sec_trust_copy_ref(trust).takeRetainedValue()
             let policy = SecPolicyCreateSSL(true, host as CFString)
             complete(SecTrustSetPolicies(reference, policy) == errSecSuccess && SecTrustEvaluateWithError(reference, nil))
-        }, queue)
+            }, queue)
         connection = NWConnection(host: NWEndpoint.Host(address), port: 443, using: NWParameters(tls: tls))
     }
 
@@ -124,7 +132,9 @@ private final class ScriptConnection: @unchecked Sendable {
                 self.connection.cancel()
                 continuation.resume(with: result)
             }
-            queue.asyncAfter(deadline: .now() + timeout) { finish(.failure(PersonalScriptNetwork.Failure(reason: "Timed out."))) }
+            queue.asyncAfter(deadline: .now() + timeout) {
+                finish(.failure(PersonalScriptNetwork.Failure(reason: "Timed out.")))
+            }
             connection.stateUpdateHandler = { state in
                 switch state {
                 case .ready:
@@ -143,10 +153,13 @@ private final class ScriptConnection: @unchecked Sendable {
     private func read(_ finish: @escaping @Sendable (Result<Data, Error>) -> Void) {
         connection.receive(minimumIncompleteLength: 1, maximumLength: 32768) { data, _, done, error in
             if let data { self.received.append(data) }
-            if self.received.count > 2 * 1024 * 1024 { finish(.failure(PersonalScriptNetwork.Failure(reason: "Response exceeds 2 MiB."))) }
-            else if let error { finish(.failure(error)) }
-            else if done { finish(.success(self.received)) }
-            else { self.read(finish) }
+            if self.received.count > 2 * 1024 * 1024 {
+                finish(.failure(PersonalScriptNetwork.Failure(reason: "Response exceeds 2 MiB.")))
+            } else if let error {
+                finish(.failure(error))
+            } else if done {
+                finish(.success(self.received))
+            } else { self.read(finish) }
         }
     }
 }

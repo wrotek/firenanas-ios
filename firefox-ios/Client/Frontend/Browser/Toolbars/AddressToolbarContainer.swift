@@ -869,8 +869,11 @@ final class AddressToolbarContainer: UIView,
 
         var commands = defaultCommands ?? []
         if separateSearchField.isFirstResponder {
-            let backTab = UIKeyCommand(input: "\t", modifierFlags: .shift,
-                                       action: #selector(BrowserViewController.selectLocationBarKeyCommand))
+            let backTab = UIKeyCommand(
+                input: "\t",
+                modifierFlags: .shift,
+                action: #selector(BrowserViewController.selectLocationBarKeyCommand)
+            )
             backTab.wantsPriorityOverSystemBehavior = true
             commands.append(backTab)
         }

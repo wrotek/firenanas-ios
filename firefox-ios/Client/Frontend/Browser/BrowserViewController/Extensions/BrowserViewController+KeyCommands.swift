@@ -182,7 +182,8 @@ extension BrowserViewController: AddressBarSuggestionNavigating {
                                          extras: ["action": "close-tab"])
             guard let currentTab = self.tabManager.selectedTab else { return }
             defer { self.keyboardPressesHandler().reset() }
-            let isEmptyPage = currentTab.isFxHomeTab || currentTab.url == nil || currentTab.url?.absoluteString == "about:blank"
+            let isEmptyPage =
+                currentTab.isFxHomeTab || currentTab.url == nil || currentTab.url?.absoluteString == "about:blank"
             if self.traitCollection.userInterfaceIdiom == .pad,
                self.tabManager.tabs.count == 1,
                isEmptyPage,

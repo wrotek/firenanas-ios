@@ -52,20 +52,27 @@ final class PersonalScriptWebKitTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: root) }
         let file = root.appendingPathComponent("library.json")
         let library = PersonalScriptLibrary(file: file)
-        let item = PersonalScript(id: UUID(), source: """
-        // ==UserScript==
-        // @name Execution test
-        // @match https://example.com/*
-        // @run-at document-end
-        // @grant GM_addStyle
-        // @grant GM.addStyle
-        // ==/UserScript==
-        window.fixtureGlobal = true;
-        document.body.dataset.count = String(Number(document.body.dataset.count || 0) + 1);
-        const temporary = GM.addStyle('body { color: red !important; }');
-        temporary.remove();
-        GM_addStyle('body { color: rgb(1, 2, 3); }');
-        """, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        let item = PersonalScript(
+            id: UUID(),
+            source: """
+                // ==UserScript==
+                // @name Execution test
+                // @match https://example.com/*
+                // @run-at document-end
+                // @grant GM_addStyle
+                // @grant GM.addStyle
+                // ==/UserScript==
+                window.fixtureGlobal = true;
+                document.body.dataset.count = String(Number(document.body.dataset.count || 0) + 1);
+                const temporary = GM.addStyle('body { color: red !important; }');
+                temporary.remove();
+                GM_addStyle('body { color: rgb(1, 2, 3); }');
+                """,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         try library.replace([item])
         let restored = PersonalScriptLibrary(file: file)
         XCTAssertEqual(restored.scripts.first?.id, item.id)
@@ -101,7 +108,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
         window.runs = (window.runs || 0) + 1;
         GM_registerMenuCommand("Change title", () => { document.title = "changed"; });
         """
-        var item = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: true, installed: Date(), modified: Date())
+        var item = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: true,
+            installed: Date(),
+            modified: Date()
+        )
         item.watchURL = true
         item.dependencies = ["https://cdn.example/test.js": Data("const prefix = 'hello ';".utf8),
                              "https://cdn.example/label": Data("fixture".utf8)]
@@ -110,7 +124,9 @@ final class PersonalScriptWebKitTests: XCTestCase {
         library.install(on: config.userContentController)
         let web = WKWebView(frame: .zero, configuration: config)
         let url = try XCTUnwrap(URL(string: "https://example.com/test"))
-        let page = try XCTUnwrap(Bundle.main.url(forResource: "userscripts-lifecycle", withExtension: "html", subdirectory: "test-fixtures"))
+        let page = try XCTUnwrap(
+            Bundle.main.url(forResource: "userscripts-lifecycle", withExtension: "html", subdirectory: "test-fixtures")
+        )
         web.loadSimulatedRequest(URLRequest(url: url), responseHTML: try String(contentsOf: page, encoding: .utf8))
         for _ in 0..<100 {
             if try await web.evaluateJavaScript("window.seen || ''") as? String == "hello fixture" { break }
@@ -125,7 +141,9 @@ final class PersonalScriptWebKitTests: XCTestCase {
         }
         let runs = try await web.evaluateJavaScript("window.runs")
         XCTAssertEqual(runs as? Int, 2)
-        let label = try await web.evaluateJavaScript("globalThis['" + item.worldName + "'].commands.values().next().value.label")
+        let label = try await web.evaluateJavaScript(
+            "globalThis['" + item.worldName + "'].commands.values().next().value.label"
+        )
         XCTAssertEqual(label as? String, "Change title")
     }
 
@@ -148,7 +166,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
           document.body.dataset.request = 'allowed';
         } catch { document.body.dataset.request = 'denied'; }
         """
-        let item = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        let item = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         try library.replace([item])
         let config = WKWebViewConfiguration()
         library.install(on: config.userContentController)
@@ -158,8 +183,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
             .then(() => parent.postMessage('spoofed', '*'), () => parent.postMessage('blocked', '*'));
         }
         """
-        config.userContentController.addUserScript(WKUserScript(source: probe, injectionTime: .atDocumentEnd,
-                                                                forMainFrameOnly: false, in: .world(name: item.worldName)))
+        config.userContentController.addUserScript(
+            WKUserScript(
+                source: probe,
+                injectionTime: .atDocumentEnd,
+                forMainFrameOnly: false,
+                in: .world(name: item.worldName)
+            )
+        )
         let web = WKWebView(frame: .zero, configuration: config)
         let url = try XCTUnwrap(URL(string: "https://example.com/test"))
         web.loadSimulatedRequest(URLRequest(url: url), responseHTML: """
@@ -168,7 +199,10 @@ final class PersonalScriptWebKitTests: XCTestCase {
             """)
         var result = ""
         for _ in 0..<100 {
-            result = try await web.evaluateJavaScript("[document.body?.dataset.request, document.body?.dataset.frame].join('/')") as? String ?? ""
+            result =
+                try await web.evaluateJavaScript(
+                    "[document.body?.dataset.request, document.body?.dataset.frame].join('/')"
+                ) as? String ?? ""
             if result == "denied/blocked" { break }
             try await Task.sleep(nanoseconds: 50_000_000)
         }
@@ -185,8 +219,13 @@ final class PersonalScriptWebKitTests: XCTestCase {
         privateConfig.websiteDataStore = .nonPersistent()
         let privateTab = WKWebView(frame: .zero, configuration: privateConfig)
         for view in [normal, privateTab] {
-            registrar.injectUserScriptsIntoWebView(view, isPrivateTab: view === privateTab,
-                                                   nightMode: false, noImageMode: false, backgroundAudio: false)
+            registrar.injectUserScriptsIntoWebView(
+                view,
+                isPrivateTab: view === privateTab,
+                nightMode: false,
+                noImageMode: false,
+                backgroundAudio: false
+            )
         }
         let source = """
         // ==UserScript==
@@ -195,9 +234,18 @@ final class PersonalScriptWebKitTests: XCTestCase {
         // ==/UserScript==
         document.body.dataset.marker = 'local-registration-test';
         """
-        var script = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        var script = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         func registrations(_ view: WKWebView) -> Int {
-            view.configuration.userContentController.userScripts.filter { $0.source.contains("local-registration-test") }.count
+            view.configuration.userContentController.userScripts.filter {
+                $0.source.contains("local-registration-test")
+            }.count
         }
         try library.replace([script])
         XCTAssertEqual(registrations(normal), 1)
@@ -207,7 +255,11 @@ final class PersonalScriptWebKitTests: XCTestCase {
         script.allowInPrivateTabs = true
         try library.replace([script])
         XCTAssertEqual(registrations(privateTab), 1)
-        XCTAssertEqual(PersonalScriptLibrary(file: directory.appendingPathComponent("library.json")).scripts.first?.allowInPrivateTabs, true)
+        XCTAssertEqual(
+            PersonalScriptLibrary(file: directory.appendingPathComponent("library.json")).scripts.first?
+                .allowInPrivateTabs,
+            true
+        )
         script.allowInPrivateTabs = false
         try library.replace([script])
         XCTAssertEqual(registrations(privateTab), 0)
@@ -238,7 +290,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
         });
         document.body.dataset.ready = "yes";
         """
-        let item = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        let item = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         try library.replace([item])
         let config = WKWebViewConfiguration()
         library.install(on: config.userContentController)
@@ -251,8 +310,12 @@ final class PersonalScriptWebKitTests: XCTestCase {
         }
         func invoke() async throws -> String? {
             try await withCheckedThrowingContinuation { continuation in
-                web.callAsyncJavaScript("return await globalThis[key].commands.values().next().value.callback()",
-                                        arguments: ["key": item.worldName], in: nil, in: .world(name: item.worldName)) { result in
+                web.callAsyncJavaScript(
+                    "return await globalThis[key].commands.values().next().value.callback()",
+                    arguments: ["key": item.worldName],
+                    in: nil,
+                    in: .world(name: item.worldName)
+                ) { result in
                     continuation.resume(with: result.map { $0 as? String })
                 }
             }
@@ -260,8 +323,13 @@ final class PersonalScriptWebKitTests: XCTestCase {
         let initial = try await invoke()
         XCTAssertEqual(initial, "denied")
         var contents = ""
-        library.interaction = .init(view: web, script: item.id, copyText: { contents = $0 },
-                                    openTab: { _ in XCTFail() }, notify: { _, _ in XCTFail() })
+        library.interaction = .init(
+            view: web,
+            script: item.id,
+            copyText: { contents = $0 },
+            openTab: { _ in XCTFail() },
+            notify: { _, _ in XCTFail() }
+        )
         let permitted = try await invoke()
         XCTAssertEqual(permitted, "copied")
         XCTAssertEqual(contents, "selected text")
@@ -291,7 +359,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
         request.abort();
         try { await request; } catch { document.body.dataset.answer = String(result.response); }
         """
-        let item = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        let item = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         try library.replace([item])
         let config = WKWebViewConfiguration()
         library.install(on: config.userContentController)
@@ -300,7 +375,10 @@ final class PersonalScriptWebKitTests: XCTestCase {
         web.loadSimulatedRequest(URLRequest(url: url), responseHTML: "<body>Test</body>")
         var result = ""
         for _ in 0..<100 {
-            result = try await web.evaluateJavaScript("[document.body?.dataset.answer, document.body?.dataset.aborted].join('/')") as? String ?? ""
+            result =
+                try await web.evaluateJavaScript(
+                    "[document.body?.dataset.answer, document.body?.dataset.aborted].join('/')"
+                ) as? String ?? ""
             if result == "42/yes" { break }
             try await Task.sleep(nanoseconds: 50_000_000)
         }
@@ -352,7 +430,14 @@ final class PersonalScriptWebKitTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let library = PersonalScriptLibrary(file: directory.appendingPathComponent("library.json"))
         let source = "// ==UserScript==\n// @name Invalid\n// @match https://example.com/*\n// ==/UserScript==\n}); alert(1); ({"
-        let script = PersonalScript(id: UUID(), source: source, enabled: true, pageWorld: false, installed: Date(), modified: Date())
+        let script = PersonalScript(
+            id: UUID(),
+            source: source,
+            enabled: true,
+            pageWorld: false,
+            installed: Date(),
+            modified: Date()
+        )
         XCTAssertThrowsError(try library.replace([script]))
         XCTAssertTrue(library.scripts.isEmpty)
     }
@@ -389,7 +474,15 @@ final class PersonalScriptWebKitTests: XCTestCase {
         document.body.dataset.other = String(await GM.getValue("count", "empty"));
         """
         try library.replace([source, other].map {
-            PersonalScript(id: UUID(), source: $0, enabled: true, pageWorld: false, allowInPrivateTabs: true, installed: Date(), modified: Date())
+                PersonalScript(
+                    id: UUID(),
+                    source: $0,
+                    enabled: true,
+                    pageWorld: false,
+                    allowInPrivateTabs: true,
+                    installed: Date(),
+                    modified: Date()
+                )
         })
         for (isPrivate, expected) in [(false, "1"), (true, "1"), (true, "1"), (false, "2")] {
             let restored = PersonalScriptLibrary(file: file)
@@ -413,7 +506,6 @@ final class PersonalScriptWebKitTests: XCTestCase {
             withExtendedLifetime(restored) {}
         }
     }
-
 }
 
 final class PersonalScriptNetworkTests: XCTestCase {
