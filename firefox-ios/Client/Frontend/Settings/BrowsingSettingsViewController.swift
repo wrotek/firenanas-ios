@@ -124,6 +124,25 @@ final class BrowsingSettingsViewController: SettingsTableViewController, Feature
                      SettingSection(title: NSAttributedString(string: contentSectionTitle),
                                     children: contentSection)]
 
+        if let profile {
+            let setting = StringPrefSetting(
+                prefs: profile.prefs,
+                prefKey: PrefsKeys.customBrowsingUserAgent,
+                placeholder: "Automatic",
+                accessibilityIdentifier: "CustomBrowsingUserAgent",
+                settingIsValid: { value in
+                    (value ?? "").utf8.allSatisfy { (32...126).contains($0) }
+                }
+            )
+            setting.configureTextField(keyboardType: .asciiCapable, autocapitalizationType: .none, autocorrectionType: .no)
+            setting.enableClearButtonForTextField()
+            settings.insert(SettingSection(
+                title: NSAttributedString(string: "Custom User Agent"),
+                footerTitle: NSAttributedString(string: "Used for all sites, including in private tabs. Clear to restore automatic selection. Reload open pages to apply."),
+                children: [setting]
+            ), at: 1)
+        }
+
         return settings
     }
 }

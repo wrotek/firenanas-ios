@@ -6,6 +6,7 @@ import Foundation
 
 // New keys should follow the name: "[nameOfTheFeature]Key" written with camel case
 public enum PrefsKeys {
+    public static let customBrowsingUserAgent = "customBrowsingUserAgent"
     // When this pref is set (by the user) it overrides default behaviour which is just based on app locale.
     public static let KeyEnableChinaSyncService = "useChinaSyncService"
     public static let KeyLastRemoteTabSyncTime = "lastRemoteTabSyncTime"

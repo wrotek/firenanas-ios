@@ -916,7 +916,10 @@ extension BrowserViewController: WKNavigationDelegate {
 
         pendingRequests[url.absoluteString] = navigationAction.request
 
-        if tab.changedUserAgent {
+        if let custom = profile.prefs.stringForKey(PrefsKeys.customBrowsingUserAgent)?.trimmingCharacters(in: .whitespaces),
+           !custom.isEmpty {
+            webView.customUserAgent = custom
+        } else if tab.changedUserAgent {
             let platformSpecificUserAgent = UserAgent.oppositeUserAgent(domain: url.baseDomain ?? "")
             webView.customUserAgent = platformSpecificUserAgent
         } else {

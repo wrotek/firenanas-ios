@@ -4,6 +4,10 @@
 
 <script>
     window.onload = () => {
+        if (location.search === "?raw") {
+            document.body.textContent = navigator.userAgent
+            return
+        }
         let found = /iPhone|iPad/.exec(navigator.userAgent) != null
         if (found) {
             document.body.innerHTML = "MOBILE_UA"
