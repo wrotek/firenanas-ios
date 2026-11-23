@@ -20,6 +20,33 @@ final class PersonalScriptUITests: BaseTestCase {
         XCTAssertTrue(app.cells.staticTexts[String(name)].firstMatch.waitForExistence(timeout: 5))
     }
 
+    func testReloadRunsSavedScriptInOpenTab() {
+        navigator.nowAt(NewTabScreen)
+        navigator.openURL("https://example.com/")
+        waitUntilPageLoad()
+        navigator.goto(SettingsScreen)
+        app.staticTexts["Userscripts"].waitAndTap()
+        app.buttons["Add userscript"].waitAndTap()
+        app.buttons["New script"].waitAndTap()
+        let editor = app.textViews["Userscripts.Source"]
+        editor.waitAndTap()
+        let marker = "Reload-" + UUID().uuidString.prefix(8)
+        editor.typeKey("a", modifierFlags: .command)
+        editor.typeText("""
+        // ==UserScript==
+        // @name \(marker)
+        // @match https://example.com/*
+        // @run-at document-start
+        // ==/UserScript==
+        addEventListener('DOMContentLoaded', () => document.body.textContent = '\(marker)');
+        """)
+        editor.typeKey("s", modifierFlags: .command)
+        app.navigationBars["Userscripts"].buttons["Settings"].waitAndTap()
+        app.navigationBars["Settings"].buttons[AccessibilityIdentifiers.Settings.navigationBarItem].waitAndTap()
+        app.typeKey("r", modifierFlags: .command)
+        XCTAssertTrue(app.webViews.staticTexts[String(marker)].waitForExistence(timeout: 20))
+    }
+
     func testCreateAndRunFromSettings() {
         navigator.nowAt(NewTabScreen)
         navigator.goto(SettingsScreen)

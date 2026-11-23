@@ -375,14 +375,7 @@ class Tab: NSObject,
 
             contentBlocker?.noImageMode(enabled: noImageMode)
 
-            UserScriptManager.shared.injectUserScriptsIntoWebView(
-                webView,
-                isPrivateTab: isPrivate,
-                nightMode: nightMode,
-                noImageMode: noImageMode,
-                backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
-                    && BackgroundAudioHelper.isEnabled(profile.prefs)
-            )
+            installUserScripts(in: webView)
         }
     }
 
@@ -394,14 +387,7 @@ class Tab: NSObject,
                 NightModeHelper.jsCallbackBuilder(nightMode),
                 in: .world(name: NightModeHelper.name())
             )
-            UserScriptManager.shared.injectUserScriptsIntoWebView(
-                webView,
-                isPrivateTab: isPrivate,
-                nightMode: nightMode,
-                noImageMode: noImageMode,
-                backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
-                    && BackgroundAudioHelper.isEnabled(profile.prefs)
-            )
+            installUserScripts(in: webView)
         }
     }
 
@@ -562,14 +548,7 @@ class Tab: NSObject,
         // which allows the content appear beneath the toolbars in the BrowserViewController
         webView.scrollView.layer.masksToBounds = false
 
-        UserScriptManager.shared.injectUserScriptsIntoWebView(
-            webView,
-            isPrivateTab: isPrivate,
-            nightMode: nightMode,
-            noImageMode: noImageMode,
-            backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
-                && BackgroundAudioHelper.isEnabled(profile.prefs)
-        )
+        installUserScripts(in: webView)
 
         restore(webView, interactionState: restoreSessionData)
 
@@ -743,10 +722,22 @@ class Tab: NSObject,
         cancelTemporaryDocumentDownload()
     }
 
+    private func installUserScripts(in webView: WKWebView?) {
+        UserScriptManager.shared.injectUserScriptsIntoWebView(
+            webView,
+            isPrivateTab: isPrivate,
+            nightMode: nightMode,
+            noImageMode: noImageMode,
+            backgroundAudio: featureFlagsProvider.isEnabled(.backgroundAudio)
+                && BackgroundAudioHelper.isEnabled(profile.prefs)
+        )
+    }
+
     func reload(bypassCache: Bool = false) {
         if cancelTemporaryDocumentDownload() {
             return
         }
+        installUserScripts(in: webView)
         // If the current page is an error page, and the reload button is tapped, load the original URL
         if let url = webView?.url, let internalUrl = InternalURL(url), let page = internalUrl.originalURLFromErrorPage {
             let request = URLRequest(url: page, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData)
