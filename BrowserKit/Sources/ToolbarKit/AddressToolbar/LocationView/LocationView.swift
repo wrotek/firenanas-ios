@@ -551,9 +551,9 @@ final class LocationView: UIView,
         // causing the keyboard to hide.
         // TODO: FXIOS-14618 don't fire the `keyboardWillHide` notification on device rotation
         let shouldShowKeyboard = configurationIsEditing && config.shouldShowKeyboard
-        urlTextField.editingAccessoryAction = configurationIsEditing ?
-            config.editingAccessoryAction :
-            nil
+        defer {
+            urlTextField.setEditingAccessory(config.editingAccessoryAction, showsWhenUnfocused: config.isAlwaysEditable)
+        }
         // Only touch the responder chain when the state actually changes.
         if shouldShowKeyboard {
             if !urlTextField.isFirstResponder {

@@ -60,11 +60,14 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         return value(forKey: "_clearButton") as? UIButton
     }
 
-    var editingAccessoryAction: ToolbarElement? {
-        didSet {
-            configureEditingAccessoryButton()
-            updateRightView()
-        }
+    private var editingAccessoryAction: ToolbarElement?
+    private var showsAccessoryWhenUnfocused = false
+
+    func setEditingAccessory(_ action: ToolbarElement?, showsWhenUnfocused: Bool) {
+        editingAccessoryAction = action
+        showsAccessoryWhenUnfocused = showsWhenUnfocused
+        configureEditingAccessoryButton()
+        updateRightView()
     }
 
     private lazy var editingAccessoryRightView: ToolbarButton = {
@@ -315,12 +318,13 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
 
     private func updateRightView() {
         let textIsEmpty = textWithoutSuggestion()?.isEmpty ?? true
-        let shouldShowEditingAccessory = editingAccessoryAction?.iconName != nil && isEditing && textIsEmpty
+        let showsAccessory = isEditing || showsAccessoryWhenUnfocused
+        let shouldShowEditingAccessory = editingAccessoryAction?.iconName != nil && textIsEmpty && showsAccessory
         let wasShowingEditingAccessory = rightView != nil && rightView === editingAccessoryRightView
 
         if shouldShowEditingAccessory {
             rightView = editingAccessoryRightView
-            rightViewMode = .whileEditing
+            rightViewMode = showsAccessoryWhenUnfocused ? .always : .whileEditing
             clearButtonMode = .never
 
             if !wasShowingEditingAccessory,

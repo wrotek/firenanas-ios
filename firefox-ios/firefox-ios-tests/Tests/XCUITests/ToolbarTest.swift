@@ -252,6 +252,21 @@ class ToolbarTests: FeatureFlaggedTestBase {
         assertGoogleLensButtonHiddenInEditMode()
     }
 
+    func testSplitAddressBarOpensCameraMenuWithoutFocusing() throws {
+        guard iPad() else { throw XCTSkip("Requires a wide iPad window") }
+        launchIntoSettings()
+        navigator.goto(SearchSettings)
+        let split = app.tables.switches["SeparateSearchField"]
+        for _ in 0..<4 where !split.isHittable { app.tables.firstMatch.swipeUp() }
+        split.waitAndTap()
+        app.navigationBars["Search"].buttons["Settings"].waitAndTap()
+        app.navigationBars["Settings"].buttons[AccessibilityIdentifiers.Settings.navigationBarItem].waitAndTap()
+
+        _ = toolbarScreen.dismissGoogleLensTipIfPresented()
+        toolbarScreen.tapGoogleLensButton()
+        toolbarScreen.assertGoogleLensMenuShowsOnlyPhotoOptions()
+    }
+
     // https://mozilla.testrail.io/index.php?/cases/view/4225095
     // Regression
     func testGoogleLensAddressBarContextMenu() {

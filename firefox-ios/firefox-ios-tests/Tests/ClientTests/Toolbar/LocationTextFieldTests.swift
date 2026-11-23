@@ -32,6 +32,23 @@ final class LocationTextFieldTests: XCTestCase {
         textField.becomeFirstResponder()
     }
 
+    func testEmptySplitAddressFieldShowsCameraBeforeAndAfterFocus() {
+        let camera = ToolbarElement(iconName: "camera", isEnabled: true, a11yLabel: "Camera",
+                                    a11yHint: nil, a11yId: "camera", onSelected: nil)
+        textField.setEditingAccessory(camera, showsWhenUnfocused: true)
+        XCTAssertNotNil(textField.rightView)
+        XCTAssertEqual(textField.rightViewMode, .always)
+
+        makeTextFieldEditing()
+        textField.resignFirstResponder()
+        XCTAssertNotNil(textField.rightView)
+        XCTAssertEqual(textField.rightViewMode, .always)
+
+        textField.text = "example.com"
+        textField.setEditingAccessory(camera, showsWhenUnfocused: true)
+        XCTAssertNil(textField.rightView)
+    }
+
     func testDownArrowWithInlineDomainNavigatesUsingTypedPrefix() throws {
         let navigator = SuggestionNavigatorView()
         window.addSubview(navigator)
