@@ -674,7 +674,6 @@ final class AddressToolbarContainer: UIView,
     // MARK: - ThemeApplicable
     func applyTheme(theme: Theme) {
         separateSearchField.textColor = theme.colors.textPrimary
-        separateSearchField.backgroundColor = theme.colors.layer5
         regularToolbar.applyTheme(theme: theme)
         if toolbarHelper.isSwipingTabsEnabled {
             leftSkeletonAddressBar.applyTheme(theme: theme)

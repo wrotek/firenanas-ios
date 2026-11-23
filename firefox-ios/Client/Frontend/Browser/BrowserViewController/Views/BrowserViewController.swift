@@ -2303,10 +2303,12 @@ class BrowserViewController: UIViewController,
 
         let bottomConstraint = searchController.view.bottomAnchor.constraint(equalTo: searchControllerBottomAnchor)
         searchControllerBottomConstraint = bottomConstraint
+        let resultsAnchor: UIView = searchController.viewModel.suggestionScope == .engine
+            ? addressToolbarContainer.separateSearchField : view
         NSLayoutConstraint.activate([
             searchController.view.topAnchor.constraint(equalTo: header.bottomAnchor),
-            searchController.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            searchController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            searchController.view.leadingAnchor.constraint(equalTo: resultsAnchor.leadingAnchor),
+            searchController.view.trailingAnchor.constraint(equalTo: resultsAnchor.trailingAnchor),
             bottomConstraint
         ])
 

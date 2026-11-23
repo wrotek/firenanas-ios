@@ -89,8 +89,16 @@ public class BrowserAddressToolbar: UIView,
         stack.spacing = UX.horizontalSpace
     }
 
+    private weak var separateSearchField: UISearchTextField?
+
     public func installSeparateSearchField(_ field: UISearchTextField) {
+        separateSearchField = field
+        field.borderStyle = .none
+        field.clipsToBounds = true
+        field.layer.cornerRadius = locationContainer.layer.cornerRadius
+        field.backgroundColor = locationContainer.backgroundColor
         fieldsStack.addArrangedSubview(field)
+        field.heightAnchor.constraint(equalTo: locationContainer.heightAnchor).isActive = true
     }
 
     private var leadingBrowserActionConstraint: NSLayoutConstraint?
@@ -234,6 +242,7 @@ public class BrowserAddressToolbar: UIView,
 
     private func configureUX(config: AddressToolbarUXConfiguration,
                              toolbarPosition: AddressToolbarPosition) {
+        separateSearchField?.layer.cornerRadius = config.toolbarCornerRadius
         locationContainer.layer.cornerRadius = config.toolbarCornerRadius
         locationContainer.updateShadowOpacityBasedOn(isAddressBarMinimized: config.isAddressBarMinimized)
         dividerWidthConstraint?.constant = config.browserActionsAddressBarDividerWidth
@@ -646,6 +655,7 @@ public class BrowserAddressToolbar: UIView,
         previousConfiguration?.uxConfiguration.addressToolbarBackgroundColor(theme: theme)
         locationContainer.backgroundColor = previousConfiguration?.uxConfiguration
             .locationContainerBackgroundColor(theme: theme)
+        separateSearchField?.backgroundColor = locationContainer.backgroundColor
         locationDividerView.backgroundColor = colors.layer1
         toolbarTopBorderView.backgroundColor = colors.borderPrimary
         toolbarBottomBorderView.backgroundColor = colors.borderPrimary
