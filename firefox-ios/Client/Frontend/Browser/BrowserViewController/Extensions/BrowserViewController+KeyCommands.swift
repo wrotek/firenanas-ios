@@ -201,8 +201,9 @@ extension BrowserViewController: AddressBarSuggestionNavigating {
 
     @objc
     func undoLastTabClosedKeyCommand() {
-        guard let lastClosedURL = profile.recentlyClosedTabs.popFirstTab()?.url,
-              let selectedTab = tabManager.selectedTab
+        guard let selectedTab = tabManager.selectedTab,
+              !selectedTab.isPrivate,
+              let lastClosedURL = profile.recentlyClosedTabs.popFirstTab()?.url
         else { return }
 
         let request = URLRequest(url: lastClosedURL)
