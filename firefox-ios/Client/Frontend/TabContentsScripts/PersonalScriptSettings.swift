@@ -392,6 +392,9 @@ private final class PersonalScriptEditor: UIViewController {
     private let originalRevision: Date?
     private var item: PersonalScript
     private let editor = ScriptSourceView()
+    private let mode = UISegmentedControl(items: ["Isolated world", "Page world"])
+    private let navigation = UISegmentedControl(items: ["Once per document", "On URL change"])
+    private let privateSwitch = UISwitch()
     init(item: PersonalScript) {
         originalRevision = PersonalScriptLibrary.shared.scripts.first(where: { $0.id == item.id })?.modified
         self.item = item
@@ -411,13 +414,10 @@ private final class PersonalScriptEditor: UIViewController {
         editor.smartQuotesType = .no
         editor.smartDashesType = .no
         editor.text = item.source
-        let mode = UISegmentedControl(items: ["Isolated world", "Page world"])
         mode.selectedSegmentIndex = item.pageWorld ? 1 : 0
-        let navigation = UISegmentedControl(items: ["Once per document", "On URL change"])
         navigation.selectedSegmentIndex = item.watchURL == true ? 1 : 0
         let privateLabel = UILabel()
         privateLabel.text = "Allow in Private Tabs"
-        let privateSwitch = UISwitch()
         privateSwitch.isOn = item.allowInPrivateTabs == true
         privateSwitch.accessibilityLabel = privateLabel.text
         privateSwitch.accessibilityIdentifier = "Userscripts.AllowInPrivateTabs"
@@ -435,39 +435,50 @@ private final class PersonalScriptEditor: UIViewController {
             stack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             stack.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
-        navigationItem.rightBarButtonItem = UIBarButtonItem(systemItem: .save, primaryAction: UIAction { [weak self] _ in
-            guard let self else { return }
-            self.item.allowInPrivateTabs = privateSwitch.isOn
-            self.item.source = self.editor.text
-            self.item.modified = Date()
-            self.item.watchURL = navigation.selectedSegmentIndex == 1
-            self.item.pageWorld = mode.selectedSegmentIndex == 1
-            do {
-                let dependencies = try PersonalScriptMetadata(source: self.item.source).dependencies()
-                let uncached = dependencies.map(\.url).filter { self.item.dependencies?[$0.absoluteString] == nil }
-                if uncached.isEmpty { try self.save(); return }
-                    let alert = UIAlertController(
-                        title: "Download dependencies?",
-                        message: uncached.map(\.absoluteString).joined(separator: "\n"),
-                        preferredStyle: .alert
-                    )
-                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-                alert.addAction(UIAlertAction(title: "Download and save", style: .default) { _ in
-                    Task {
-                        do {
-                            var cached = self.item.dependencies ?? [:]
-                            for url in uncached where cached[url.absoluteString] == nil {
-                                cached[url.absoluteString] = try await ScriptDownloadPolicy.data(url)
-                            }
-                            guard self.navigationController?.topViewController === self else { return }
-                            self.item.dependencies = cached
-                            try self.save()
-                        } catch { self.show(error) }
-                    }
-                })
-                self.present(alert, animated: true)
-            } catch { self.show(error) }
-        })
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .save, target: self, action: #selector(saveEdits)
+        )
+    }
+
+    override var keyCommands: [UIKeyCommand]? {
+        let save = UIKeyCommand(input: "s", modifierFlags: .command, action: #selector(saveEdits))
+        save.discoverabilityTitle = "Save userscript"
+        save.wantsPriorityOverSystemBehavior = true
+        return [save]
+    }
+
+    @objc private func saveEdits() {
+        guard presentedViewController == nil else { return }
+        self.item.allowInPrivateTabs = privateSwitch.isOn
+        self.item.source = self.editor.text
+        self.item.modified = Date()
+        self.item.watchURL = navigation.selectedSegmentIndex == 1
+        self.item.pageWorld = mode.selectedSegmentIndex == 1
+        do {
+            let dependencies = try PersonalScriptMetadata(source: self.item.source).dependencies()
+            let uncached = dependencies.map(\.url).filter { self.item.dependencies?[$0.absoluteString] == nil }
+            if uncached.isEmpty { try self.save(); return }
+            let alert = UIAlertController(
+                title: "Download dependencies?",
+                message: uncached.map(\.absoluteString).joined(separator: "\n"),
+                preferredStyle: .alert
+            )
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+            alert.addAction(UIAlertAction(title: "Download and save", style: .default) { _ in
+                Task {
+                    do {
+                        var cached = self.item.dependencies ?? [:]
+                        for url in uncached where cached[url.absoluteString] == nil {
+                            cached[url.absoluteString] = try await ScriptDownloadPolicy.data(url)
+                        }
+                        guard self.navigationController?.topViewController === self else { return }
+                        self.item.dependencies = cached
+                        try self.save()
+                    } catch { self.show(error) }
+                }
+            })
+            self.present(alert, animated: true)
+        } catch { self.show(error) }
     }
     private func save() throws {
         let library = PersonalScriptLibrary.shared

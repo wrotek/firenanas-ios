@@ -5,6 +5,21 @@
 import XCTest
 
 final class PersonalScriptUITests: BaseTestCase {
+    func testCommandSSavesFocusedEditor() {
+        navigator.nowAt(NewTabScreen)
+        navigator.goto(SettingsScreen)
+        app.staticTexts["Userscripts"].waitAndTap()
+        app.buttons["Add userscript"].waitAndTap()
+        app.buttons["New script"].waitAndTap()
+        let editor = app.textViews["Userscripts.Source"]
+        editor.waitAndTap()
+        let name = "Keyboard-" + UUID().uuidString.prefix(8)
+        editor.typeKey("a", modifierFlags: .command)
+        editor.typeText("// ==UserScript==\n// @name \(name)\n// @match https://example.com/*\n// ==/UserScript==")
+        editor.typeKey("s", modifierFlags: .command)
+        XCTAssertTrue(app.cells.staticTexts[String(name)].firstMatch.waitForExistence(timeout: 5))
+    }
+
     func testCreateAndRunFromSettings() {
         navigator.nowAt(NewTabScreen)
         navigator.goto(SettingsScreen)
