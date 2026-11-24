@@ -79,6 +79,21 @@ class SearchViewControllerTest: XCTestCase {
         XCTAssertEqual(rows, 12)
     }
 
+    func testEngineLabelMovesBelowSeparateSearchSuggestions() {
+        let model = searchViewController.viewModel
+        model.searchEnginesManager = searchEnginesManager
+        searchEnginesManager.shouldShowSearchSuggestions = true
+        setNonZeroSearchState()
+        let section = SearchListSection.searchSuggestions.rawValue
+        let table = searchViewController.tableView
+        model.suggestionScope = .engine
+        XCTAssertNil(searchViewController.tableView(table, viewForHeaderInSection: section))
+        XCTAssertNotNil(searchViewController.tableView(table, viewForFooterInSection: section))
+        model.suggestionScope = .combined
+        XCTAssertNotNil(searchViewController.tableView(table, viewForHeaderInSection: section))
+        XCTAssertNil(searchViewController.tableView(table, viewForFooterInSection: section))
+    }
+
     // MARK: - Empty title fallback
 
     func testHistoryCell_withTitle_showsTitleAndURL() throws {
