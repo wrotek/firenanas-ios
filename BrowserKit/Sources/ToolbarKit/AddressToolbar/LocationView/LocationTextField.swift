@@ -156,13 +156,20 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
     }
 
     override var keyCommands: [UIKeyCommand]? {
-        guard hasInlineSuggestion, markedTextRange != nil, suggestionNavigator != nil else { return super.keyCommands }
+        guard hasInlineSuggestion, markedTextRange != nil else { return super.keyCommands }
+        let accept = UIKeyCommand(
+            input: UIKeyCommand.inputRightArrow,
+            modifierFlags: [],
+            action: #selector(acceptInlineSuggestion)
+        )
+        accept.wantsPriorityOverSystemBehavior = true
+        guard suggestionNavigator != nil else { return [accept] + (super.keyCommands ?? []) }
         let arrows = [UIKeyCommand.inputUpArrow, UIKeyCommand.inputDownArrow].map { input in
             let command = UIKeyCommand(input: input, modifierFlags: [], action: #selector(navigateInlineSuggestion(_:)))
             command.wantsPriorityOverSystemBehavior = true
             return command
         }
-        return arrows + (super.keyCommands ?? [])
+        return [accept] + arrows + (super.keyCommands ?? [])
     }
 
     @objc private func navigateInlineSuggestion(_ command: UIKeyCommand) {
@@ -170,16 +177,26 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         moveFromInlineSuggestion(input: input)
     }
 
+    /// Commits the inline domain completion and leaves the caret at the end so the user can keep typing a path.
+    @objc func acceptInlineSuggestion() {
+        guard hasInlineSuggestion, markedTextRange != nil else { return }
+        hasInlineSuggestion = false
+        applyCompletion()
+        forceResetCursor()
+    }
+
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
-        guard hasInlineSuggestion, markedTextRange != nil, suggestionNavigator != nil,
+        guard hasInlineSuggestion, markedTextRange != nil,
               presses.count == 1, let key = presses.first?.key,
               key.modifierFlags.intersection([.command, .control, .alternate, .shift]).isEmpty else {
             super.pressesBegan(presses, with: event)
             return
         }
+        let canNavigate = suggestionNavigator != nil
         switch key.keyCode {
-        case .keyboardUpArrow: moveFromInlineSuggestion(input: UIKeyCommand.inputUpArrow)
-        case .keyboardDownArrow: moveFromInlineSuggestion(input: UIKeyCommand.inputDownArrow)
+        case .keyboardRightArrow: acceptInlineSuggestion()
+        case .keyboardUpArrow where canNavigate: moveFromInlineSuggestion(input: UIKeyCommand.inputUpArrow)
+        case .keyboardDownArrow where canNavigate: moveFromInlineSuggestion(input: UIKeyCommand.inputDownArrow)
         default: super.pressesBegan(presses, with: event)
         }
     }
