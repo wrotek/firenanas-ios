@@ -83,6 +83,32 @@ final class BrowserViewControllerStateTests: XCTestCase, StoreTestUtility {
         XCTAssertEqual(newState.displayView, .vpnDataLimitAlert(dataLimitBytes: 5_000_000_000))
     }
 
+    func testShowVPNLocationUnavailableAlertAction() {
+        let initialState = createSubject()
+        let reducer = browserViewControllerReducer()
+
+        let newState = reducer.modernReducer(
+            initialState,
+            VPNAlertModernAction.showLocationUnavailableAlert,
+            .XCTestDefaultUUID
+        )
+
+        XCTAssertEqual(newState.displayView, .vpnLocationUnavailableAlert)
+    }
+
+    func testShowVPNConnectionFailedAlertAction() {
+        let initialState = createSubject()
+        let reducer = browserViewControllerReducer()
+
+        let newState = reducer.modernReducer(
+            initialState,
+            VPNAlertModernAction.showConnectionFailedAlert,
+            .XCTestDefaultUUID
+        )
+
+        XCTAssertEqual(newState.displayView, .vpnConnectionFailedAlert)
+    }
+
     func testShowVPNFailureAlertAction_forAnotherWindow_doesNotSetDisplayView() {
         let initialState = createSubject()
         let reducer = browserViewControllerReducer()
@@ -589,6 +615,17 @@ final class BrowserViewControllerStateTests: XCTestCase, StoreTestUtility {
             newState.navigationDestination?.destination,
             .quickAnswers(transitionType: .sourceReveal(sourceRect: .zero))
         )
+    }
+
+    // MARK: - Fox Dash
+    func test_longPressOnHomepageLogo_navigationBrowserAction_returnsFoxDashDestination() {
+        let initialState = createSubject()
+        let reducer = browserViewControllerReducer()
+
+        let action = getNavigationBrowserAction(for: .longPressOnHomepageLogo, destination: .foxDash)
+        let newState = reducer.legacyReducer(initialState, action)
+
+        XCTAssertEqual(newState.navigationDestination?.destination, .foxDash)
     }
 
     // MARK: - Reader Mode
