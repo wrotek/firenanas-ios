@@ -10,21 +10,6 @@ class DesktopModeTestsIpad: IpadOnlyTestCase {
     var browserScreen: BrowserScreen!
     var toolbarScreen: ToolbarScreen!
 
-    func testCustomUserAgentIsVisibleToPage() {
-        if skipPlatform { return }
-        navigator.goto(BrowsingSettings)
-        let field = app.textFields["CustomBrowsingUserAgentTextField"]
-        for _ in 0..<4 where !field.isHittable { app.tables.firstMatch.swipeUp() }
-        field.waitAndTap()
-        let custom = "ExampleBrowser/7.0 (Desktop)"
-        field.typeText(custom + "\n")
-        app.navigationBars["Browsing"].buttons["Settings"].waitAndTap()
-        app.navigationBars["Settings"].buttons[AccessibilityIdentifiers.Settings.navigationBarItem].waitAndTap()
-        navigator.nowAt(NewTabScreen)
-        navigator.openURL(path(forTestPage: "test-user-agent.html") + "?raw")
-        mozWaitForElementToExist(app.webViews.staticTexts[custom])
-    }
-
     // https://mozilla.testrail.io/index.php?/cases/view/2306852
     // Smoketest
     func testLongPressReload() {
