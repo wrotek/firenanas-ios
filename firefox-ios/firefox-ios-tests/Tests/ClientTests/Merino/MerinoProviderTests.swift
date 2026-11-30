@@ -171,6 +171,18 @@ final class MerinoProviderTests: XCTestCase, @unchecked Sendable {
         }
     }
 
+    func test_fetchContent_throwsWithoutFetching_whenStoriesSettingIsUnset() async {
+        let control = await createSubject(prefsEnabled: nil)
+
+        do {
+            _ = try await control.subject.fetchContent()
+            XCTFail("Stories are off by default, so fetching should fail")
+        } catch {
+            XCTAssertEqual(error as? MerinoProvider.Error, MerinoProvider.Error.failure)
+        }
+        XCTAssertEqual(control.fetcher.callCount, 0)
+    }
+
     func test_fetchContent_returnsStaleCacheAndRefreshes_whenNoLastUpdatedEvenIfItemsExist() async throws {
         let control = await createSubject(prefsEnabled: true)
 
@@ -361,12 +373,14 @@ final class MerinoProviderTests: XCTestCase, @unchecked Sendable {
 
     private func createSubject(
         thresholdHours: Double = 4,
-        prefsEnabled: Bool = true,
+        prefsEnabled: Bool? = true,
         cache: MockCache = MockCache(),
         fetcher: MockFeedFetcher = MockFeedFetcher()
     ) async -> TestableSubject {
         let prefs = MockProfilePrefs()
-        prefs.setBool(prefsEnabled, forKey: storiesFlag)
+        if let prefsEnabled {
+            prefs.setBool(prefsEnabled, forKey: storiesFlag)
+        }
         let subject = MerinoProvider(
             withThresholdInHours: thresholdHours,
             prefs: prefs,

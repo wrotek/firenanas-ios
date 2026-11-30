@@ -12,6 +12,7 @@ final class ToUExperiencePointsCalculatorTests: XCTestCase {
     override func setUp() {
         super.setUp()
         userDefaults = MockUserDefaults()
+        userDefaults.set(true, forKey: ProfilePrefsReader.prefix + PrefsKeys.FeatureFlags.SponsoredShortcuts)
     }
 
     override func tearDown() {

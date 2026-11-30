@@ -47,16 +47,17 @@ final class MerinoProvider: MerinoStoriesProviding, FeatureFlaggable, @unchecked
     }
 
     func fetchContent() async throws -> CuratedRecommendationsResponse {
+        guard prefs.boolForKey(PrefsKeys.UserFeatureFlagPrefs.ASPocketStories)
+                ?? AppConstants.defaultShowHomepageStories,
+              MerinoProvider.isLocaleSupported(Locale.current.identifier)
+        else { throw Error.failure }
+
         if !AppConstants.isRunningTest && shouldUseMockData {
             return MerinoTestData().getMockDataFeed(
                 Constants.numberOfStoriesToFetchForCaching,
                 categoriesEnabled: isHomepageStoryCategoriesEnabled
             )
         }
-
-        guard prefs.boolForKey(PrefsKeys.UserFeatureFlagPrefs.ASPocketStories) ?? true,
-              MerinoProvider.isLocaleSupported(Locale.current.identifier)
-        else { throw Error.failure }
 
         if let cachedResponse = cache.loadResponse(),
            responseHasDisplayableContent(cachedResponse) {

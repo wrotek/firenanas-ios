@@ -60,7 +60,8 @@ struct ToUExperiencePointsCalculator {
         let sponsoredKey = ProfilePrefsReader.prefix + PrefsKeys.FeatureFlags.SponsoredShortcuts
 
         let allShortcutsEnabled = userDefaults.object(forKey: allShortcutsKey) as? Bool ?? true
-        let sponsoredEnabled = userDefaults.object(forKey: sponsoredKey) as? Bool ?? true
+        let sponsoredEnabled = userDefaults.object(forKey: sponsoredKey) as? Bool
+            ?? AppConstants.defaultShowSponsoredShortcuts
 
         // Award point if user disabled sponsored shortcuts specifically
         // OR if they disabled all shortcuts

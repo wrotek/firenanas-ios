@@ -185,7 +185,7 @@ final class HomePageSettingViewController: SettingsTableViewController,
                 prefs: profile.prefs,
                 theme: currentTheme(),
                 prefKey: PrefsKeys.UserFeatureFlagPrefs.ASPocketStories,
-                defaultValue: true,
+                defaultValue: AppConstants.defaultShowHomepageStories,
                 titleText: .Settings.Homepage.CustomizeFirefoxHome.Stories
             ) { [windowUUID] value in
                 store.dispatch(

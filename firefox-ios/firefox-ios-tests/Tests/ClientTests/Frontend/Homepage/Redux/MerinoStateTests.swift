@@ -3,6 +3,7 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
 import Redux
+import Shared
 import UIKit
 import XCTest
 
@@ -11,7 +12,9 @@ import XCTest
 final class MerinoStateTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
-        await DependencyHelperMock().bootstrapDependencies(injectedProfile: makeProfile())
+        let profile = makeProfile()
+        profile.prefs.setBool(true, forKey: PrefsKeys.UserFeatureFlagPrefs.ASPocketStories)
+        await DependencyHelperMock().bootstrapDependencies(injectedProfile: profile)
     }
 
     override func tearDown() async throws {

@@ -17,6 +17,7 @@ final class TopSitesManagerTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         profile = makeProfile()
+        profile.prefs.setBool(true, forKey: PrefsKeys.FeatureFlags.SponsoredShortcuts)
         mockNotificationCenter = MockNotificationCenter()
         DependencyHelperMock().bootstrapDependencies(injectedProfile: profile)
     }

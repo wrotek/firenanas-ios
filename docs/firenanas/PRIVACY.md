@@ -19,8 +19,6 @@ Like any browser, Firenanas sends your IP address, device type and browser versi
 - **Websites.** Pages you open are loaded directly from the websites. Websites may set cookies and collect data under their own policies. Enhanced Tracking Protection blocks known trackers by default.
 - **Search engine.** Text you type in the address bar is sent to your selected search engine (Google by default) to provide search suggestions. Searches are sent there when you submit them. You can change the engine or turn suggestions off in Settings → Search.
 - **Mozilla Remote Settings.** Firenanas downloads browser configuration, such as the list of search engines and their icons, from Mozilla's Remote Settings service. These downloads contain no personal information.
-- **Home page stories.** The home page loads news recommendations from Mozilla's Merino service. The request includes your language and region. Story images load from Mozilla's image service and from publishers. Turn stories off in Settings → Homepage.
-- **Sponsored shortcuts.** The home page requests sponsored shortcuts from Mozilla's advertising service. The request contains a random identifier that is not linked to your identity or your browsing. Turn sponsored shortcuts off in Settings → Homepage → Shortcuts.
 - **Breach alerts.** Firenanas downloads Mozilla Monitor's public list of breached websites and compares it with your saved logins on your device. Your logins are not sent.
 - **Website icons.** Icons for shortcuts, bookmarks and history are downloaded from the corresponding websites.
 
@@ -34,6 +32,9 @@ These features contact third parties only when you use them.
 
 - **Mozilla account and Sync.** If you sign in, Firenanas uses Mozilla's servers to authenticate you and to synchronize bookmarks, history, passwords and tabs. Synced data is end-to-end encrypted. Mozilla's privacy notice applies.
 - **Email masks.** If you use Firefox Relay email masks, Firenanas contacts Mozilla's Relay service with your Mozilla account.
+- **Home page stories.** Stories are off by default. If you turn them on in Settings → Homepage, the home page shows a story list and loads its images from Mozilla's image service and from publishers. Turning stories off stops these downloads.
+- **Sponsored shortcuts.** Sponsored shortcuts are off by default. If you turn them on in Settings → Homepage → Shortcuts, Firenanas requests them from Mozilla's advertising service with a random identifier that is not linked to your identity or your browsing.
+- **VPN.** If you turn on the VPN that Firenanas offers, your browsing in Firenanas is routed through Mozilla's VPN service. Mozilla's privacy notice applies.
 - **Userscripts.** Scripts that you add run only on the websites they match. A script can make network requests to the hosts it declares, and a script installed from a web address downloads its source and updates from that address.
 - **Location, camera and microphone.** Websites can request these only with your permission, which iOS asks for.
 

@@ -57,6 +57,8 @@ public enum AppConstants {
     public static let defaultSendCrashReports = false
     public static let defaultStudiesToggle = false
     public static let defaultSendDailyUsagePing = false
+    public static let defaultShowSponsoredShortcuts = false
+    public static let defaultShowHomepageStories = false
 
     /// Build Channel.
     public static let buildChannel: AppBuildChannel = {
