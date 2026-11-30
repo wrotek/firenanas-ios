@@ -255,9 +255,9 @@ class SearchViewModel: FeatureFlaggable,
             guard !trendingSearches.isEmpty else { return false }
             return shouldShowTrendingSearches
         case SearchListSection.firefoxSuggestions.rawValue:
-            return hasFirefoxSuggestions
+            return suggestionScope == .combined && hasFirefoxSuggestions
         case SearchListSection.searchSuggestions.rawValue:
-            return shouldShowSearchEngineSuggestions
+            return suggestionScope == .combined && shouldShowSearchEngineSuggestions
         default:
             return false
         }

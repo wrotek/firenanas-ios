@@ -579,7 +579,7 @@ final class SearchViewController: SiteTableViewController,
         _ tableView: UITableView,
         heightForHeaderInSection section: Int
     ) -> CGFloat {
-        guard !usesSuggestionFooter(section), viewModel.shouldShowHeader(for: section) else { return 0 }
+        guard viewModel.shouldShowHeader(for: section) else { return 0 }
 
         return UITableView.automaticDimension
     }
@@ -588,21 +588,6 @@ final class SearchViewController: SiteTableViewController,
         _ tableView: UITableView,
         viewForHeaderInSection section: Int
     ) -> UIView? {
-        guard !usesSuggestionFooter(section) else { return nil }
-        return sectionLabel(in: tableView, section: section)
-    }
-
-    private func usesSuggestionFooter(_ section: Int) -> Bool {
-        viewModel.suggestionScope == .engine && section == SearchListSection.searchSuggestions.rawValue
-    }
-
-    func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
-        guard usesSuggestionFooter(section), viewModel.shouldShowHeader(for: section) else { return 0 }
-        return UITableView.automaticDimension
-    }
-
-    func tableView(_ tableView: UITableView, viewForFooterInSection section: Int) -> UIView? {
-        guard usesSuggestionFooter(section) else { return nil }
         return sectionLabel(in: tableView, section: section)
     }
 

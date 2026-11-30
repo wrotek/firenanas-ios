@@ -79,7 +79,7 @@ class SearchViewControllerTest: XCTestCase {
         XCTAssertEqual(rows, 12)
     }
 
-    func testEngineLabelMovesBelowSeparateSearchSuggestions() {
+    func testSplitSearchScopesHideSuggestionLabels() {
         let model = searchViewController.viewModel
         model.searchEnginesManager = searchEnginesManager
         searchEnginesManager.shouldShowSearchSuggestions = true
@@ -88,10 +88,11 @@ class SearchViewControllerTest: XCTestCase {
         let table = searchViewController.tableView
         model.suggestionScope = .engine
         XCTAssertNil(searchViewController.tableView(table, viewForHeaderInSection: section))
-        XCTAssertNotNil(searchViewController.tableView(table, viewForFooterInSection: section))
+        XCTAssertFalse(model.shouldShowHeader(for: SearchListSection.firefoxSuggestions.rawValue))
+        model.suggestionScope = .addresses
+        XCTAssertFalse(model.shouldShowHeader(for: SearchListSection.firefoxSuggestions.rawValue))
         model.suggestionScope = .combined
         XCTAssertNotNil(searchViewController.tableView(table, viewForHeaderInSection: section))
-        XCTAssertNil(searchViewController.tableView(table, viewForFooterInSection: section))
     }
 
     func testPreviewCandidatesForURL_offersURLWithoutSchemeAndWWW() {
