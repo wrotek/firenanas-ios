@@ -14,7 +14,7 @@ The `docs-ai/` guides linked below are gitignored and exist only in the maintain
 
 - Develop Firefox in `firefox-ios/Client.xcodeproj` with the `Fennec` scheme. Channel configuration lives in `firefox-ios/Client/Configuration/`. Focus uses the `Focus` scheme in `focus-ios/Blockzilla.xcodeproj`.
 - Put reusable modules in `BrowserKit/`. Read the relevant decision in `adr/` before changing Redux, navigation, feature flags, or logging. Redux screens, tab managers, and themes are scoped by `WindowUUID`. Coordinators own navigation. **Full guide: [docs-ai/architecture-guide.md](docs-ai/architecture-guide.md)**.
-- Built-in WebKit scripts live in `Client/Frontend/UserContent/UserScripts/`. After JavaScript changes run `npm run build` and commit the generated assets. Use `npm run dev` for watch mode with source maps.
+- Built-in WebKit scripts live in `Client/Frontend/UserContent/UserScripts/`. After JavaScript changes and after merging upstream, run `npm run build`. The generated bundles in `Client/Assets/` are gitignored, and the Xcode build fails when one is missing. Use `npm run dev` for watch mode with source maps.
 - Personal userscripts live in `Client/Frontend/TabContentsScripts/`. Settings and the expanded site menu expose the editor and per-tab controls. Registration changes affect future documents. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**. [Design rationale](docs-ai/plans/2026-11-21-userscripts.md).
 
 ## Build and test
