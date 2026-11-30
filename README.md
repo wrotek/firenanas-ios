@@ -1,4 +1,10 @@
-# Firefox for iOS and Focus iOS
+# Firenanas
+
+Firenanas is an independent web browser for iPhone and iPad based on [Firefox for iOS](https://github.com/mozilla-mobile/firefox-ios). It renders pages with WKWebView and adds optional personal userscripts. It is not affiliated with or endorsed by Mozilla. Build instructions are in [docs/userscripts/BUILD.md](docs/userscripts/BUILD.md).
+
+The upstream Firefox for iOS README follows.
+
+## Firefox for iOS and Focus iOS
 
 Download [Firefox iOS](https://apps.apple.com/app/firefox-web-browser/id989804926) and [Focus iOS](https://itunes.apple.com/app/id1055677337) on the App Store.
 

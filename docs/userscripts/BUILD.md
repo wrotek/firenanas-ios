@@ -5,13 +5,14 @@ Open the repository on a Mac with the project dependencies installed using the r
 ```xcconfig
 PERSONAL_TEAM = YOUR_TEAM_ID
 MOZ_BUNDLE_ID = your.unique.Fennec
+MOZ_BUNDLE_DISPLAY_NAME = Firenanas
 ```
 
 The Debug project configuration imports this gitignored file. Keep the identifier stable across builds to retain access to the app container, shared group and keychain. The group name is `group.$(MOZ_BUNDLE_ID)`. The extensions use suffixes on the same bundle identifier.
 
 Open `firefox-ios/Client.xcodeproj`, select **Fennec**, choose an iPad simulator and press Run. For a device build, connect and pair the unlocked iPad, enable Developer Mode on it, select it as the run destination and press Run. Allow Xcode automatic signing to provision the app and its embedded extensions. Check Signing & Capabilities on the failing target if Xcode reports a profile mismatch.
 
-This fork's Fennec entitlement files omit default-browser registration and browser app installation following a provisioning failure on the original development team. The main application requests push, multipath, AutoFill, its app group and keychain group. The credential provider also requests AutoFill. The original team's previous successful launch does not establish authorization for another team.
+This fork's Fennec entitlement files omit default-browser registration (`com.apple.developer.web-browser`) and browser app installation. Apple grants the default-browser entitlement only on request, so it stays disabled until Apple approves this team's request. The main application requests push, multipath, AutoFill, its app group and keychain group. The credential provider also requests AutoFill. The original team's previous successful launch does not establish authorization for another team.
 
 To inspect what a device build actually received, run the following on macOS with APP set to the built Debug-iphoneos/Client.app directory.
 
