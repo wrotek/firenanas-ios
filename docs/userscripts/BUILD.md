@@ -14,6 +14,8 @@ Open `firefox-ios/Client.xcodeproj`, select **Fennec**, choose an iPad simulator
 
 This fork's Fennec entitlement files omit default-browser registration (`com.apple.developer.web-browser`) and browser app installation. Apple grants the default-browser entitlement only on request, so it stays disabled until Apple approves this team's request. The main application requests push, multipath, AutoFill, its app group and keychain group. The credential provider also requests AutoFill. The original team's previous successful launch does not establish authorization for another team.
 
+To distribute the app through TestFlight, follow [TESTFLIGHT.md](../firenanas/TESTFLIGHT.md).
+
 To inspect what a device build actually received, run the following on macOS with APP set to the built Debug-iphoneos/Client.app directory.
 
 ```sh
