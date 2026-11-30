@@ -266,6 +266,24 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         hideCursor = true
     }
 
+    /// Shows the remainder of the first candidate that extends the typed text as a highlighted completion,
+    /// replacing any completion already shown. Clears the completion when no candidate matches.
+    func setSuggestionPreview(_ candidates: [String]) {
+        guard isEditing else { return }
+        removeCompletion()
+        hasInlineSuggestion = false
+        lastMarkedText = ""
+        hideCursor = false
+        guard let suffix = InlineCompletion.suffix(completing: normalizeString(text ?? ""), from: candidates) else {
+            forceResetCursor()
+            return
+        }
+        selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
+        setMarkedText(suffix, selectedRange: NSRange())
+        hasInlineSuggestion = true
+        hideCursor = true
+    }
+
     func handleInputModeDidChange() {
         guard !lastMarkedText.isEmpty, let currentText = text, currentText.hasSuffix(lastMarkedText) else { return }
         self.text = String(currentText.dropLast(lastMarkedText.count))

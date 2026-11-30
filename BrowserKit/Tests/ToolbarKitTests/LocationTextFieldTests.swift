@@ -52,6 +52,37 @@ final class LocationTextFieldTests: XCTestCase {
         XCTAssertFalse(inputs.contains(UIKeyCommand.inputRightArrow))
     }
 
+    func testSetSuggestionPreview_highlightsRemainderOfMatchingCandidate() throws {
+        let subject = createFocusedSubject(text: "oct")
+
+        subject.setSuggestionPreview(["https://octopus.example.com/", "octopus.example.com/"])
+
+        XCTAssertEqual(subject.text, "octopus.example.com/")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "opus.example.com/")
+    }
+
+    func testSetSuggestionPreview_replacesPreviousPreview() throws {
+        let subject = createFocusedSubject(text: "oct")
+        subject.setSuggestionPreview(["octopus.example.com/"])
+
+        subject.setSuggestionPreview(["october"])
+
+        XCTAssertEqual(subject.text, "october")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "ober")
+    }
+
+    func testSetSuggestionPreview_withoutMatch_restoresTypedText() {
+        let subject = createFocusedSubject(text: "oct")
+        subject.setSuggestionPreview(["octopus.example.com/"])
+
+        subject.setSuggestionPreview([])
+
+        XCTAssertEqual(subject.text, "oct")
+        XCTAssertNil(subject.markedTextRange)
+    }
+
     private func createFocusedSubject(text: String) -> LocationTextField {
         window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
         let viewController = UIViewController()

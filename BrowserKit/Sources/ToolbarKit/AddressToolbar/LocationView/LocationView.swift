@@ -268,6 +268,10 @@ final class LocationView: UIView,
         urlTextField.setAutocompleteSuggestion(suggestion)
     }
 
+    func setSuggestionPreview(_ candidates: [String]) {
+        urlTextField.setSuggestionPreview(candidates)
+    }
+
     // MARK: - Layout
     override func layoutSubviews() {
         super.layoutSubviews()

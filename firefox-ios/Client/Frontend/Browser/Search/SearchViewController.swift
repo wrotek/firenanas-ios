@@ -32,6 +32,13 @@ protocol SearchViewControllerDelegate: AnyObject {
     )
     @MainActor
     func searchViewControllerWillHide(_ searchViewController: SearchViewController)
+    /// Called when arrow keys move the selected row. `candidates` are the texts the row can be shown as in the
+    /// field, most specific first, and empty when nothing is selected.
+    @MainActor
+    func searchViewController(
+        _ searchViewController: SearchViewController,
+        didMoveKeyboardSelectionTo candidates: [String]
+    )
 }
 
 final class SearchViewController: SiteTableViewController,
@@ -806,6 +813,7 @@ final class SearchViewController: SiteTableViewController,
                                    for section: SearchListSection,
                                    _ indexPath: IndexPath) -> UITableViewCell {
         var cell = UITableViewCell()
+        oneLineCell.titleLabel.lineBreakMode = .byTruncatingTail
         switch section {
         case .recentSearches:
             if let recentSearch = viewModel.recentSearches[safe: indexPath.row] {
@@ -839,6 +847,7 @@ final class SearchViewController: SiteTableViewController,
                    ) {
                     oneLineCell.titleLabel.attributedText = attributedString
                 }
+                oneLineCell.titleLabel.lineBreakMode = .byTruncatingHead
                 cell = oneLineCell
             }
         case .openedTabs:
@@ -1079,6 +1088,7 @@ extension SearchViewController {
             if input == UIKeyCommand.inputDownArrow, initialSectionCount > 0 {
                 let next = IndexPath(item: 0, section: initialSection)
                 tableView.selectRow(at: next, animated: false, scrollPosition: .top)
+                searchDelegate?.searchViewController(self, didMoveKeyboardSelectionTo: previewCandidates(at: next))
             }
             return
         }
@@ -1097,6 +1107,7 @@ extension SearchViewController {
                 if current.section == initialSection {
                     // We've reached the first item in the first section.
                     tableView.deselectRow(at: current, animated: false)
+                    searchDelegate?.searchViewController(self, didMoveKeyboardSelectionTo: [])
                     return
                 } else {
                     let currentSection = current.section
@@ -1131,6 +1142,44 @@ extension SearchViewController {
         guard nextItem >= 0 else { return }
         let next = IndexPath(item: nextItem, section: nextSection)
         tableView.selectRow(at: next, animated: false, scrollPosition: .middle)
+        searchDelegate?.searchViewController(self, didMoveKeyboardSelectionTo: previewCandidates(at: next))
+    }
+
+    /// The texts a row can be previewed as in the search field: the query for search rows, and the URL with and
+    /// without its scheme and `www.` for site rows.
+    func previewCandidates(at indexPath: IndexPath) -> [String] {
+        guard let section = SearchListSection(rawValue: indexPath.section) else { return [] }
+        let row = indexPath.row
+        switch section {
+        case .recentSearches:
+            return viewModel.recentSearches[safe: row].map { [$0] } ?? []
+        case .trendingSearches:
+            return viewModel.trendingSearches[safe: row].map { [$0] } ?? []
+        case .searchSuggestions:
+            return viewModel.suggestions?[safe: row].map { [$0] } ?? []
+        case .openedTabs:
+            let tab = viewModel.filteredOpenedTabs[safe: row]
+            return Self.previewCandidates(forURL: (tab?.url?.decodeReaderModeURL ?? tab?.url)?.absoluteString)
+        case .remoteTabs:
+            return Self.previewCandidates(forURL: viewModel.filteredRemoteClientTabs[safe: row]?.tab.URL.absoluteString)
+        case .history:
+            return Self.previewCandidates(forURL: viewModel.historySites[safe: row]?.url)
+        case .bookmarks:
+            return Self.previewCandidates(forURL: viewModel.bookmarkSites[safe: row]?.url)
+        case .firefoxSuggestions:
+            return Self.previewCandidates(forURL: viewModel.firefoxSuggestions[safe: row]?.url.absoluteString)
+        }
+    }
+
+    static func previewCandidates(forURL urlString: String?) -> [String] {
+        guard let urlString else { return [] }
+        var candidates = [urlString]
+        for scheme in ["https://", "http://"] where urlString.hasPrefix(scheme) {
+            let withoutScheme = String(urlString.dropFirst(scheme.count))
+            candidates.append(withoutScheme)
+            if withoutScheme.hasPrefix("www.") { candidates.append(String(withoutScheme.dropFirst(4))) }
+        }
+        return candidates
     }
 }
 

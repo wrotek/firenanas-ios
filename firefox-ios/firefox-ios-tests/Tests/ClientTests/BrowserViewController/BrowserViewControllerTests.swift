@@ -73,6 +73,25 @@ class BrowserViewControllerTests: XCTestCase, StoreTestUtility {
         XCTAssertEqual(gleanWrapper.submitPingCalled, 1)
     }
 
+    func testPreviewSuggestion_selectsRemainderAfterTypedText() throws {
+        let field = UITextField()
+
+        BrowserViewController.previewSuggestion(["czy za złomowanie auta"], in: field, typedText: "czy za złomowa")
+
+        XCTAssertEqual(field.text, "czy za złomowanie auta")
+        let selection = try XCTUnwrap(field.selectedTextRange)
+        XCTAssertEqual(field.text(in: selection), "nie auta")
+    }
+
+    func testPreviewSuggestion_withoutCandidates_restoresTypedText() {
+        let field = UITextField()
+        field.text = "czy za złomowanie auta"
+
+        BrowserViewController.previewSuggestion([], in: field, typedText: "czy za")
+
+        XCTAssertEqual(field.text, "czy za")
+    }
+
     func testAppWillResignActiveNotification_takesScreenshot_ifNoViewIsPresented() {
         let subject = createSubject()
         tabManager.selectedTab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)

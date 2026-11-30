@@ -94,6 +94,30 @@ class SearchViewControllerTest: XCTestCase {
         XCTAssertNil(searchViewController.tableView(table, viewForFooterInSection: section))
     }
 
+    func testPreviewCandidatesForURL_offersURLWithoutSchemeAndWWW() {
+        XCTAssertEqual(SearchViewController.previewCandidates(forURL: "https://www.example.com/a"),
+                       ["https://www.example.com/a", "www.example.com/a", "example.com/a"])
+        XCTAssertEqual(SearchViewController.previewCandidates(forURL: "about:blank"), ["about:blank"])
+        XCTAssertEqual(SearchViewController.previewCandidates(forURL: nil), [])
+    }
+
+    func testPreviewCandidates_forSearchSuggestion_isTheSuggestion() {
+        searchViewController.viewModel.suggestions = ["first", "second"]
+        let indexPath = IndexPath(row: 1, section: SearchListSection.searchSuggestions.rawValue)
+
+        XCTAssertEqual(searchViewController.previewCandidates(at: indexPath), ["second"])
+    }
+
+    func testSearchSuggestionCell_truncatesTheStartOfLongSuggestions() throws {
+        searchViewController.viewModel.suggestions = ["first"]
+        let indexPath = IndexPath(row: 0, section: SearchListSection.searchSuggestions.rawValue)
+
+        let cell = searchViewController.tableView(searchViewController.tableView, cellForRowAt: indexPath)
+
+        let oneLineCell = try XCTUnwrap(cell as? OneLineTableViewCell)
+        XCTAssertEqual(oneLineCell.titleLabel.lineBreakMode, .byTruncatingHead)
+    }
+
     // MARK: - Empty title fallback
 
     func testHistoryCell_withTitle_showsTitleAndURL() throws {

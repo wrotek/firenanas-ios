@@ -73,6 +73,8 @@ final class AddressToolbarContainer: UIView,
         static let addNewTabPercentageAnimationThreshold: CGFloat = 0.3
         static let keyboardAccessoryViewOffset: CGFloat = 22
         static let accessoryViewGradientOffset: CGFloat = 74
+        static let separateSearchFieldMaxWidth: CGFloat = 420
+        static let separateSearchFieldWidthRatio: CGFloat = 0.36
     }
 
     private let toolbarHelper: ToolbarHelperInterface
@@ -447,7 +449,7 @@ final class AddressToolbarContainer: UIView,
 
     override func layoutSubviews() {
         let showsSearch = separateSearchEnabled && traitCollection.userInterfaceIdiom == .pad && bounds.width >= 700
-        let width = showsSearch ? min(260, bounds.width * 0.25) : 0
+        let width = showsSearch ? min(UX.separateSearchFieldMaxWidth, bounds.width * UX.separateSearchFieldWidthRatio) : 0
         if !showsSearch, separateSearchField.isFirstResponder { separateSearchField.resignFirstResponder() }
         if separateSearchField.isHidden == showsSearch {
             separateSearchField.isHidden = !showsSearch
@@ -796,6 +798,10 @@ final class AddressToolbarContainer: UIView,
     // MARK: - Autocompletable
     func setAutocompleteSuggestion(_ suggestion: String?) {
         toolbar.setAutocompleteSuggestion(suggestion)
+    }
+
+    func setSuggestionPreview(_ candidates: [String]) {
+        toolbar.setSuggestionPreview(candidates)
     }
 
     func performAfterContextMenuDismissal(_ action: @escaping () -> Void) {

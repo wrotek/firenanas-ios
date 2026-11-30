@@ -112,6 +112,8 @@ class BrowserViewController: UIViewController,
     /// Set when a widget search opens the address bar (cleared when editing session ends)
     private var pendingSearchAccessPoint: SearchAccessPoint?
     var searchLoader: SearchLoader?
+    /// The separate search field text the user typed, without any keyboard suggestion preview.
+    var separateSearchTypedText = ""
     var iOS15FindInPageBar: FindInPageBar? /* TODO: Remove once we drop iOS 15 support */
     var zoomPageBar: ZoomPageBar?
     var tabSwipeGestureHandler: TabSwipeGestureHandler?
@@ -2316,12 +2318,12 @@ class BrowserViewController: UIViewController,
         let bottomConstraint = searchController.view.bottomAnchor.constraint(equalTo: searchControllerBottomAnchor)
         searchControllerTopConstraint = topConstraint
         searchControllerBottomConstraint = bottomConstraint
-        let resultsAnchor: UIView = searchController.viewModel.suggestionScope == .engine
-            ? addressToolbarContainer.separateSearchField : view
+        let resultsLeadingAnchor = searchController.viewModel.suggestionScope == .engine
+            ? addressToolbarContainer.separateSearchField.leadingAnchor : view.leadingAnchor
         NSLayoutConstraint.activate([
             topConstraint,
-            searchController.view.leadingAnchor.constraint(equalTo: resultsAnchor.leadingAnchor),
-            searchController.view.trailingAnchor.constraint(equalTo: resultsAnchor.trailingAnchor),
+            searchController.view.leadingAnchor.constraint(equalTo: resultsLeadingAnchor),
+            searchController.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             bottomConstraint
         ])
 
@@ -4796,9 +4798,35 @@ extension BrowserViewController: SearchViewControllerDelegate {
         setLocationView(text: text, search: search)
     }
 
+    func searchViewController(
+        _ searchViewController: SearchViewController,
+        didMoveKeyboardSelectionTo candidates: [String]
+    ) {
+        let field = addressToolbarContainer.separateSearchField
+        guard field.isFirstResponder else {
+            addressToolbarContainer.setSuggestionPreview(candidates)
+            return
+        }
+        Self.previewSuggestion(candidates, in: field, typedText: separateSearchTypedText)
+    }
+
+    /// Shows the typed text followed by the selected remainder of the first candidate that extends it, or the
+    /// first candidate in full when none does, or just the typed text when `candidates` is empty.
+    static func previewSuggestion(_ candidates: [String], in field: UITextField, typedText: String) {
+        if let suffix = InlineCompletion.suffix(completing: typedText, from: candidates) {
+            field.text = typedText + suffix
+            let typedEnd = field.position(from: field.beginningOfDocument, offset: (typedText as NSString).length)
+            field.selectedTextRange = typedEnd.flatMap { field.textRange(from: $0, to: field.endOfDocument) }
+        } else {
+            field.text = candidates.first ?? typedText
+            field.selectedTextRange = field.textRange(from: field.endOfDocument, to: field.endOfDocument)
+        }
+    }
+
     func searchViewController(_ searchViewController: SearchViewController, didAppend text: String) {
         if searchViewController.viewModel.suggestionScope == .engine {
             addressToolbarContainer.separateSearchField.text = text
+            separateSearchTypedText = text
             return
         }
         searchViewController.searchTelemetry?.interactionType = .pasted
@@ -5422,6 +5450,7 @@ extension BrowserViewController {
 
 extension BrowserViewController: UITextFieldDelegate {
     @objc private func updateSeparateSearch(_ field: UITextField) {
+        separateSearchTypedText = field.text ?? ""
         if addressToolbarContainer.inOverlayMode { overlayManager.finishEditing(shouldCancelLoading: false) }
         guard let query = field.text, !query.isEmpty else {
             hideSearchController()
@@ -5433,6 +5462,7 @@ extension BrowserViewController: UITextFieldDelegate {
 
     @objc private func endSeparateSearch(_ field: UITextField) {
         field.text = ""
+        separateSearchTypedText = ""
         if searchController?.viewModel.suggestionScope == .engine { destroySearchController() }
     }
 
