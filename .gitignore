@@ -152,3 +152,4 @@ LicensePlistTemp
 # Claude Code
 .claude/settings.local.json
 .mcp.json
+/firefox-ios/Client/Configuration/Personal.local.xcconfig
