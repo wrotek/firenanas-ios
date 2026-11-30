@@ -33,8 +33,14 @@ final class LocationTextFieldTests: XCTestCase {
     }
 
     func testEmptySplitAddressFieldShowsCameraBeforeAndAfterFocus() {
-        let camera = ToolbarElement(iconName: "camera", isEnabled: true, a11yLabel: "Camera",
-                                    a11yHint: nil, a11yId: "camera", onSelected: nil)
+        let camera = ToolbarElement(
+            iconName: "camera",
+            isEnabled: true,
+            a11yLabel: "Camera",
+            a11yHint: nil,
+            a11yId: "camera",
+            onSelected: nil
+        )
         textField.setEditingAccessory(camera, showsWhenUnfocused: true)
         XCTAssertNotNil(textField.rightView)
         XCTAssertEqual(textField.rightViewMode, .always)

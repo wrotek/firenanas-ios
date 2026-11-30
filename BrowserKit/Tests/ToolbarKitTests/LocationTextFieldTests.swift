@@ -10,6 +10,11 @@ import XCTest
 final class LocationTextFieldTests: XCTestCase {
     private var window: UIWindow!
 
+    override func setUp() async throws {
+        try await super.setUp()
+        window = nil
+    }
+
     override func tearDown() async throws {
         window?.isHidden = true
         window = nil

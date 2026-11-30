@@ -138,7 +138,10 @@ final class BrowsingSettingsViewController: SettingsTableViewController, Feature
             setting.enableClearButtonForTextField()
             settings.insert(SettingSection(
                 title: NSAttributedString(string: "Custom User Agent"),
-                footerTitle: NSAttributedString(string: "Used for all sites, including in private tabs. Clear to restore automatic selection. Reload open pages to apply."),
+                footerTitle: NSAttributedString(
+                    string: "Used for all sites, including in private tabs. "
+                        + "Clear to restore automatic selection. Reload open pages to apply."
+                ),
                 children: [setting]
             ), at: 1)
         }
