@@ -1,5 +1,7 @@
 # Repository instructions
 
+The `docs-ai/` guides linked below are gitignored and exist only in the maintainer's checkout. Public build notes for this fork are in [docs/userscripts/BUILD.md](docs/userscripts/BUILD.md).
+
 ## Global instructions
 
 - Commit the changes for each completed task before reporting it finished. Leave unrelated working-tree changes out of the commit.
@@ -27,6 +29,6 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the repository’s Swift style. Ke
 
 ## Local checkout
 
-Work on `boothw/dev`. Keep commits local and never push this branch to upstream `origin`. Use the per-commit Git identity documented in the local guide. The VM and host share one working tree. Run Git from one side and serialize builds across both machines because Nimbus and Glean write into the checkout. **Full guide: [docs-ai/local-checkout-guide.md](docs-ai/local-checkout-guide.md)**.
+Work on `boothw/dev` and push it to `origin`, the public fork. Never push to `upstream` (mozilla-mobile). The repository Git config sets the commit identity. The VM and host share one working tree. Run Git from one side and serialize builds across both machines because Nimbus and Glean write into the checkout. **Full guide: [docs-ai/local-checkout-guide.md](docs-ai/local-checkout-guide.md)**.
 
 Build and test on the simulator in the VM. Deploy to the physical iPad with `build-ipad.fish` on the host and inspect `.host-logs/latest.log` for failures. Keep personal signing changes in their own commit. **Full guide: [docs-ai/ipad-deploy-guide.md](docs-ai/ipad-deploy-guide.md)**.
