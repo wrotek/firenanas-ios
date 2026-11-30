@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Pagina da partenza da Firefox";
+"Firefox.HomePage.Title" = "Pagina da partenza da Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Persunalisar la pagina da partenza";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Persunalisà";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Pagina da partenza da Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "Pagina da partenza da Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Pagina da partenza";
@@ -1607,13 +1607,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Chargiar davos las culissas";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Chargiar en Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Chargiar en Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Avrir en Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Avrir en Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Tschertgar en Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Tschertgar en Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Copiar";
@@ -1757,7 +1757,7 @@
 "UIMenuItem.PasteGo" = "Encollar & dai";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Tschertgar cun Firefox";
+"UIMenuItem.SearchWithFirefox" = "Tschertgar cun Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "nunlegì";

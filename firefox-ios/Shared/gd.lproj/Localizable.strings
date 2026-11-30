@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Duilleag mhòr Firefox";
+"Firefox.HomePage.Title" = "Duilleag mhòr Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Gnàthaich an duilleag-dhachaigh";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Gnàthaichte";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Dachaigh Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "Dachaigh Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Duilleag-dhachaigh";
@@ -1607,13 +1607,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Luchdaich sa chùlaibh";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Ga luchdadh ann am Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Ga luchdadh ann am Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Fosgail ann am Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Fosgail ann am Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Lorg ann am Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Lorg ann am Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Dèan lethbhreac";
@@ -1757,7 +1757,7 @@
 "UIMenuItem.PasteGo" = "Cuir ann ⁊ tadhail air";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Lorg le Firefox";
+"UIMenuItem.SearchWithFirefox" = "Lorg le Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "gun leughadh";

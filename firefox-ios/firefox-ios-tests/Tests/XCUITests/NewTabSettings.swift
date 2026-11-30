@@ -118,7 +118,7 @@ class NewTabSettingsTest: BaseTestCase {
         navigator.performAction(Action.SelectNewTabAsFirefoxHomePage)
         navigator.nowAt(NewTabSettings)
         navigator.goto(SettingsScreen)
-        XCTAssertEqual(app.tables.cells["NewTab"].label, "New Tab, Firefox Home")
+        XCTAssertEqual(app.tables.cells["NewTab"].label, "New Tab, Firenanas Home")
     }
 
     // https://mozilla.testrail.io/index.php?/cases/view/2306877

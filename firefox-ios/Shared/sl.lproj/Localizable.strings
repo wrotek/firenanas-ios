@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Domača stran Firefoxa";
+"Firefox.HomePage.Title" = "Domača stran Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Prilagodi domačo stran";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Po meri";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Domača stran Firefoxa";
+"Settings.NewTab.Option.FirefoxHome" = "Domača stran Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Domača stran";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Naloži v ozadju";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Nalaganje v Firefoxu";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Nalaganje v Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Odpri v Firefoxu";
+"ShareExtension.OpenInFirefoxAction.Title" = "Odpri v Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Išči v Firefoxu";
+"ShareExtension.SeachInFirefoxAction.Title" = "Išči v Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Kopiraj";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "Prilepi in odpri";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Iskanje s Firefoxom";
+"UIMenuItem.SearchWithFirefox" = "Iskanje s Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "neprebrano";

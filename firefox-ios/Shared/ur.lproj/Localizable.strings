@@ -323,7 +323,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox کا ابتائی صفحہ";
+"Firefox.HomePage.Title" = "Firenanas کا ابتائی صفحہ";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "ابتدائی صفحہ کی تخصیص کریں";
@@ -1229,7 +1229,7 @@
 "Settings.NewTab.Option.Custom" = "مخصوص";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox ابتدائی صفحہ";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas ابتدائی صفحہ";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "ابتدائی صفحہ";
@@ -1394,13 +1394,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "پس منظر لوڈ ہو گیا";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox میں لوڈ ہو رہا ہے";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas میں لوڈ ہو رہا ہے";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox میں کھولیں";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas میں کھولیں";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox میں تلاش کریں";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas میں تلاش کریں";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "نقل کریں";
@@ -1544,7 +1544,7 @@
 "UIMenuItem.PasteGo" = "چسپاں کریں اور چلیں";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox کے ساتھ تلاش کریں";
+"UIMenuItem.SearchWithFirefox" = "Firenanas کے ساتھ تلاش کریں";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "غير مطالعہ";

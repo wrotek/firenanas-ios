@@ -326,7 +326,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox sākuma lapu";
+"Firefox.HomePage.Title" = "Firenanas sākuma lapu";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Pielāgot sākumlapu";
@@ -1007,7 +1007,7 @@
 "Settings.NewTab.Option.BlankPage" = "Tukša lapa";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox sākumlapa";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas sākumlapa";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Sākumlapa";
@@ -1121,13 +1121,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Ielādēt fonā";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Ielādē Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Ielādē Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Atvērt ar Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Atvērt ar Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Meklēt ar Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Meklēt ar Firenanas";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Rādīt meklēšanas ieteikumus";
@@ -1229,7 +1229,7 @@
 "UIMenuItem.PasteGo" = "Ievietot un atvērt";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Meklēt ar Firefox";
+"UIMenuItem.SearchWithFirefox" = "Meklēt ar Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "nelasīts";

@@ -224,7 +224,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Páxina d'aniciu de Firefox";
+"Firefox.HomePage.Title" = "Páxina d'aniciu de Firenanas";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Avanzar";
@@ -1010,7 +1010,7 @@
 "UIMenuItem.PasteGo" = "Apegar y dir";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Buscar con Firefox";
+"UIMenuItem.SearchWithFirefox" = "Buscar con Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ensin lleer";

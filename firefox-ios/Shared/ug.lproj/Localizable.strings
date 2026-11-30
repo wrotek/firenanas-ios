@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox باش بېتى";
+"Firefox.HomePage.Title" = "Firenanas باش بېتى";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "باش بەتنى خاسلاشتۇر";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "ئىختىيارىچە";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox باش بەت";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas باش بەت";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "باش بەت";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "ئارقا سۇپىدا يۈكلە";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox تا يۈكلەۋاتىدۇ";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas تا يۈكلەۋاتىدۇ";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox تا ئاچ";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas تا ئاچ";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox تا ئىزدە";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas تا ئىزدە";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "كۆچۈر";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "چاپلاپ يۆتكەل";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox تا ئىزدە";
+"UIMenuItem.SearchWithFirefox" = "Firenanas تا ئىزدە";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ئوقۇلمىغان";

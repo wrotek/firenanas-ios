@@ -329,7 +329,7 @@
 "Facebook" = "فيسبوك";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "صفحة Firefox الرئيسية";
+"Firefox.HomePage.Title" = "صفحة Firenanas الرئيسية";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "خصّص صفحة البداية";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "مخصّص";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "شاشة بداية Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "شاشة بداية Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "صفحة البداية";
@@ -1607,13 +1607,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "حمِّل في الخلفية";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "حُمّل في Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "حُمّل في Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "افتح في Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "افتح في Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "ابحث في Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "ابحث في Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "انسخ";
@@ -1757,7 +1757,7 @@
 "UIMenuItem.PasteGo" = "ألصِق وانتقل";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "ابحث مستخدمًا Firefox";
+"UIMenuItem.SearchWithFirefox" = "ابحث مستخدمًا Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "غير مقروء";

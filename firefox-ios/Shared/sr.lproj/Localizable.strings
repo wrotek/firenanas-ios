@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox почетна страница";
+"Firefox.HomePage.Title" = "Firenanas почетна страница";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Прилагоди почетну страницу";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Прилагођено";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Почетна страница Firefox-а";
+"Settings.NewTab.Option.FirefoxHome" = "Почетна страница Firenanas-а";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Матична страница";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Учитај у позадини";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Учитавање у Firefox-у";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Учитавање у Firenanas-у";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Отвори у Firefox-у";
+"ShareExtension.OpenInFirefoxAction.Title" = "Отвори у Firenanas-у";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Претражи у Firefox-у";
+"ShareExtension.SeachInFirefoxAction.Title" = "Претражи у Firenanas-у";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Копирај";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "Убаци и иди";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Претражи помоћу Firefox-а";
+"UIMenuItem.SearchWithFirefox" = "Претражи помоћу Firenanas-а";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "непрочитано";

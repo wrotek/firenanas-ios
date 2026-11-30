@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Upphafssíða Firefox";
+"Firefox.HomePage.Title" = "Upphafssíða Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Sérsníða upphafssíðu";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Sérsniðið";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Upphafssíða Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "Upphafssíða Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Upphafssíða";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Hlaða í bakvinnslu";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Opnast í Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Opnast í Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Opna í Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Opna í Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Leita í Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Leita í Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Afrita";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "Líma & áfram";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Leita með Firefox";
+"UIMenuItem.SearchWithFirefox" = "Leita með Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ólesið";

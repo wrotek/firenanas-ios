@@ -287,7 +287,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = " Firefox ပင်မစာမျက်နှာ";
+"Firefox.HomePage.Title" = " Firenanas ပင်မစာမျက်နှာ";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "လွှဲပြောင်းပို့ရန်";
@@ -914,7 +914,7 @@
 "Settings.NewTab.Option.BlankPage" = "စာမျက်နှာအလွတ်";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox အဖွင့်စာမျက်နှာ";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas အဖွင့်စာမျက်နှာ";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "အဖွင့်စာမျက်နှာ";
@@ -1046,13 +1046,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "နောက်ကွယ်တွင် ဆောင်ရွက်ပါ";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox တွင် ဆောင်ရွက်နေသည်";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas တွင် ဆောင်ရွက်နေသည်";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox နှင့် ဖွင့်ပါ";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas နှင့် ဖွင့်ပါ";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox တွင် ရှာပါ";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas တွင် ရှာပါ";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "ရှာဖွေရေး အကြံပြုချက်များကို ပြပါ";
@@ -1157,7 +1157,7 @@
 "UIMenuItem.PasteGo" = "ကူးယူပြီးနောက်သွားမည်";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox ဖြင့် ရှာပါ";
+"UIMenuItem.SearchWithFirefox" = "Firenanas ဖြင့် ရှာပါ";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "မဖတ်";

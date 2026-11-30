@@ -329,7 +329,7 @@
 "Facebook" = "ഫേസ്ബുക്ക്";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "ഫയർഫോക്സ് പൂമുഖം";
+"Firefox.HomePage.Title" = "Firenanas പൂമുഖം";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "ആമുഖം ഇഷ്ടാനുസൃതമാക്കുക";
@@ -1394,7 +1394,7 @@
 "Settings.NewTab.Option.Custom" = "ഇഷ്ടാനുസൃതം";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "ഫയർഫോക്സ് പൂമുഖം";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas പൂമുഖം";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "ആസ്ഥാനതാള്‍";
@@ -1598,13 +1598,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "പശ്ചാത്തലത്തിൽ ലോഡുചെയ്യുക";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "ഫയർഫോക്സിൽ ലോഡ് ചെയ്യുന്നു";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas-ൽ ലോഡ് ചെയ്യുന്നു";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "ഫയർഫോക്സിൽ തുറക്കുക";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas-ൽ തുറക്കുക";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "ഫയർഫോക്സിൽ തിരയുക";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas-ൽ തിരയുക";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "പകര്‍ത്തുക";
@@ -1748,7 +1748,7 @@
 "UIMenuItem.PasteGo" = "ഒട്ടിച്ചു് തുടരുക";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "ഫയർഫോക്സുപയോഗിച്ച് തിരയുക";
+"UIMenuItem.SearchWithFirefox" = "Firenanas ഉപയോഗിച്ച് തിരയുക";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "വായിക്കാത്തത്";

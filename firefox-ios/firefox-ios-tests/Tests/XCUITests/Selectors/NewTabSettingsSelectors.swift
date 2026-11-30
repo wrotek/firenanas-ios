@@ -16,7 +16,7 @@ protocol NewTabSettingsSelectorsSet {
 struct NewTabSettingsSelectors: NewTabSettingsSelectorsSet {
     private enum IDs {
         static let navBarTitle = "New Tab"
-        static let firefoxHomeCell = "Firefox Home"
+        static let firefoxHomeCell = "Firenanas Home"
         static let blankPageCell = "Blank Page"
         static let customURLCell = "NewTabAsCustomURL"
         static let customUrlTextField = "NewTabAsCustomURLTextField"

@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox होम पेज";
+"Firefox.HomePage.Title" = "Firenanas होम पेज";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "होमपेज कस्टमाइज़ करें";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "कस्टम";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox होम";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas होम";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "होमपेज";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "बैकग्राउंड में लोड करें";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox में लोड हो रहा है";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas में लोड हो रहा है";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox में खोलें";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas में खोलें";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox में सर्च करें";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas में सर्च करें";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "कॉपी करें";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "पेस्ट करके आगे बढ़ें";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox से सर्च करें";
+"UIMenuItem.SearchWithFirefox" = "Firenanas से सर्च करें";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "अपठित";

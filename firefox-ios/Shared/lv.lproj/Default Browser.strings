@@ -8,7 +8,7 @@
 "DefaultBrowserCard.Button.v2" = "Uzzini, kā";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Iestatīt tīmekļvietņu, e-pasta un Messages saišu automātisku atvēršanu ar Firefox.";
+"DefaultBrowserCard.Description" = "Iestatīt tīmekļvietņu, e-pasta un Messages saišu automātisku atvēršanu ar Firenanas.";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Izvēlies Firefox kā savu noklusējuma pārlūku, lai padarītu ātrumu, drošību un privātumu automātisku!";

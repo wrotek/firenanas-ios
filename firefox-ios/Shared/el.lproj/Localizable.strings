@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Αρχική σελίδα Firefox";
+"Firefox.HomePage.Title" = "Αρχική σελίδα Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Προσαρμογή αρχικής σελίδας";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Προσαρμογή";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Αρχική Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "Αρχική Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Αρχική σελίδα";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Φόρτωση στο παρασκήνιο";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Φόρτωση στο Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Φόρτωση στο Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Άνοιγμα στο Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Άνοιγμα στο Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Αναζήτηση στο Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Αναζήτηση στο Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Αντιγραφή";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "Επικόλληση και μετάβαση";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Αναζήτηση με το Firefox";
+"UIMenuItem.SearchWithFirefox" = "Αναζήτηση με το Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "μη αναγνωσμένο";

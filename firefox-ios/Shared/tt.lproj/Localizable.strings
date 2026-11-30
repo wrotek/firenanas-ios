@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox баш бит";
+"Firefox.HomePage.Title" = "Firenanas баш бит";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Баш битне көйләү";
@@ -1370,7 +1370,7 @@
 "Settings.NewTab.Option.Custom" = "Үзгә";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox баш бит";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas баш бит";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Баш бит";
@@ -1574,13 +1574,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Фонда йөкләү";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox-та йөкләнә";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas-та йөкләнә";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox-та ачу";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas-та ачу";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox-та эзләү";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas-та эзләү";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Күчереп алу";
@@ -1718,7 +1718,7 @@
 "UIMenuItem.PasteGo" = "Ябыштыру һәм күчү";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox белән эзләү";
+"UIMenuItem.SearchWithFirefox" = "Firenanas белән эзләү";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "укылмаган";

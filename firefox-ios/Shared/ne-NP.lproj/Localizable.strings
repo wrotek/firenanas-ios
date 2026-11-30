@@ -314,7 +314,7 @@
 "Facebook" = "फेसबुक";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox गृह पृष्ठ";
+"Firefox.HomePage.Title" = "Firenanas गृह पृष्ठ";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "गृहपृष्ठलाई अनुकूलित गर्नुहोस्";
@@ -1208,7 +1208,7 @@
 "Settings.NewTab.Option.BlankPage" = "खाली पृष्ठ";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox गृह";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas गृह";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "गृहपृष्ठ";
@@ -1376,13 +1376,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "पृष्ठभूमिमा लोड गर्नुहोस्";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox मा लोड हुँदै";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas मा लोड हुँदै";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox मा खोल्नुहोस्";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas मा खोल्नुहोस्";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox मा खोज्नुहोस्";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas मा खोज्नुहोस्";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "खोजी सुझावहरू देखाउनुहोस्";
@@ -1505,7 +1505,7 @@
 "UIMenuItem.PasteGo" = "पेष्ट गरेर अगाडी बढ्नुहोस्";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox सङ्ग खोज्नुहोस्";
+"UIMenuItem.SearchWithFirefox" = "Firenanas सङ्ग खोज्नुहोस्";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "नपढिएका";

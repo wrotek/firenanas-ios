@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Domovská stránka prehliadača Firefox";
+"Firefox.HomePage.Title" = "Domovská stránka prehliadača Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Prispôsobiť domovskú stránku";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Vlastná";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Domovská stránka Firefoxu";
+"Settings.NewTab.Option.FirefoxHome" = "Domovská stránka Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Zobraziť vašu domovskú stránku";
@@ -1613,13 +1613,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Načítať na pozadí";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Načítavanie vo Firefoxe";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Načítavanie vo Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Otvoriť vo Firefoxe";
+"ShareExtension.OpenInFirefoxAction.Title" = "Otvoriť vo Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Hľadať vo Firefoxe";
+"ShareExtension.SeachInFirefoxAction.Title" = "Hľadať vo Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Kopírovať";
@@ -1763,7 +1763,7 @@
 "UIMenuItem.PasteGo" = "Prilepiť a prejsť";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Hľadať vo Firefoxe";
+"UIMenuItem.SearchWithFirefox" = "Hľadať vo Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "neprečítané";

@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Startowa strona Firefox";
+"Firefox.HomePage.Title" = "Startowa strona Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Startowu stronu přiměrić";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Swójski";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Startowa strona Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "Startowa strona Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Startowa strona";
@@ -1613,13 +1613,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "W pozadku začitać";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Začita so w Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Začita so w Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "W Firefox wočinić";
+"ShareExtension.OpenInFirefoxAction.Title" = "W Firenanas wočinić";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "W Firefox pytać";
+"ShareExtension.SeachInFirefoxAction.Title" = "W Firenanas pytać";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Kopěrować";
@@ -1763,7 +1763,7 @@
 "UIMenuItem.PasteGo" = "Zasadźić a započeć";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Z Firefox pytać";
+"UIMenuItem.SearchWithFirefox" = "Z Firenanas pytać";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "nječitany";

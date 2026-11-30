@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Strona startowa Firefoksa";
+"Firefox.HomePage.Title" = "Strona startowa Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Dostosuj stronę startową";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Inna";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Strona startowa Firefoksa";
+"Settings.NewTab.Option.FirefoxHome" = "Strona startowa Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Strona startowa";
@@ -1613,13 +1613,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Wczytaj w tle";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Wczytywanie w Firefoksie";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Wczytywanie w Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Otwórz w Firefoksie";
+"ShareExtension.OpenInFirefoxAction.Title" = "Otwórz w Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Wyszukaj w Firefoksie";
+"ShareExtension.SeachInFirefoxAction.Title" = "Wyszukaj w Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Kopiuj";
@@ -1763,7 +1763,7 @@
 "UIMenuItem.PasteGo" = "Wklej i przejdź";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Wyszukaj przez Firefoksa";
+"UIMenuItem.SearchWithFirefox" = "Wyszukaj przez Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "nieprzeczytane";

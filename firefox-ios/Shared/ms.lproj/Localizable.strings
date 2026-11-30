@@ -197,7 +197,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Halaman Utama Firefox";
+"Firefox.HomePage.Title" = "Halaman Utama Firenanas";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Seterusnya";
@@ -764,13 +764,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Memuatkan dalam Latar belakang";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Memuatkan dalam Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Memuatkan dalam Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Buka dalam Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Buka dalam Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Cari dalam Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Cari dalam Firenanas";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Papar Cadangan Carian";
@@ -857,7 +857,7 @@
 "UIMenuItem.PasteGo" = "Tampal & Lancarkan";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Cari dengan Firefox";
+"UIMenuItem.SearchWithFirefox" = "Cari dengan Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "belum baca";

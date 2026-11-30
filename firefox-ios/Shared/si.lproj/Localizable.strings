@@ -329,7 +329,7 @@
 "Facebook" = "ෆේස්බුක්";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "ෆයර්ෆොක්ස් මුල් පිටුව";
+"Firefox.HomePage.Title" = "Firenanas මුල් පිටුව";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "මුල්පිටුව අභිරුචිකරණය";
@@ -1376,7 +1376,7 @@
 "Settings.NewTab.Option.Custom" = "අභිරුචි";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "ෆයර්ෆොක්ස් මුල";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas මුල";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "මුල් පිටුව";
@@ -1583,13 +1583,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "පසුබිමින් පූරණය";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "ෆයර්ෆොක්ස් හි පූරණය වෙමින්";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas හි පූරණය වෙමින්";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "ෆයර්ෆොක්ස් හි අරින්න";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas හි අරින්න";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "ෆයර්ෆොක්ස් හි සොයන්න";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas හි සොයන්න";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "පිටපතක්";
@@ -1733,7 +1733,7 @@
 "UIMenuItem.PasteGo" = "අලවන්න හා යන්න";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "ෆයර්ෆොක්ස් සමඟ සොයන්න";
+"UIMenuItem.SearchWithFirefox" = "Firenanas සමඟ සොයන්න";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "නොකියවූ";

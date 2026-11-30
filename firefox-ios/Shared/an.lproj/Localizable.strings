@@ -278,7 +278,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Pachina d'inicio de Firefox";
+"Firefox.HomePage.Title" = "Pachina d'inicio de Firenanas";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Enta debant";
@@ -905,7 +905,7 @@
 "Settings.NewTab.Option.BlankPage" = "Pachina en blanco";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox Home";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas Home";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Pachina d'inicio";
@@ -1037,13 +1037,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Cargar en segundo plano";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Cargando en Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Cargando en Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Ubrir en Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Ubrir en Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Mirar en Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Mirar en Firenanas";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Amostrar las sucherencias de busqueda";
@@ -1145,7 +1145,7 @@
 "UIMenuItem.PasteGo" = "Apegar y ir-ie";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Mirar con Firefox";
+"UIMenuItem.SearchWithFirefox" = "Mirar con Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "no leito";

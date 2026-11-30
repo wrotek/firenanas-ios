@@ -1,8 +1,9 @@
 {
   "images" : [
     {
-      "filename" : "kitCircle.pdf",
-      "idiom" : "universal"
+      "filename" : "kitCircle@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

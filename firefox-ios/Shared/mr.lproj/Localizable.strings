@@ -254,7 +254,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox मुख्य पृष्ठ";
+"Firefox.HomePage.Title" = "Firenanas मुख्य पृष्ठ";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "पुढे";
@@ -866,7 +866,7 @@
 "Settings.NewTab.Option.BlankPage" = "रिक्त पृष्ठ";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox मुख्यपृष्ठ";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas मुख्यपृष्ठ";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "मुख्यपृष्ठ";
@@ -971,13 +971,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "पार्श्वभूमीवर लोड करा";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox मध्ये लोड होत आहे";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas मध्ये लोड होत आहे";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox मध्ये उघडा";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas मध्ये उघडा";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox मध्ये शोधा";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas मध्ये शोधा";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "शोध सूचना दाखवा";
@@ -1073,7 +1073,7 @@
 "UIMenuItem.PasteGo" = "चिकटवा व जा";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox सह शोधा";
+"UIMenuItem.SearchWithFirefox" = "Firenanas सह शोधा";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "न वाचलेले";

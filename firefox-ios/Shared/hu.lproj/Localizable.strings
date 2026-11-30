@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox kezdőlap";
+"Firefox.HomePage.Title" = "Firenanas kezdőlap";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Kezdőoldal testreszabása";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "Egyéni";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox kezdőlap";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas kezdőlap";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Kezdőlap";
@@ -1613,13 +1613,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Betöltés a háttérben";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Betöltés a Firefoxban";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Betöltés a Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Megnyitás a Firefoxban";
+"ShareExtension.OpenInFirefoxAction.Title" = "Megnyitás a Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Keresés a Firefoxban";
+"ShareExtension.SeachInFirefoxAction.Title" = "Keresés a Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Másolás";
@@ -1763,7 +1763,7 @@
 "UIMenuItem.PasteGo" = "Beillesztés és ugrás";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Keresés a Firefoxszal";
+"UIMenuItem.SearchWithFirefox" = "Keresés a Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "olvasatlan";

@@ -1165,7 +1165,7 @@ extension String {
                 public static let HomeTabBannerDescription = MZLocalizedString(
                     key: "DefaultBrowserCard.Description",
                     tableName: "Default Browser",
-                    value: "Set links from websites, emails, and Messages to open automatically in Firefox.",
+                    value: "Set links from websites, emails, and Messages to open automatically in Firenanas.",
                     comment: "Description for small home tab banner that allows the user to switch their default browser to Firefox.")
                 public static let HomeTabBannerCloseAccessibility = MZLocalizedString(
                     key: "DefaultBrowserCloseButtonAccessibility.v102",
@@ -6158,7 +6158,7 @@ extension String {
     public static let FirefoxHomePage = MZLocalizedString(
         key: "Firefox.HomePage.Title",
         tableName: nil,
-        value: "Firefox Home Page",
+        value: "Firenanas Home Page",
         comment: "Title for firefox about:home page in tab history list")
     public static let HistoryPanelDelete = MZLocalizedString(
         key: "Delete",
@@ -6389,7 +6389,7 @@ extension String {
     public static let SettingsNewTabTopSites = MZLocalizedString(
         key: "Settings.NewTab.Option.FirefoxHome",
         tableName: nil,
-        value: "Firefox Home",
+        value: "Firenanas Home",
         comment: "Option in settings to show Firefox Home when you open a new tab")
     public static let SettingsNewTabBlankPage = MZLocalizedString(
         key: "Settings.NewTab.Option.BlankPage",
@@ -8376,12 +8376,12 @@ extension String {
     public static let ShareOpenInFirefox = MZLocalizedString(
         key: "ShareExtension.OpenInFirefoxAction.Title",
         tableName: nil,
-        value: "Open in Firefox",
+        value: "Open in Firenanas",
         comment: "Action label on share extension to immediately open page in Firefox.")
     public static let ShareSearchInFirefox = MZLocalizedString(
         key: "ShareExtension.SeachInFirefoxAction.Title",
         tableName: nil,
-        value: "Search in Firefox",
+        value: "Search in Firenanas",
         comment: "Action label on share extension to search for the selected text in Firefox.")
 
     public static let ShareLoadInBackground = MZLocalizedString(
@@ -8392,7 +8392,7 @@ extension String {
     public static let ShareLoadInBackgroundDone = MZLocalizedString(
         key: "ShareExtension.LoadInBackgroundActionDone.Title",
         tableName: nil,
-        value: "Loading in Firefox",
+        value: "Loading in Firenanas",
         comment: "Share extension label shown after user has performed 'Load in Background' action.")
 }
 
@@ -8558,7 +8558,7 @@ extension String {
     public static let QuickActionsGalleryTitlev2 = MZLocalizedString(
         key: "TodayWidget.QuickActionsGalleryTitleV2",
         tableName: "Today",
-        value: "Firefox Shortcuts",
+        value: "Firenanas Shortcuts",
         comment: "Firefox shortcuts title when widget enters edit mode. Do not translate the word Firefox.")
 
     // Quick Action - Medium Size Quick Action
@@ -8582,7 +8582,7 @@ extension String {
     public static let FirefoxShortcutGalleryDescription = MZLocalizedString(
         key: "TodayWidget.FirefoxShortcutGalleryDescription",
         tableName: "Today",
-        value: "Add Firefox shortcuts to your Home screen.",
+        value: "Add Firenanas shortcuts to your Home screen.",
         comment: "Description for medium size widget to add Firefox Shortcut to home screen")
 
     // Quick Action - Small Size Widget
@@ -8594,7 +8594,7 @@ extension String {
     public static let SearchInFirefoxV2 = MZLocalizedString(
         key: "TodayWidget.SearchInFirefoxV2",
         tableName: "Today",
-        value: "Search in\nFirefox",
+        value: "Search in\nFirenanas",
         comment: "Search in Firefox. Do not translate the word Firefox")
     public static let ClosePrivateTabsLabelV2 = MZLocalizedString(
         key: "TodayWidget.ClosePrivateTabsLabelV2",
@@ -8606,7 +8606,7 @@ extension String {
     public static let QuickActionGalleryDescription = MZLocalizedString(
         key: "TodayWidget.QuickActionGalleryDescription",
         tableName: "Today",
-        value: "Add a Firefox shortcut to your Home screen. After adding the widget, touch and hold to edit it and select a different shortcut.",
+        value: "Add a Firenanas shortcut to your Home screen. After adding the widget, touch and hold to edit it and select a different shortcut.",
         comment: "Description for small size widget to add it to home screen")
 
     // Top Sites - Medium Size - Gallery View
@@ -8635,7 +8635,7 @@ extension String {
     public static let OpenFirefoxLabel = MZLocalizedString(
         key: "TodayWidget.OpenFirefoxLabel",
         tableName: "Today",
-        value: "Open Firefox",
+        value: "Open Firenanas",
         comment: "Open Firefox when there are no tabs opened in tab tray i.e. Empty State")
     public static let NoOpenTabsLabel = MZLocalizedString(
         key: "TodayWidget.NoOpenTabsLabel",
@@ -9524,7 +9524,7 @@ extension String {
     public static let PrivateBrowsingByDefaultDescription = MZLocalizedString(
         key: "Settings.PrivateBrowsingByDefault.Description",
         tableName: "PrivateBrowsing",
-        value: "Start Firefox in a private tab and open links from other apps privately.",
+        value: "Start Firenanas in a private tab and open links from other apps privately.",
         comment: "Explanation of when Firefox uses the private browsing default.")
     public static let AppSettingsClosePrivateTabsTitle = MZLocalizedString(
         key: "Close Private Tabs",
@@ -9649,7 +9649,7 @@ extension String {
     public static let MenuHelperSearchWithFirefox = MZLocalizedString(
         key: "UIMenuItem.SearchWithFirefox",
         tableName: nil,
-        value: "Search with Firefox",
+        value: "Search with Firenanas",
         comment: "Search in New Tab Text selection menu item")
 }
 

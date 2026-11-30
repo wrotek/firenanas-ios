@@ -1,8 +1,9 @@
 {
   "images" : [
     {
-      "filename" : "foxWithStars.pdf",
-      "idiom" : "universal"
+      "filename" : "foxWithStars@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

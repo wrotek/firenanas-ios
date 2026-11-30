@@ -1,8 +1,9 @@
 {
   "images" : [
     {
-      "filename" : "foxConfirmation.pdf",
-      "idiom" : "universal"
+      "filename" : "foxConfirmation@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

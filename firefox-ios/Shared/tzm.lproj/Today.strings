@@ -5,7 +5,7 @@
 "TodayWidget.NewTabButtonLabelV1" = "ⴰⵔⵣⵣⵓ ⴰⵎⴰⵢⵏⵓ";
 
 /* Open Firefox when there are no tabs opened in tab tray i.e. Empty State */
-"TodayWidget.OpenFirefoxLabel" = "ⵕⵥⵎ ⴼⴰⵢⵔⴼⵓⴽⵙ";
+"TodayWidget.OpenFirefoxLabel" = "ⵕⵥⵎ Firenanas";
 
 /* Open New Private Tab button label */
 "TodayWidget.PrivateTabButtonLabelV1" = "ⴰⵔⵣⵣⵓ ⵓⵙⵍⵓⴳ";
@@ -14,7 +14,7 @@
 "TodayWidget.SearchInFirefoxTitle" = "ⵔⵣⵓ ⴳ ⴼⴰⵢⵔⴼⵓⴽⵙ";
 
 /* Search in Firefox. Do not translate the word Firefox */
-"TodayWidget.SearchInFirefoxV2" = "ⵔⵣⵓ ⴳ ⴼⴰⵢⵔⴼⵓⴽⵙ";
+"TodayWidget.SearchInFirefoxV2" = "ⵔⵣⵓ ⴳ Firenanas";
 
 /* Search in private tab */
 "TodayWidget.SearchInPrivateTabLabelV2" = "ⵔⵣⵓ ⴳ ⵓⵙⴽⵙⵍ ⵓⵙⵍⵉⴳ";

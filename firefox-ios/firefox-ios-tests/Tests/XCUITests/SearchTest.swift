@@ -256,7 +256,7 @@ class SearchTests: FeatureFlaggedTestBase {
         app.webViews.staticTexts["cloud"].press(forDuration: 1)
         // Click on the > button to get to that option only on iPhone
         if #available(iOS 26, *) {
-            while !app.collectionViews.buttons["Search with Firefox"].exists {
+            while !app.collectionViews.buttons["Search with Firenanas"].exists {
                 app.buttons["Forward"].firstMatch.waitAndTap()
                 waitForElementsToExist(
                     [
@@ -266,7 +266,7 @@ class SearchTests: FeatureFlaggedTestBase {
                 )
             }
         } else if #available(iOS 16, *) {
-            while !app.collectionViews.menuItems["Search with Firefox"].exists {
+            while !app.collectionViews.menuItems["Search with Firenanas"].exists {
                 app.buttons["Forward"].firstMatch.waitAndTap()
                 waitForElementsToExist(
                     [
@@ -276,7 +276,7 @@ class SearchTests: FeatureFlaggedTestBase {
                 )
             }
         } else {
-            while !app.menuItems["Search with Firefox"].exists {
+            while !app.menuItems["Search with Firenanas"].exists {
                 app.menuItems["Show more items"].firstMatch.waitAndTap()
                 waitForElementsToExist(
                     [
@@ -287,9 +287,9 @@ class SearchTests: FeatureFlaggedTestBase {
             }
         }
         if #available(iOS 26, *) {
-            app.buttons["Search with Firefox"].waitAndTap()
+            app.buttons["Search with Firenanas"].waitAndTap()
         } else {
-            app.menuItems["Search with Firefox"].waitAndTap()
+            app.menuItems["Search with Firenanas"].waitAndTap()
         }
         waitUntilPageLoad()
         let url = app.textFields[AccessibilityIdentifiers.Browser.AddressToolbar.searchTextField]

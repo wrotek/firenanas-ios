@@ -281,7 +281,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox Ana Səhifə";
+"Firefox.HomePage.Title" = "Firenanas Ana Səhifə";
 
 /* Button title shown for tab pickup on the Firefox homepage in the Jump Back In section. */
 "FirefoxHomepage.JumpBackIn.TabPickup.ShowAll.ButtonTitle.v104" = "Bütün sinxron vərəqlərə bax";
@@ -914,7 +914,7 @@
 "Settings.NewTab.Option.BlankPage" = "Boş Səhifə";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox Ev";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas Ev";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Ana Səhifə";
@@ -1043,13 +1043,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Arxada yüklə";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox-da yüklənir";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas-da yüklənir";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox-da Aç";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas-da Aç";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox-da Axtar";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas-da Axtar";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Axtarış təkliflərini göstər";
@@ -1163,7 +1163,7 @@
 "UIMenuItem.PasteGo" = "Yapışdır və get";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox ilə Axtar";
+"UIMenuItem.SearchWithFirefox" = "Firenanas ilə Axtar";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "oxunmamış";

@@ -1,18 +1,9 @@
 {
   "images" : [
     {
-      "filename" : "kitOnboardingNotifications.pdf",
-      "idiom" : "universal"
-    },
-    {
-      "appearances" : [
-        {
-          "appearance" : "luminosity",
-          "value" : "dark"
-        }
-      ],
-      "filename" : "kitOnboardingNotificationsDark.pdf",
-      "idiom" : "universal"
+      "filename" : "kitOnboardingNotifications@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

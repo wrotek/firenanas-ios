@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox საწყისი გვერდი";
+"Firefox.HomePage.Title" = "Firenanas საწყისი გვერდი";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "საწყისი გვერდის მორგება";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "მორგებული";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox საწყისი";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas საწყისი";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "საწყისი გვერდი";
@@ -1613,13 +1613,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "ფონურად ჩატვირთვა";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "იტვირთება Firefox-ში";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "იტვირთება Firenanas-ში";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox-ში გახსნა";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas-ში გახსნა";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox-ში მოძიება";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas-ში მოძიება";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "ასლი";
@@ -1763,7 +1763,7 @@
 "UIMenuItem.PasteGo" = "ჩასმა და გადასვლა";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox-ში მოძიება";
+"UIMenuItem.SearchWithFirefox" = "Firenanas-ში მოძიება";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "წასაკითხი";

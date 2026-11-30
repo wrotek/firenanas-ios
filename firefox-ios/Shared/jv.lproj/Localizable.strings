@@ -245,7 +245,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Tepas Firefox";
+"Firefox.HomePage.Title" = "Tepas Firenanas";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Bacutaké";
@@ -680,7 +680,7 @@
 "Settings.HomePage.SectionName" = "Kaca Utama";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox Home";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas Home";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Kaca Utama";
@@ -734,13 +734,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Amot ing Latar";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Ngamot ing Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Ngamot ing Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Bukak ing Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "Bukak ing Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Golèk ing Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "Golèk ing Firenanas";
 
 /* Accessibility Label for the tab toolbar Stop button */
 "Stop" = "Lèrèn";

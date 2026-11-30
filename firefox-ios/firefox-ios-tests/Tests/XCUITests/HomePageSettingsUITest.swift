@@ -75,7 +75,7 @@ class HomePageSettingsUITests: FeatureFlaggedTestBase {
         // The Stories row is not rendered on iOS 16, where the locale identifier is
         // reported as "en-US_US" and fails the Merino supported locale check
         if #available(iOS 17, *) {
-            settingsHomepageScreen.assertStoriesSwitch(isOn: true)
+            settingsHomepageScreen.assertStoriesSwitch(isOn: false)
         }
         homepageSettingsScreen.assertBookmarkToggleIsDisabled()
 
@@ -197,7 +197,7 @@ class HomePageSettingsUITests: FeatureFlaggedTestBase {
         navigator.nowAt(HomeSettings)
         navigator.goto(SettingsScreen)
         mozWaitForElementToExist(app.tables.cells["Home"])
-        XCTAssertEqual(app.tables.cells["Home"].label, "Homepage, Firefox Home")
+        XCTAssertEqual(app.tables.cells["Home"].label, "Homepage, Firenanas Home")
     }
 
     // Function to check the number of top sites shown given a selected number of rows

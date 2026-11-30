@@ -329,7 +329,7 @@
 "Facebook" = "ហ្វេសប៊ុក";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "ទំព័រដើម Firefox";
+"Firefox.HomePage.Title" = "ទំព័រដើម Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "កែ​គេហទំព័រ​តាមបំណង";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "ផ្ទាល់ខ្លួន";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "ទំព័រដើម Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "ទំព័រដើម Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "ទំព័រ​ដើម";
@@ -1607,13 +1607,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "ផ្ទុកនៅផ្ទៃខាងក្រោយ";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "កំពុងផ្ទុកក្នុង Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "កំពុងផ្ទុកក្នុង Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "បើកក្នុង Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "បើកក្នុង Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "ស្វែងរកក្នុង Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "ស្វែងរកក្នុង Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "ចម្លង";
@@ -1757,7 +1757,7 @@
 "UIMenuItem.PasteGo" = "ដាក់ចូល និង​ទៅ";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "ស្វែងរកជាមួយ Firefox";
+"UIMenuItem.SearchWithFirefox" = "ស្វែងរកជាមួយ Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "មិន​ទាន់​អាន";

@@ -329,7 +329,7 @@
 "Facebook" = "Феисбук";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox ахатә даҟьа";
+"Firefox.HomePage.Title" = "Firenanas ахатә даҟьа";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Ухатә даҟьа рхиала";
@@ -1367,7 +1367,7 @@
 "Settings.NewTab.Option.Custom" = "Егьы";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox ахатә даҟьа";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas ахатә даҟьа";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Ахатә даҟьа";
@@ -1574,13 +1574,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Афон аҿы аҭагалара";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox ахь ашьҭыхра";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas ахь ашьҭыхра";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Иаарттәуп Firefox аҟны";
+"ShareExtension.OpenInFirefoxAction.Title" = "Иаарттәуп Firenanas аҟны";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox аҟны аԥшаара";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas аҟны аԥшаара";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Ақәҭыхра";
@@ -1724,7 +1724,7 @@
 "UIMenuItem.PasteGo" = "Иҷабланы уца";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox ала аԥшаара";
+"UIMenuItem.SearchWithFirefox" = "Firenanas ала аԥшаара";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "Иаԥхьам";

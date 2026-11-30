@@ -8,7 +8,7 @@
 "DefaultBrowserCard.Button.v2" = "เรียนรู้วิธี";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "ตั้งลิงก์จากเว็บไซต์ อีเมล และข้อความให้เปิดโดยอัตโนมัติใน Firefox";
+"DefaultBrowserCard.Description" = "ตั้งลิงก์จากเว็บไซต์ อีเมล และข้อความให้เปิดโดยอัตโนมัติใน Firenanas";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "เลือก Firefox เป็นเบราว์เซอร์เริ่มต้นของคุณเพื่อทำให้ความเร็ว ความปลอดภัย และความเป็นส่วนตัวเป็นไปโดยอัตโนมัติ";

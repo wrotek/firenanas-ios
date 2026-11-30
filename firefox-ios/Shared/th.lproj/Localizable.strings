@@ -329,7 +329,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "หน้าแรกของ Firefox";
+"Firefox.HomePage.Title" = "หน้าแรกของ Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "ปรับแต่งหน้าแรก";
@@ -1400,7 +1400,7 @@
 "Settings.NewTab.Option.Custom" = "กำหนดเอง";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "หน้าแรก Firefox";
+"Settings.NewTab.Option.FirefoxHome" = "หน้าแรก Firenanas";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "หน้าแรก";
@@ -1610,13 +1610,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "โหลดในพื้นหลัง";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "กำลังโหลดใน Firefox";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "กำลังโหลดใน Firenanas";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "เปิดใน Firefox";
+"ShareExtension.OpenInFirefoxAction.Title" = "เปิดใน Firenanas";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "ค้นหาใน Firefox";
+"ShareExtension.SeachInFirefoxAction.Title" = "ค้นหาใน Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "คัดลอก";
@@ -1760,7 +1760,7 @@
 "UIMenuItem.PasteGo" = "วางแล้วไป";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "ค้นหาด้วย Firefox";
+"UIMenuItem.SearchWithFirefox" = "ค้นหาด้วย Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ยังไม่ได้อ่าน";

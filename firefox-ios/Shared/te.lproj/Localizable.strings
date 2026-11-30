@@ -278,7 +278,7 @@
 "Facebook" = "ఫేస్‌బుక్";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox ముంగిలి పేజీ";
+"Firefox.HomePage.Title" = "Firenanas ముంగిలి పేజీ";
 
 /* At the end of the Pocket section on the Firefox Homepage, this button appears and indicates tapping it will navigate the user to more Pocket Stories. */
 "FirefoxHome.Pocket.DiscoverMore" = "ఇంకా కనుగొనండి";
@@ -1070,7 +1070,7 @@
 "Settings.NewTab.Option.BlankPage" = "ఖాళీ పేజీ";
 
 /* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firefox ముంగిలి";
+"Settings.NewTab.Option.FirefoxHome" = "Firenanas ముంగిలి";
 
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "ముంగిలిపేజీ";
@@ -1205,13 +1205,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "వెనుతలంలో తెరువు";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firefox లో లోడ్ అవుతోంది";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas లో లోడ్ అవుతోంది";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firefox లో తెరవండి";
+"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas లో తెరవండి";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firefox లో శోధించండి";
+"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas లో శోధించండి";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "శోధన సలహాలను చూపించు";
@@ -1325,7 +1325,7 @@
 "UIMenuItem.PasteGo" = "అతికించి వెళ్ళు";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firefox‌తో వెతుకు";
+"UIMenuItem.SearchWithFirefox" = "Firenanas వెతుకు";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "చదవ లేదు";

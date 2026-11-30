@@ -197,7 +197,7 @@
 "Facebook" = "Facebook";
 
 /* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firefox šintin moo";
+"Firefox.HomePage.Title" = "Firenanas šintin moo";
 
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Jine";
@@ -764,13 +764,13 @@
 "ShareExtension.LoadInBackgroundAction.Title" = "Zumandi bandafaari ra";
 
 /* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Goo ma zumandi Firefox ra";
+"ShareExtension.LoadInBackgroundActionDone.Title" = "Goo ma zumandi Firenanas ra";
 
 /* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Feeri Firefox ra";
+"ShareExtension.OpenInFirefoxAction.Title" = "Feeri Firenanas ra";
 
 /* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Ceeci Firefox ra";
+"ShareExtension.SeachInFirefoxAction.Title" = "Ceeci Firenanas ra";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Ceeciyan honnandiyaney cebe";
@@ -857,7 +857,7 @@
 "UIMenuItem.PasteGo" = "Dobu ka koy";
 
 /* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Ceeci nda Firefox";
+"UIMenuItem.SearchWithFirefox" = "Ceeci nda Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "mana cawandi";
