@@ -53,7 +53,10 @@ public enum AppConstants {
     public static let prefStudiesToggle = "settings.studiesToggle"
     public static let prefRolloutsToggle = "settings.rolloutsToggle"
 
-    public static let defaultSendDailyUsagePing = true
+    public static let defaultSendUsageData = false
+    public static let defaultSendCrashReports = false
+    public static let defaultStudiesToggle = false
+    public static let defaultSendDailyUsagePing = false
 
     /// Build Channel.
     public static let buildChannel: AppBuildChannel = {

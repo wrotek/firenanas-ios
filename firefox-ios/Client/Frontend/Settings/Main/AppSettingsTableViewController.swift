@@ -222,7 +222,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
         let studiesSetting = SendDataSetting(
             prefs: profile.prefs,
             prefKey: AppConstants.prefStudiesToggle,
-            defaultValue: true,
+            defaultValue: AppConstants.defaultStudiesToggle,
             titleText: .StudiesSettingTitleV3,
             subtitleText: String(format: .StudiesSettingMessageV3, AppName.shortName.rawValue),
             learnMoreText: .StudiesSettingLinkV3,
@@ -264,7 +264,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
         let sendTechnicalDataSettings = SendDataSetting(
             prefs: profile.prefs,
             prefKey: AppConstants.prefSendUsageData,
-            defaultValue: true,
+            defaultValue: AppConstants.defaultSendUsageData,
             titleText: .SendTechnicalDataSettingTitleV2,
             subtitleText: String(format: .SendTechnicalDataSettingMessageV2, AppName.shortName.rawValue),
             learnMoreText: .SendTechnicalDataSettingLinkV2,
@@ -283,7 +283,8 @@ class AppSettingsTableViewController: SettingsTableViewController,
         sendTechnicalDataSetting = sendTechnicalDataSettings
 
         // Technical data is the only setting that drives the Nimbus telemetry setting
-        Experiments.setTelemetrySetting(profile.prefs.boolForKey(AppConstants.prefSendUsageData) ?? true)
+        Experiments.setTelemetrySetting(profile.prefs.boolForKey(AppConstants.prefSendUsageData)
+            ?? AppConstants.defaultSendUsageData)
 
         let sendDailyUsagePingSettings = SendDataSetting(
             prefs: profile.prefs,
@@ -309,7 +310,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
         let sendCrashReportsSettings = SendDataSetting(
             prefs: profile.prefs,
             prefKey: AppConstants.prefSendCrashReports,
-            defaultValue: true,
+            defaultValue: AppConstants.defaultSendCrashReports,
             titleText: .SendCrashReportsSettingTitle,
             subtitleText: String(format: .SendCrashReportsSettingMessageV2, MozillaName.shortName.rawValue),
             learnMoreText: .SendCrashReportsSettingLinkV2,

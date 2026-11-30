@@ -36,7 +36,7 @@ class StudiesToggleSetting: BoolSetting {
         super.init(
             prefs: prefs,
             prefKey: AppConstants.prefStudiesToggle,
-            defaultValue: true,
+            defaultValue: AppConstants.defaultStudiesToggle,
             attributedTitleText: NSAttributedString(string: title),
             attributedStatusText: statusText,
             settingDidChange: {
@@ -46,7 +46,7 @@ class StudiesToggleSetting: BoolSetting {
 
         setupSettingDidChange()
 
-        let sendUsageDataPref = prefs.boolForKey(AppConstants.prefSendUsageData) ?? true
+        let sendUsageDataPref = prefs.boolForKey(AppConstants.prefSendUsageData) ?? AppConstants.defaultSendUsageData
 
         // Special Case (EXP-4780, FXIOS-10534) disable studies if usage data is disabled
         // and studies should be toggled back on after re-enabling Telemetry
@@ -69,7 +69,8 @@ class StudiesToggleSetting: BoolSetting {
         // Set experiments study setting based on usage enabled state
         // Special Case (EXP-4780, FXIOS-10534) disable Studies if usage data is disabled
         // and studies should be toggled back on after re-enabling Telemetry
-        let studiesEnabled = isUsageEnabled && (prefs?.boolForKey(AppConstants.prefStudiesToggle) ?? true)
+        let studiesEnabled = isUsageEnabled && (prefs?.boolForKey(AppConstants.prefStudiesToggle)
+            ?? AppConstants.defaultStudiesToggle)
         Experiments.setStudiesSetting(studiesEnabled)
     }
 

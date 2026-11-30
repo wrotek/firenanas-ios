@@ -863,6 +863,7 @@ class TelemetryWrapperTests: XCTestCase {
 
     func testShouldSendDailyUsagePing_whenTechnicalDataIsOptedOut_staysEnabled() {
         let prefs = MockProfilePrefs()
+        prefs.setBool(true, forKey: AppConstants.prefSendDailyUsagePing)
         prefs.setBool(false, forKey: AppConstants.prefSendUsageData)
 
         let result = TelemetryWrapper().shouldSendDailyUsagePing(prefs: prefs)
@@ -870,7 +871,7 @@ class TelemetryWrapperTests: XCTestCase {
         XCTAssertTrue(result, "Opting out of technical data must not disable the daily usage ping")
     }
 
-    func testShouldSendDailyUsagePing_whenUnset_defaultsToEnabled() {
+    func testShouldSendDailyUsagePing_whenUnset_usesDefault() {
         let prefs = MockProfilePrefs()
 
         let result = TelemetryWrapper().shouldSendDailyUsagePing(prefs: prefs)

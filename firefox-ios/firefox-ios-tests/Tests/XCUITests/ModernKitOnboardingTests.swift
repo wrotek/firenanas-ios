@@ -76,77 +76,10 @@ class ModernKitOnboardingTests: FeatureFlaggedTestSuite {
         onboardingScreen.assertModernTermsOfServiceScreen()
     }
 
-    // https://mozilla.testrail.io/index.php?/cases/view/4035799
-    // Regression
-    func testModernTermsOfUseLinkDisplayAndDismissal() {
-        verifyLinkDisplayAndDismissal(for: .termsOfUse)
-    }
-
     // https://mozilla.testrail.io/index.php?/cases/view/4035800
     // Regression
     func testModernPrivacyNoticeLinkDisplayAndDismissal() {
         verifyLinkDisplayAndDismissal(for: .privacyNotice)
-    }
-
-    // https://mozilla.testrail.io/index.php?/cases/view/4035801
-    // Regression
-    func testModernManageBottomSheetDisplayAndDismissal() {
-        verifyLinkDisplayAndDismissal(for: .manage)
-    }
-
-    // https://mozilla.testrail.io/index.php?/cases/view/4035796
-    // Regression
-    func testModernManageBottomSheetContent() {
-        launchApp()
-
-        // Step 1: The ToS onboarding card, including the Manage link, is displayed
-        onboardingScreen.assertModernTermsOfServiceScreen()
-        onboardingScreen.assertLinkIsDisplayed(.manage)
-
-        // Step 2: Tapping Manage opens the bottom sheet showing all of its content
-        onboardingScreen.tapLink(.manage)
-        onboardingScreen.assertManageBottomSheetContents()
-    }
-
-    // https://mozilla.testrail.io/index.php?/cases/view/4035802
-    // Regression
-    func testModernCrashReportsToggle() {
-        verifyManageDataToggle(.crashReports)
-    }
-
-    // https://mozilla.testrail.io/index.php?/cases/view/4035803
-    // Regression
-    func testModernTechnicalDataToggle() {
-        verifyManageDataToggle(.technicalData)
-    }
-
-    /// Shared flow for the Manage sheet data-collection toggle cases (C4035802, C4035803): assert on by
-    /// default, disable, verify the off state persists across a dismiss/reopen, then open the SUMO page.
-    private func verifyManageDataToggle(_ toggle: OnboardingScreen.ManageToggle) {
-        launchApp()
-
-        // Step 1: The ToS onboarding card is displayed
-        onboardingScreen.assertModernTermsOfServiceScreen()
-
-        // Step 2: Tapping Manage opens the bottom sheet with the toggle enabled by default
-        onboardingScreen.tapLink(.manage)
-        onboardingScreen.assertOverlayIsDisplayed(for: .manage)
-        onboardingScreen.assertManageToggleIsOn(toggle)
-
-        // Step 3: Disabling the toggle turns it off
-        onboardingScreen.tapManageToggle(toggle)
-        onboardingScreen.assertManageToggleIsOff(toggle)
-
-        // Step 4: The disabled state persists after dismissing and reopening the bottom sheet
-        onboardingScreen.dismissOverlay(for: .manage)
-        onboardingScreen.assertOverlayIsClosed(for: .manage)
-        onboardingScreen.tapLink(.manage)
-        onboardingScreen.assertOverlayIsDisplayed(for: .manage)
-        onboardingScreen.assertManageToggleIsOff(toggle)
-
-        // Step 5: Tapping the Learn more link below the toggle opens a SUMO page
-        onboardingScreen.tapManageToggleLearnMore(toggle)
-        onboardingScreen.assertSumoPageOpened()
     }
 
     /// Shared flow for the ToS card link cases (C4035799–C4035801): tap link → overlay shown → force

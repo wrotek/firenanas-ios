@@ -48,7 +48,7 @@ final class SendDataSetting: BoolSetting {
                    attributedStatusText: NSAttributedString(string: subtitleText))
 
         if isStudiesCase {
-            let sendUsageDataPref = prefs?.boolForKey(AppConstants.prefSendUsageData) ?? true
+            let sendUsageDataPref = prefs?.boolForKey(AppConstants.prefSendUsageData) ?? AppConstants.defaultSendUsageData
             // Special Case (EXP-4780, FXIOS-10534) disable studies if usage data is disabled
             // and studies should be toggled back on after re-enabling Telemetry
             self.enabled = sendUsageDataPref
@@ -101,7 +101,8 @@ final class SendDataSetting: BoolSetting {
         // Set experiments study setting based on usage enabled state
         // Special Case (EXP-4780, FXIOS-10534) disable Studies if usage data is disabled
         // and studies should be toggled back on after re-enabling Telemetry
-        let studiesEnabled = isUsageEnabled && (prefs?.boolForKey(AppConstants.prefStudiesToggle) ?? true)
+        let studiesEnabled = isUsageEnabled && (prefs?.boolForKey(AppConstants.prefStudiesToggle)
+            ?? AppConstants.defaultStudiesToggle)
         Experiments.setStudiesSetting(studiesEnabled)
     }
 

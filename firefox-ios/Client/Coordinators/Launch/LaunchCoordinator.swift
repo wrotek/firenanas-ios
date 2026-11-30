@@ -115,12 +115,15 @@ final class LaunchCoordinator: BaseCoordinator,
                 manager.setAccepted(acceptedDate: acceptedDate)
                 TermsOfServiceTelemetry().termsOfServiceAcceptButtonTapped(acceptedDate: acceptedDate)
 
-                let sendTechnicalData = profile.prefs.boolForKey(AppConstants.prefSendUsageData) ?? true
-                let sendStudies = profile.prefs.boolForKey(AppConstants.prefStudiesToggle) ?? true
+                let sendTechnicalData = profile.prefs.boolForKey(AppConstants.prefSendUsageData)
+                    ?? AppConstants.defaultSendUsageData
+                let sendStudies = profile.prefs.boolForKey(AppConstants.prefStudiesToggle)
+                    ?? AppConstants.defaultStudiesToggle
                 manager.shouldSendTechnicalData(telemetryValue: sendTechnicalData, studiesValue: sendStudies)
                 self.profile.prefs.setBool(sendTechnicalData, forKey: AppConstants.prefSendUsageData)
 
-                let sendCrashReports = profile.prefs.boolForKey(AppConstants.prefSendCrashReports) ?? true
+                let sendCrashReports = profile.prefs.boolForKey(AppConstants.prefSendCrashReports)
+                    ?? AppConstants.defaultSendCrashReports
                 self.profile.prefs.setBool(sendCrashReports, forKey: AppConstants.prefSendCrashReports)
                 self.logger.setup(sendCrashReports: sendCrashReports)
 
