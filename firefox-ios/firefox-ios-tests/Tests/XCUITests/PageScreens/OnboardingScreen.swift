@@ -533,7 +533,7 @@ final class OnboardingScreen {
         XCTAssertTrue(description.exists)
         XCTAssertTrue(button.exists)
 
-        XCTAssertEqual(title.label, "Welcome to Firefox", "Should show correct title")
+        XCTAssertEqual(title.label, "Welcome to Firenanas", "Should show correct title")
         XCTAssertEqual(button.label, "Continue", "Should show Continue button")
     }
 

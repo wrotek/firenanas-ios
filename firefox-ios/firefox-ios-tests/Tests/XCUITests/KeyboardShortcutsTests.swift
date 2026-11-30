@@ -42,9 +42,9 @@ class KeyboardShortcutsTests: BaseTestCase {
         XCTAssertEqual(app.state, .runningForeground)
     }
 
-    func testEscapeReturnsFromAppIconThenClosesSettings() {
+    func testEscapeReturnsFromSubpageThenClosesSettings() {
         let settings = app.tables[AccessibilityIdentifiers.Settings.tableViewController]
-        navigator.goto(AppIconSettings)
+        navigator.goto(BrowsingSettings)
         app.typeKey(.escape, modifierFlags: [])
         XCTAssertTrue(settings.waitForExistence(timeout: shortcutAttemptTimeout))
         app.typeKey(.escape, modifierFlags: [])

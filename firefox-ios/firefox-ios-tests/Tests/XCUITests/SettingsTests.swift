@@ -457,7 +457,6 @@ class SettingsTests: FeatureFlaggedTestBase {
             table.cells[settingsQuery.Homepage.homeSettings],
             table.cells[settingsQuery.Browsing.title],
             table.cells[settingsQuery.Theme.title],
-            table.cells[settingsQuery.AppIconSelection.settingsRowTitle],
             table.cells[settingsQuery.Siri.title],
             table.cells[settingsQuery.AutofillsPasswords.title],
             table.cells[settingsQuery.ClearData.title],

@@ -394,16 +394,6 @@ class AppSettingsTableViewController: SettingsTableViewController,
             )
         }
 
-        // For users whose devices support alternate app icons, add the App Icon setting
-        if UIApplication.shared.supportsAlternateIcons {
-            generalSettings.append(
-                AppIconSetting(
-                    theme: currentTheme(),
-                    settingsDelegate: parentCoordinator
-                )
-            )
-        }
-
         if summarizerNimbusUtils.isSummarizeFeatureEnabled {
             generalSettings.append(SummarizeSetting(settings: self, settingsDelegate: parentCoordinator))
         }

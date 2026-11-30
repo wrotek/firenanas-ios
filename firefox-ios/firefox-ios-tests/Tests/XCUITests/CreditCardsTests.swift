@@ -396,7 +396,7 @@ class CreditCardsTests: BaseTestCase {
         navigator.goto(CreditCardsSettings)
         unlockLoginsView()
         // The credit card is not saved
-        mozWaitForElementToExist(app.staticTexts["Save Cards to Firefox"])
+        mozWaitForElementToExist(app.staticTexts["Save Cards to Firenanas"])
         mozWaitForElementToNotExist(app.tables.cells.element(boundBy: 1))
         // Repeat above steps and tap 'Save'
         navigator.goto(NewTabScreen)
