@@ -116,6 +116,8 @@ enum FeatureFlagID: String, CaseIterable {
 
     // Add flags here if you want to toggle them in the `FeatureFlagsDebugViewController`.
     // Add in alphabetical order.
+    static let vpnFlags: [FeatureFlagID] = [.vpnFeature, .vpnLeakGuardToast, .vpnOnboardingSheet]
+
     var debugKey: String? {
         switch self {
         case    .adBlocker,

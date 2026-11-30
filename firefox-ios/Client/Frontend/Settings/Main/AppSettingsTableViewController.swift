@@ -561,6 +561,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
         hiddenDebugOptions.append(ResetTipsSetting(settings: self))
         hiddenDebugOptions.append(ChangeMLPAEndpointSetting(settings: self))
         hiddenDebugOptions.append(QuickAnswersModelSetting(settings: self))
+        #if !FIRENANAS_NO_VPN
         hiddenDebugOptions.append(ChangeVPNEndpointSetting(settings: self))
         hiddenDebugOptions.append(TriggerVPNAttestationSetting(settings: self))
         hiddenDebugOptions.append(RefreshVPNSessionSetting(settings: self))
@@ -576,6 +577,7 @@ class AppSettingsTableViewController: SettingsTableViewController,
         hiddenDebugOptions.append(SimulateVPNConnectionFailureSetting(settings: self))
         hiddenDebugOptions.append(SimulateVPNLocationFallbackSetting(settings: self))
         hiddenDebugOptions.append(DeleteAppAttestKeySetting(settings: self))
+        #endif
         hiddenDebugOptions.append(InstallationDetailsSetting(settings: self))
         hiddenDebugOptions.append(ResetInstallationHistorySetting(settings: self))
         hiddenDebugOptions.append(PrivacyNoticeUpdate(settings: self))

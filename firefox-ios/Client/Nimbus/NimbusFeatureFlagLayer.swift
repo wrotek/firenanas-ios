@@ -20,6 +20,10 @@ final class NimbusFeatureFlagLayer: NimbusFeatureFlagLayerProviding, Sendable {
     // MARK: - Public methods
     // swiftlint:disable:next function_body_length
     public func checkNimbusConfigFor(_ featureID: FeatureFlagID, with prefs: Prefs) -> Bool {
+        #if FIRENANAS_NO_VPN
+        if FeatureFlagID.vpnFlags.contains(featureID) { return false }
+        #endif
+
         // Always override Nimbus defaults if we're toggling things in the debug menu
         #if MOZ_CHANNEL_beta || MOZ_CHANNEL_developer
         if let debugKey = featureID.debugKey,

@@ -34,9 +34,12 @@ These features contact third parties only when you use them.
 - **Email masks.** If you use Firefox Relay email masks, Firenanas contacts Mozilla's Relay service with your Mozilla account.
 - **Home page stories.** Stories are off by default. If you turn them on in Settings → Homepage, the home page shows a story list and loads its images from Mozilla's image service and from publishers. Turning stories off stops these downloads.
 - **Sponsored shortcuts.** Sponsored shortcuts are off by default. If you turn them on in Settings → Homepage → Shortcuts, Firenanas requests them from Mozilla's advertising service with a random identifier that is not linked to your identity or your browsing.
-- **VPN.** If you turn on the VPN that Firenanas offers, your browsing in Firenanas is routed through Mozilla's VPN service. Mozilla's privacy notice applies.
 - **Userscripts.** Scripts that you add run only on the websites they match. A script can make network requests to the hosts it declares, and a script installed from a web address downloads its source and updates from that address.
 - **Location, camera and microphone.** Websites can request these only with your permission, which iOS asks for.
+
+## VPN
+
+Firefox for iOS includes a built-in VPN operated by Mozilla. Firenanas does not offer a VPN. The feature is removed from this build, so Firenanas never routes your browsing through a VPN or proxy and never contacts Mozilla's VPN service.
 
 ## Children
 

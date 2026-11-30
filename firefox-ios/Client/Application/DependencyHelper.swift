@@ -61,10 +61,12 @@ class DependencyHelper {
         let userFeaturePreferenceManager = UserFeaturePreferenceManager(prefs: profile.prefs)
         AppContainer.shared.register(service: userFeaturePreferenceManager as UserFeaturePreferring)
 
+        #if !FIRENANAS_NO_VPN
         if #available(iOS 17.0, *) {
             let vpnManager = VPNManager(profile: profile, windowManager: windowManager)
             AppContainer.shared.register(service: vpnManager as VPNRunnable)
         }
+        #endif
 
         // Tell the container we are done registering
         AppContainer.shared.bootstrap()
