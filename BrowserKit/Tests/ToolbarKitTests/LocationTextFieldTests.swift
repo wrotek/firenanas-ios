@@ -161,6 +161,28 @@ final class LocationTextFieldTests: XCTestCase {
         wait(for: [reported], timeout: 1)
     }
 
+    func testKeyDeliveredWhileSuggestionIsApplied_suggestionFollowsTypedText() throws {
+        let delegate = MockLocationTextFieldDelegate()
+        let subject = createFocusedSubject(text: "e")
+        subject.autocompleteDelegate = delegate
+        let keyboard = QueuedKeyInputDelegate(key: "x")
+        keyboard.field = subject
+        subject.inputDelegate = keyboard
+        let reported = expectation(description: "Typed text is reported")
+        delegate.onEnterText = { text in
+            if text == "ex" { reported.fulfill() }
+        }
+
+        keyboard.isArmed = true
+        subject.setAutocompleteSuggestion("example.com")
+
+        XCTAssertTrue(keyboard.didDeliverKey)
+        XCTAssertEqual(subject.text, "example.com")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "ample.com")
+        wait(for: [reported], timeout: 1)
+    }
+
     func testSetAutocompleteSuggestion_whileShowingSuggestion_replacesIt() throws {
         let subject = createFocusedSubject(text: "to")
         subject.setAutocompleteSuggestion("tormer.com")
@@ -200,4 +222,38 @@ private final class MockLocationTextFieldDelegate: LocationTextFieldDelegate {
     func locationTextFieldNeedsSearchReset() {}
     func locationTextFieldDidDisplayEditingAccessoryButton(_ button: UIButton, contextualHintType: String) {}
     func locationTextFieldDidHideEditingAccessoryButton() {}
+}
+
+/// Stands in for the system keyboard, which can deliver a queued key while the field announces a change.
+@MainActor
+private final class QueuedKeyInputDelegate: NSObject, UITextInputDelegate {
+    weak var field: UITextField?
+    var isArmed = false
+    private(set) var didDeliverKey = false
+    private let key: String
+
+    init(key: String) {
+        self.key = key
+    }
+
+    func selectionWillChange(_ textInput: UITextInput?) {
+        deliverKeyIfArmed()
+    }
+
+    func selectionDidChange(_ textInput: UITextInput?) {}
+
+    func textWillChange(_ textInput: UITextInput?) {
+        deliverKeyIfArmed()
+    }
+
+    func textDidChange(_ textInput: UITextInput?) {}
+
+    @available(iOS 18.4, *)
+    func conversationContext(_ context: UIConversationContext?, didChange textInput: UITextInput?) {}
+
+    private func deliverKeyIfArmed() {
+        guard isArmed, !didDeliverKey else { return }
+        didDeliverKey = true
+        field?.insertText(key)
+    }
 }

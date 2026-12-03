@@ -48,6 +48,8 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
     private var lastReplacement: String?
     private var hideCursor = false
     private var hasInlineSuggestion = false
+    /// The whole suggestion whose untyped part is highlighted while `hasInlineSuggestion` is true.
+    private var inlineSuggestion: String?
     private var isSettingMarkedText = false
     private var lastMarkedText = ""
     var clearButton: UIButton? {
@@ -229,7 +231,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
     /// Typing the next characters of the inline suggestion keeps the rest of it highlighted
     /// instead of dropping it until the next lookup returns.
     override func insertText(_ text: String) {
-        guard let remainder = inlineSuggestionRemainder(afterTyping: text) else {
+        guard let suggestion = inlineSuggestionContinued(byTyping: text) else {
             super.insertText(text)
             return
         }
@@ -239,27 +241,22 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         unmarkText()
         self.text = typedText
         hasInlineSuggestion = false
-        if remainder.isEmpty {
-            lastMarkedText = ""
-            hideCursor = false
-            forceResetCursor()
-        } else {
-            showInlineSuggestion(remainder)
-        }
+        showInlineSuggestion(completing: suggestion)
         updateRightView()
         scheduleTextChangeNotification()
     }
 
-    private func inlineSuggestionRemainder(afterTyping typed: String) -> String? {
+    private func inlineSuggestionContinued(byTyping typed: String) -> String? {
         guard hasInlineSuggestion, !typed.isEmpty,
+              let inlineSuggestion,
               let markedTextRange,
               let selectedTextRange,
               compare(selectedTextRange.start, to: markedTextRange.start) == .orderedSame,
               compare(markedTextRange.end, to: endOfDocument) == .orderedSame,
-              let suggestion = text(in: markedTextRange),
-              let match = suggestion.range(of: typed, options: [.caseInsensitive, .anchored])
+              let marked = text(in: markedTextRange),
+              marked.range(of: typed, options: [.caseInsensitive, .anchored]) != nil
         else { return nil }
-        return String(suggestion[match.upperBound...])
+        return inlineSuggestion
     }
 
     private func selectedTypedRange(before markedTextRange: UITextRange) -> NSRange? {
@@ -298,23 +295,59 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
             return
         }
 
-        let normalized = normalizeString(textWithoutSuggestion() ?? "")
-        guard suggestion.hasPrefix(normalized) && normalized.count < suggestion.count else {
+        guard let remainder = remainder(of: suggestion, after: textWithoutSuggestion() ?? "") else {
             if markedTextRange == nil { cancelPendingCompletion() }
             return
         }
 
-        let suggestionText = String(suggestion.dropFirst(normalized.count))
-        if let markedTextRange, text(in: markedTextRange) == suggestionText { return }
-        removeCompletion()
-        showInlineSuggestion(suggestionText)
+        if let markedTextRange, text(in: markedTextRange) == remainder {
+            inlineSuggestion = suggestion
+            return
+        }
+        showInlineSuggestion(completing: suggestion)
     }
 
-    private func showInlineSuggestion(_ suffix: String) {
-        selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
-        setMarkedText(suffix, selectedRange: NSRange())
-        hasInlineSuggestion = true
-        hideCursor = true
+    /// Highlights the part of `suggestion` after the typed text, or clears the highlight when the typed text
+    /// does not lead into it. The keyboard can deliver queued keys while the highlight is being set, and those
+    /// land in front of it without going through `insertText`, so the typed text is checked again afterwards.
+    private func showInlineSuggestion(completing suggestion: String) {
+        var typed = textWithoutSuggestion() ?? ""
+        for _ in 0..<3 {
+            guard let remainder = remainder(of: suggestion, after: typed) else {
+                clearInlineSuggestion()
+                return
+            }
+
+            removeCompletion()
+            selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
+            setMarkedText(remainder, selectedRange: NSRange())
+            hasInlineSuggestion = true
+            inlineSuggestion = suggestion
+            hideCursor = true
+
+            let typedNow = textWithoutSuggestion() ?? ""
+            guard typedNow != typed else { return }
+            typed = typedNow
+            scheduleTextChangeNotification()
+        }
+    }
+
+    private func remainder(of suggestion: String, after typed: String) -> String? {
+        let typed = normalizeString(typed)
+        guard !typed.isEmpty else { return suggestion.isEmpty ? nil : suggestion }
+        guard let match = suggestion.range(of: typed, options: [.caseInsensitive, .anchored]),
+              match.upperBound < suggestion.endIndex
+        else { return nil }
+        return String(suggestion[match.upperBound...])
+    }
+
+    private func clearInlineSuggestion() {
+        removeCompletion()
+        hasInlineSuggestion = false
+        inlineSuggestion = nil
+        lastMarkedText = ""
+        hideCursor = false
+        forceResetCursor()
     }
 
     /// Shows the remainder of the first candidate that extends the typed text as a highlighted completion,
@@ -325,11 +358,12 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         hasInlineSuggestion = false
         lastMarkedText = ""
         hideCursor = false
-        guard let suffix = InlineCompletion.suffix(completing: normalizeString(text ?? ""), from: candidates) else {
+        let typed = normalizeString(text ?? "")
+        guard let suffix = InlineCompletion.suffix(completing: typed, from: candidates) else {
             forceResetCursor()
             return
         }
-        showInlineSuggestion(suffix)
+        showInlineSuggestion(completing: typed + suffix)
     }
 
     func handleInputModeDidChange() {
@@ -378,6 +412,16 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         // When marked text (autocomplete suggestion) is set this method is called
         // in this case we don't need to
         guard !isSettingMarkedText else { return }
+
+        if hasInlineSuggestion, let markedTextRange, let inlineSuggestion {
+            // A key landed in front of the highlighted suggestion instead of replacing it.
+            if remainder(of: inlineSuggestion, after: textWithoutSuggestion() ?? "") != text(in: markedTextRange) {
+                showInlineSuggestion(completing: inlineSuggestion)
+                scheduleTextChangeNotification()
+            }
+            updateRightView()
+            return
+        }
 
         hideCursor = markedTextRange != nil
 
