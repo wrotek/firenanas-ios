@@ -3619,12 +3619,19 @@ class BrowserViewController: UIViewController,
         return tab
     }
 
+    /// Restarting the edit session would replace whatever the user has already typed.
+    private var isTypingInAddressBar: Bool {
+        guard let addressBar = store.state.componentState(ToolbarState.self, for: .toolbar, window: windowUUID)?
+            .addressToolbar else { return false }
+        return addressBar.isEditing && addressBar.didStartTyping
+    }
+
     func focusLocationTextField(forTab tab: Tab?, setSearchText searchText: String? = nil) {
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(400)) { [weak self] in
             // Without a delay, the text field fails to become first responder
             // Check that the newly created tab is still selected.
             // This let's the user spam the Cmd+T button without lots of responder changes.
-            guard let self, tab == self.tabManager.selectedTab else { return }
+            guard let self, tab == self.tabManager.selectedTab, !self.isTypingInAddressBar else { return }
 
             store.dispatch(ToolbarModernAction.animationStateChanged(shouldAnimate: true),
                            forWindowUUID: self.windowUUID)

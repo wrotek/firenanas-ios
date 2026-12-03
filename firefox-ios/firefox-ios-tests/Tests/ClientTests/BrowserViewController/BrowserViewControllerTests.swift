@@ -284,6 +284,30 @@ class BrowserViewControllerTests: XCTestCase, StoreTestUtility {
         XCTAssertFalse(subject.shouldFocusLocationTextField(for: tab, isPrivate: true))
     }
 
+    func testFocusLocationTextField_dispatchesDidStartEditingUrl_whenUserHasNotTyped() {
+        setupStoreWithAddressBar(isEditing: true, didStartTyping: false)
+        let subject = createSubject()
+        let tab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        tabManager.selectedTab = tab
+
+        subject.focusLocationTextField(forTab: tab)
+        waitForDelayedFocus()
+
+        XCTAssertTrue(didDispatchStartEditingUrl())
+    }
+
+    func testFocusLocationTextField_keepsTypedText_whenUserStartedTypingBeforeDelayedFocus() {
+        setupStoreWithAddressBar(isEditing: true, didStartTyping: true)
+        let subject = createSubject()
+        let tab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        tabManager.selectedTab = tab
+
+        subject.focusLocationTextField(forTab: tab)
+        waitForDelayedFocus()
+
+        XCTAssertFalse(didDispatchStartEditingUrl())
+    }
+
     // MARK: - Handle PDF
 
     func testHandlePDFDownloadRequest_doesntDocumentLoadingView_whenTabNotSelected() {
@@ -972,6 +996,36 @@ class BrowserViewControllerTests: XCTestCase, StoreTestUtility {
     private func setupNimbusNativeErrorPageTesting(isEnabled: Bool) {
         FxNimbus.shared.features.nativeErrorPageFeature.with { _ in
             return NativeErrorPageFeature(enabled: isEnabled)
+        }
+    }
+
+    private func setupStoreWithAddressBar(isEditing: Bool, didStartTyping: Bool) {
+        var toolbarState = ToolbarState(windowUUID: .XCTestDefaultUUID)
+        toolbarState.addressToolbar = toolbarState.addressToolbar
+            .copy(isEditing: isEditing)
+            .copy(didStartTyping: didStartTyping)
+        mockStore = MockStoreForMiddleware(state: AppState(
+            presentedComponents: PresentedComponentsState(
+                components: [
+                    .browserViewController(BrowserViewControllerState(windowUUID: .XCTestDefaultUUID)),
+                    .toolbar(toolbarState)
+                ]
+            )
+        ))
+        StoreTestUtilityHelper.setupStore(with: mockStore)
+    }
+
+    private func waitForDelayedFocus() {
+        let expectation = expectation(description: "Delayed focus elapsed")
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(600)) {
+            expectation.fulfill()
+        }
+        wait(for: [expectation], timeout: 2)
+    }
+
+    private func didDispatchStartEditingUrl() -> Bool {
+        return mockStore.dispatchedActions.contains {
+            ($0 as? ToolbarAction)?.actionType as? ToolbarActionType == .didStartEditingUrl
         }
     }
 
