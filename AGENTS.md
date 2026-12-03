@@ -16,6 +16,7 @@ The `docs-ai/` guides linked below are gitignored and exist only in the maintain
 - Put reusable modules in `BrowserKit/`. Read the relevant decision in `adr/` before changing Redux, navigation, feature flags, or logging. Redux screens, tab managers, and themes are scoped by `WindowUUID`. Coordinators own navigation. **Full guide: [docs-ai/architecture-guide.md](docs-ai/architecture-guide.md)**.
 - Built-in WebKit scripts live in `Client/Frontend/UserContent/UserScripts/`. After JavaScript changes and after merging upstream, run `npm run build`. The generated bundles in `Client/Assets/` are gitignored, and the Xcode build fails when one is missing. Use `npm run dev` for watch mode with source maps.
 - Personal userscripts live in `Client/Frontend/TabContentsScripts/`. Settings and the expanded site menu expose the editor and per-tab controls. Registration changes affect future documents. **Full guide: [docs-ai/userscripts-guide.md](docs-ai/userscripts-guide.md)**. [Design rationale](docs-ai/plans/2026-11-21-userscripts.md).
+- Desktop and Android Firefox are cloned read-only at `~/dev/firefox` as the reference implementation. To study how desktop does something before building or fixing it here, follow [.claude/skills/firefox-desktop-analysis/SKILL.md](.claude/skills/firefox-desktop-analysis/SKILL.md).
 
 ## Build and test
 
