@@ -96,7 +96,7 @@ final class SearchLoader: Loader<Cursor<Site>, SearchViewModel>, @unchecked Send
     @MainActor
     private func searchBookmarksAndHistory(generation: Int, shouldAutocomplete: Bool) {
         let timerid = GleanMetrics.Awesomebar.queryTime.start()
-        places.searchAwesomebar(query: query, bookmarkLimit: 5, historyLimit: 100) { [weak self] result in
+        places.searchAwesomebar(query: query, bookmarkLimit: 20, historyLimit: 100) { [weak self] result in
             ensureMainThread {
                 guard let self, generation == self.queryGeneration else {
                     GleanMetrics.Awesomebar.queryTime.cancel(timerid)

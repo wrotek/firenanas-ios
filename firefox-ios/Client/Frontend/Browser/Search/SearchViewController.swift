@@ -550,15 +550,8 @@ final class SearchViewController: SiteTableViewController,
             selectedIndexPath = indexPath
             searchDelegate?.searchViewController(self, didSelectURL: remoteTab.URL, searchTerm: nil)
         case .history:
-            let site = viewModel.historySites[indexPath.row]
-            searchTelemetry?.selectedResult = .history
-            if let url = URL(string: site.url) {
-                selectedIndexPath = indexPath
-                searchDelegate?.searchViewController(self, didSelectURL: url, searchTerm: nil)
-            }
-        case .bookmarks:
-            let site = viewModel.bookmarkSites[indexPath.row]
-            searchTelemetry?.selectedResult = .bookmark
+            let site = viewModel.placesSites[indexPath.row]
+            searchTelemetry?.selectedResult = site.isBookmarked == true ? .bookmark : .history
             if let url = URL(string: site.url) {
                 selectedIndexPath = indexPath
                 searchDelegate?.searchViewController(self, didSelectURL: url, searchTerm: nil)
@@ -689,18 +682,9 @@ final class SearchViewController: SiteTableViewController,
                     }
                 }
             case .history:
-                if viewModel.shouldShowBrowsingHistorySuggestions {
-                    let site = viewModel.historySites[indexPath.row]
-                    if searchTelemetry?.visibleData.contains(site) == false {
-                        searchTelemetry?.visibleData.append(site)
-                    }
-                }
-            case .bookmarks:
-                if viewModel.shouldShowBookmarksSuggestions {
-                    let site = viewModel.bookmarkSites[indexPath.row]
-                    if searchTelemetry?.visibleData.contains(site) == false {
-                        searchTelemetry?.visibleData.append(site)
-                    }
+                if let site = viewModel.placesSites[safe: indexPath.row],
+                   searchTelemetry?.visibleData.contains(site) == false {
+                    searchTelemetry?.visibleData.append(site)
                 }
             case .firefoxSuggestions:
                 if featureFlagsProvider.isEnabled(.firefoxSuggestFeature)
@@ -731,9 +715,7 @@ final class SearchViewController: SiteTableViewController,
         case .remoteTabs:
             return viewModel.shouldShowSyncedTabsSuggestions ? viewModel.filteredRemoteClientTabs.count : 0
         case .history:
-            return viewModel.shouldShowBrowsingHistorySuggestions ? viewModel.historySites.count : 0
-        case .bookmarks:
-            return viewModel.shouldShowBookmarksSuggestions ? viewModel.bookmarkSites.count : 0
+            return viewModel.placesSites.count
         case .firefoxSuggestions:
             return !viewModel.isZeroSearchState ? viewModel.firefoxSuggestions.count : 0
         }
@@ -747,11 +729,8 @@ final class SearchViewController: SiteTableViewController,
         guard let section = SearchListSection(rawValue: indexPath.section) else { return }
 
         switch section {
-        case .bookmarks:
-            let suggestion = viewModel.bookmarkSites[indexPath.item]
-            searchDelegate?.searchViewController(self, didHighlightText: suggestion.url, search: false)
         case .history:
-            let suggestion = viewModel.historySites[indexPath.item]
+            let suggestion = viewModel.placesSites[indexPath.item]
             searchDelegate?.searchViewController(self, didHighlightText: suggestion.url, search: false)
         case .searchSuggestions:
             guard let suggestion = viewModel.suggestions?[indexPath.item] else { return }
@@ -862,19 +841,7 @@ final class SearchViewController: SiteTableViewController,
                 cell = twoLineCell
             }
         case .history:
-            if viewModel.shouldShowBrowsingHistorySuggestions {
-                let site = viewModel.historySites[indexPath.row]
-                configureBookmarksAndHistoryCell(
-                    twoLineCell,
-                    site.title,
-                    site.url
-                )
-                cell = twoLineCell
-            }
-
-        case .bookmarks:
-            if viewModel.shouldShowBookmarksSuggestions {
-                let site = viewModel.bookmarkSites[indexPath.row]
+            if let site = viewModel.placesSites[safe: indexPath.row] {
                 configureBookmarksAndHistoryCell(
                     twoLineCell,
                     site.title,
@@ -1148,9 +1115,7 @@ extension SearchViewController {
         case .remoteTabs:
             return Self.previewCandidates(forURL: viewModel.filteredRemoteClientTabs[safe: row]?.tab.URL.absoluteString)
         case .history:
-            return Self.previewCandidates(forURL: viewModel.historySites[safe: row]?.url)
-        case .bookmarks:
-            return Self.previewCandidates(forURL: viewModel.bookmarkSites[safe: row]?.url)
+            return Self.previewCandidates(forURL: viewModel.placesSites[safe: row]?.url)
         case .firefoxSuggestions:
             return Self.previewCandidates(forURL: viewModel.firefoxSuggestions[safe: row]?.url.absoluteString)
         }

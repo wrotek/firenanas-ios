@@ -40,18 +40,21 @@ class SearchViewModel: FeatureFlaggable,
     var searchFeature: FeatureHolder<Search>
     private var searchTelemetry: SearchTelemetry
 
+    /// Bookmarks and history in one list, in the order the loader ranked them, without pages already listed
+    /// as open tabs and without the kinds the user turned off.
     @MainActor
-    var bookmarkSites: [Site] {
-        delegate?.searchData.compactMap { $0 }
-            .filter { $0.isBookmarked == true } ?? []
-    }
+    var placesSites: [Site] {
+        let showBookmarks = shouldShowBookmarksSuggestions
+        let showHistory = shouldShowBrowsingHistorySuggestions
+        guard showBookmarks || showHistory else { return [] }
+        let openTabURLs = Set(filteredOpenedTabs.compactMap { tab in
+            (tab.url?.decodeReaderModeURL ?? tab.url)?.absoluteString
+        })
 
-    @MainActor
-    var historySites: [Site] {
-        let bookmarkURLs = Set(bookmarkSites.map { $0.url })
-
-        return delegate?.searchData.compactMap { $0 }
-            .filter { $0.isBookmarked == false && !bookmarkURLs.contains($0.url) } ?? []
+        return delegate?.searchData.compactMap { $0 }.filter { site in
+            guard !openTabURLs.contains(site.url) else { return false }
+            return site.isBookmarked == true ? showBookmarks : showHistory
+        } ?? []
     }
 
     private let maxNumOfFirefoxSuggestions: Int32 = 1
@@ -159,33 +162,11 @@ class SearchViewModel: FeatureFlaggable,
         )
     }
 
-    @MainActor
-    private var hasBookmarksSuggestions: Bool {
-        return !bookmarkSites.isEmpty &&
-        shouldShowBookmarksSuggestions
-    }
-
-    @MainActor
-    private var hasHistorySuggestions: Bool {
-        return !historySites.isEmpty &&
-        shouldShowBrowsingHistorySuggestions
-    }
-
-    @MainActor
-    private var hasHistoryAndBookmarksSuggestions: Bool {
-        let dataCount = delegate?.searchData.count
-        return dataCount != 0 &&
-        hasBookmarksSuggestions &&
-        hasHistorySuggestions
-    }
-
     /// Does not show when search term in url is empty (aka zero search state).
     @MainActor
     var hasFirefoxSuggestions: Bool {
         guard !isZeroSearchState else { return false }
-        return hasBookmarksSuggestions
-               || hasHistorySuggestions
-               || hasHistoryAndBookmarksSuggestions
+        return !placesSites.isEmpty
                || !filteredOpenedTabs.isEmpty
                || (!filteredRemoteClientTabs.isEmpty && shouldShowSyncedTabsSuggestions)
                || (!firefoxSuggestions.isEmpty && (shouldShowNonSponsoredSuggestions

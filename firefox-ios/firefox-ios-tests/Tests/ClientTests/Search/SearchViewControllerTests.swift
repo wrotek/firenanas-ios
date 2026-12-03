@@ -152,7 +152,7 @@ class SearchViewControllerTest: XCTestCase {
             Site.createBasicSite(url: "https://example.com", title: "", isBookmarked: true)
         ])
 
-        let cell = try cell(for: .bookmarks)
+        let cell = try cell(for: .history)
 
         XCTAssertEqual(cell.titleLabel.text, "https://example.com")
         XCTAssertTrue(cell.descriptionLabel.isHidden)

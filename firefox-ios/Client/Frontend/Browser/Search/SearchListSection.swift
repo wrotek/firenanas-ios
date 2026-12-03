@@ -13,7 +13,6 @@ enum SearchListSection: Int, CaseIterable {
     case searchSuggestions
     case firefoxSuggestions
     case openedTabs
-    case bookmarks
     case remoteTabs
     case history
 }

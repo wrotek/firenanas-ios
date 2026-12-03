@@ -303,17 +303,60 @@ final class SearchViewModelTests: XCTestCase {
         XCTAssertEqual(mockDelegate.didReloadTableViewCount, 1)
     }
 
-    func test_historySites_excludesBookmarkedSites() {
+    func test_placesSites_keepsBookmarksAndHistoryInLoadedOrder() {
         let subject = createSubject()
-        XCTAssertEqual(subject.delegate?.searchData.count, 0)
-        let data = ArrayCursor<Site>(data: [
-            Site.createBasicSite(url: "https://example.com?mfadid=adm", title: "Test1", isBookmarked: true),
-            Site.createBasicSite(url: "https://example.com", title: "Test2", isBookmarked: true),
-            Site.createBasicSite(url: "https://example.com?a=b&c=d", title: "Test3", isBookmarked: false)
-        ])
+        subject.searchQuery = "example.com/"
+        subject.loader(dataLoaded: ArrayCursor<Site>(data: [
+            Site.createBasicSite(url: "https://example.com/daily", title: "Daily"),
+            Site.createBasicSite(url: "https://example.com/saved", title: "Saved", isBookmarked: true),
+            Site.createBasicSite(url: "https://example.com/rare", title: "Rare")
+        ]))
 
-        subject.loader(dataLoaded: data)
-        XCTAssertEqual(subject.historySites.count, 1)
+        XCTAssertEqual(subject.placesSites.map(\.url), [
+            "https://example.com/daily",
+            "https://example.com/saved",
+            "https://example.com/rare"
+        ])
+    }
+
+    func test_placesSites_excludesPagesOpenInTabs() {
+        let subject = createSubject()
+        subject.searchQuery = "example.com/"
+        let tab = Tab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        tab.url = URL(string: "https://example.com/open")
+        subject.filteredOpenedTabs = [tab]
+        subject.loader(dataLoaded: ArrayCursor<Site>(data: [
+            Site.createBasicSite(url: "https://example.com/open", title: "Open", isBookmarked: true),
+            Site.createBasicSite(url: "https://example.com/closed", title: "Closed")
+        ]))
+
+        XCTAssertEqual(subject.placesSites.map(\.url), ["https://example.com/closed"])
+    }
+
+    func test_placesSites_withBookmarksTurnedOff_showsOnlyHistory() {
+        let subject = createSubject()
+        searchEnginesManager.shouldShowBookmarksSuggestions = false
+        searchEnginesManager.shouldShowBrowsingHistorySuggestions = true
+        subject.searchQuery = "example.com/"
+        subject.loader(dataLoaded: ArrayCursor<Site>(data: [
+            Site.createBasicSite(url: "https://example.com/saved", title: "Saved", isBookmarked: true),
+            Site.createBasicSite(url: "https://example.com/visited", title: "Visited")
+        ]))
+
+        XCTAssertEqual(subject.placesSites.map(\.url), ["https://example.com/visited"])
+    }
+
+    func test_placesSites_withHistoryTurnedOff_showsOnlyBookmarks() {
+        let subject = createSubject()
+        searchEnginesManager.shouldShowBookmarksSuggestions = true
+        searchEnginesManager.shouldShowBrowsingHistorySuggestions = false
+        subject.searchQuery = "example.com/"
+        subject.loader(dataLoaded: ArrayCursor<Site>(data: [
+            Site.createBasicSite(url: "https://example.com/saved", title: "Saved", isBookmarked: true),
+            Site.createBasicSite(url: "https://example.com/visited", title: "Visited")
+        ]))
+
+        XCTAssertEqual(subject.placesSites.map(\.url), ["https://example.com/saved"])
     }
 
     func testLoad_forHistoryAndBookmarks_doesNotTriggerReloadForSameSuggestions() async throws {

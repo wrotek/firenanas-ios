@@ -48,23 +48,48 @@ final class RustPlacesAwesomebarTests: XCTestCase {
         XCTAssertNil(url)
     }
 
-    func testSearchAwesomebar_returnsBookmarksBeforeHistory() async throws {
+    func testSearchAwesomebar_ranksVisitedPagesAboveUnvisitedBookmarks() async throws {
         visit("https://tools.percona.com/")
-        let bookmarkURL = "https://www.percona.com/blog/"
-        XCTAssertTrue(
-            profile.places.createBookmark(
-                parentGUID: BookmarkRoots.MobileFolderGUID,
-                url: bookmarkURL,
-                title: "Percona Blog",
-                position: nil
-            ).value.isSuccess
-        )
+        let bookmarkURL = "https://notes.example.org/databases"
+        createBookmark(url: bookmarkURL, title: "Percona notes")
 
         let sites = try await searchAwesomebar("percona")
 
-        XCTAssertEqual(sites.first?.url, bookmarkURL)
+        XCTAssertEqual(sites.map(\.url), ["https://tools.percona.com/", bookmarkURL])
+        XCTAssertEqual(sites.map(\.isBookmarked), [false, true])
+    }
+
+    func testSearchAwesomebar_marksVisitedBookmarkOnceWithBookmarkTitle() async throws {
+        visit("https://tools.percona.com/")
+        createBookmark(url: "https://tools.percona.com/", title: "My Percona")
+
+        let sites = try await searchAwesomebar("percona")
+
+        XCTAssertEqual(sites.map(\.url), ["https://tools.percona.com/"])
         XCTAssertEqual(sites.first?.isBookmarked, true)
-        XCTAssertTrue(sites.contains { $0.url == "https://tools.percona.com/" && $0.isBookmarked == false })
+        XCTAssertEqual(sites.first?.title, "My Percona")
+    }
+
+    func testMergeAwesomebarResults_keepsHistoryOrderAndAppendsUnvisitedBookmarks() {
+        let history = [
+            Site.createBasicSite(url: "https://daily.example/", title: "Daily"),
+            Site.createBasicSite(url: "https://saved.example/", title: "Saved page"),
+            Site.createBasicSite(url: "https://daily.example/", title: "Daily")
+        ]
+        let bookmarks = [
+            Site.createBasicSite(url: "https://unvisited.example/", title: "Unvisited", isBookmarked: true),
+            Site.createBasicSite(url: "https://saved.example/", title: "", isBookmarked: true)
+        ]
+
+        let merged = RustPlaces.mergeAwesomebarResults(bookmarks: bookmarks, history: history)
+
+        XCTAssertEqual(merged.map(\.url), [
+            "https://daily.example/",
+            "https://saved.example/",
+            "https://unvisited.example/"
+        ])
+        XCTAssertEqual(merged.map(\.isBookmarked), [false, true, true])
+        XCTAssertEqual(merged[1].title, "Saved page")
     }
 
     func testSearchAwesomebar_includesPagesVisitedOnlyOnOtherDevices() async throws {
@@ -89,6 +114,17 @@ final class RustPlacesAwesomebarTests: XCTestCase {
         XCTAssertTrue(profile.places.applyObservation(visitObservation: observation).value.isSuccess)
     }
 
+    private func createBookmark(url: String, title: String) {
+        XCTAssertTrue(
+            profile.places.createBookmark(
+                parentGUID: BookmarkRoots.MobileFolderGUID,
+                url: url,
+                title: title,
+                position: nil
+            ).value.isSuccess
+        )
+    }
+
     private func matchURL(_ query: String) async -> String? {
         await withCheckedContinuation { continuation in
             profile.places.matchURL(query: query) { continuation.resume(returning: $0) }
@@ -97,7 +133,7 @@ final class RustPlacesAwesomebarTests: XCTestCase {
 
     private func searchAwesomebar(_ query: String) async throws -> [Site] {
         try await withCheckedThrowingContinuation { continuation in
-            profile.places.searchAwesomebar(query: query, bookmarkLimit: 5, historyLimit: 100) {
+            profile.places.searchAwesomebar(query: query, bookmarkLimit: 20, historyLimit: 100) {
                 continuation.resume(with: $0)
             }
         }

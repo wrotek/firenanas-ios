@@ -814,7 +814,8 @@ extension RustPlaces {
         })
     }
 
-    /// Bookmarks, then history sorted by frecency, matching `query`, read on the address bar connection.
+    /// Visited pages matching `query` sorted by frecency, bookmarked ones marked, followed by matching bookmarks
+    /// that were never visited. Read on the address bar connection.
     public func searchAwesomebar(
         query: String,
         bookmarkLimit: UInt,
@@ -828,9 +829,31 @@ extension RustPlaces {
             let history = try connection.queryAutocomplete(search: query, limit: Int32(historyLimit))
                 .sorted { $0.frecency > $1.frecency }
                 .map { Site.createBasicSite(url: $0.url, title: $0.title) }
-                .uniqued()
-            return bookmarks + history
+            return RustPlaces.mergeAwesomebarResults(bookmarks: bookmarks, history: history)
         }, completion: completion)
+    }
+
+    /// Ranks bookmarks among history like desktop Firefox: `history` keeps its frecency order, entries that are
+    /// also in `bookmarks` take the bookmark's title and flag, and unvisited bookmarks follow.
+    public static func mergeAwesomebarResults(bookmarks: [Site], history: [Site]) -> [Site] {
+        var bookmarksByURL = [String: Site]()
+        for bookmark in bookmarks where bookmarksByURL[bookmark.url] == nil {
+            bookmarksByURL[bookmark.url] = bookmark
+        }
+        var seenURLs = Set<String>()
+        var merged = [Site]()
+        for site in history where seenURLs.insert(site.url).inserted {
+            if let bookmark = bookmarksByURL[site.url] {
+                let title = bookmark.title.isEmpty ? site.title : bookmark.title
+                merged.append(Site.createBasicSite(url: site.url, title: title, isBookmarked: true))
+            } else {
+                merged.append(site)
+            }
+        }
+        for bookmark in bookmarks where seenURLs.insert(bookmark.url).inserted {
+            merged.append(bookmark)
+        }
+        return merged
     }
 
     /// Cancels the address bar lookup that is running, if any. Lookups started afterwards are not affected.
