@@ -839,6 +839,36 @@ class BrowserViewControllerTests: XCTestCase, StoreTestUtility {
     }
 
     @MainActor
+    func testFinishEditingAndSubmit_selectedTab_showsSubmittedURLWhileLoading() throws {
+        let subject = createSubject()
+        let tab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        tabManager.selectedTab = tab
+        let url = try XCTUnwrap(URL(string: "https://example.com/"))
+
+        subject.finishEditingAndSubmit(url, visitType: .typed, forTab: tab)
+
+        XCTAssertTrue(mockStore.dispatchedModernActions.contains { action in
+            guard case .cancelEdit(let editURL) = action as? ToolbarModernAction else { return false }
+            return editURL == url
+        })
+    }
+
+    @MainActor
+    func testFinishEditingAndSubmit_backgroundTab_keepsAddressBarURL() throws {
+        let subject = createSubject()
+        tabManager.selectedTab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        let backgroundTab = MockTab(profile: profile, windowUUID: .XCTestDefaultUUID)
+        let url = try XCTUnwrap(URL(string: "https://example.com/"))
+
+        subject.finishEditingAndSubmit(url, visitType: .typed, forTab: backgroundTab)
+
+        XCTAssertFalse(mockStore.dispatchedModernActions.contains { action in
+            guard case .cancelEdit(let editURL) = action as? ToolbarModernAction else { return false }
+            return editURL == url
+        })
+    }
+
+    @MainActor
     func testStartNavigationButtonDoubleTapTimer_singleTap_doesNotDispatchDoubleTap() {
         let subject = createSubject()
         defer { subject.navigationHintDoubleTapTimer?.invalidate() }

@@ -2401,6 +2401,10 @@ class BrowserViewController: UIViewController,
 
     func finishEditingAndSubmit(_ url: URL, visitType: VisitType, forTab tab: Tab) {
         overlayManager.finishEditing(shouldCancelLoading: false)
+        if tab === tabManager.selectedTab {
+            // A cross-origin URL only reaches the address bar once it commits, so show the submitted one meanwhile.
+            store.dispatch(ToolbarModernAction.cancelEdit(url: url.displayURL ?? url), forWindowUUID: windowUUID)
+        }
 
         ConversionEventTracker().recordURILoadConversionEvent()
 
