@@ -2287,7 +2287,7 @@ class BrowserViewController: UIViewController,
         searchController.searchDelegate = self
 
         let searchLoader = SearchLoader(
-            profile: profile,
+            places: profile.places,
             autocompleteView: addressToolbarContainer
         )
         searchLoader.addListener(searchViewModel)

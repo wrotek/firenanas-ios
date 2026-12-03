@@ -104,6 +104,74 @@ final class LocationTextFieldTests: XCTestCase {
         XCTAssertNil(subject.markedTextRange)
     }
 
+    func testInsertText_continuingInlineSuggestion_keepsRemainderHighlighted() throws {
+        let subject = createFocusedSubject(text: "too")
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        subject.insertText("l")
+
+        XCTAssertEqual(subject.text, "tools.percona.com")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "s.percona.com")
+    }
+
+    func testInsertText_continuingInlineSuggestionInOtherCase_keepsTypedCharacters() throws {
+        let subject = createFocusedSubject(text: "too")
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        subject.insertText("L")
+
+        XCTAssertEqual(subject.text, "tooLs.percona.com")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "s.percona.com")
+    }
+
+    func testInsertText_divergingFromInlineSuggestion_replacesIt() {
+        let subject = createFocusedSubject(text: "too")
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        subject.insertText("t")
+
+        XCTAssertEqual(subject.text, "toot")
+        XCTAssertNil(subject.markedTextRange)
+    }
+
+    func testInsertText_typingLastSuggestedCharacter_leavesPlainText() {
+        let subject = createFocusedSubject(text: "example.co")
+        subject.setAutocompleteSuggestion("example.com")
+
+        subject.insertText("m")
+
+        XCTAssertEqual(subject.text, "example.com")
+        XCTAssertNil(subject.markedTextRange)
+    }
+
+    func testInsertText_continuingInlineSuggestion_reportsTypedText() {
+        let delegate = MockLocationTextFieldDelegate()
+        let subject = createFocusedSubject(text: "too")
+        subject.autocompleteDelegate = delegate
+        subject.setAutocompleteSuggestion("tools.percona.com")
+        let reported = expectation(description: "Typed text is reported without the suggestion")
+        delegate.onEnterText = { text in
+            if text == "tool" { reported.fulfill() }
+        }
+
+        subject.insertText("l")
+
+        wait(for: [reported], timeout: 1)
+    }
+
+    func testSetAutocompleteSuggestion_whileShowingSuggestion_replacesIt() throws {
+        let subject = createFocusedSubject(text: "to")
+        subject.setAutocompleteSuggestion("tormer.com")
+
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        XCTAssertEqual(subject.text, "tools.percona.com")
+        let marked = try XCTUnwrap(subject.markedTextRange)
+        XCTAssertEqual(subject.text(in: marked), "ols.percona.com")
+    }
+
     private func createFocusedSubject(text: String) -> LocationTextField {
         window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
         let viewController = UIViewController()
@@ -115,4 +183,21 @@ final class LocationTextFieldTests: XCTestCase {
         subject.text = text
         return subject
     }
+}
+
+@MainActor
+private final class MockLocationTextFieldDelegate: LocationTextFieldDelegate {
+    var onEnterText: ((String) -> Void)?
+
+    func locationTextFieldDidEnterText(_ text: String) {
+        onEnterText?(text)
+    }
+
+    func locationTextFieldShouldReturn(_ textField: LocationTextField) -> Bool { true }
+    func locationTextFieldShouldClear() -> Bool { true }
+    func locationTextFieldDidBeginEditing(_ textField: UITextField) {}
+    func locationTextFieldDidEndEditing() {}
+    func locationTextFieldNeedsSearchReset() {}
+    func locationTextFieldDidDisplayEditingAccessoryButton(_ button: UIButton, contextualHintType: String) {}
+    func locationTextFieldDidHideEditingAccessoryButton() {}
 }

@@ -42,13 +42,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
 
     weak var autocompleteDelegate: LocationTextFieldDelegate?
 
-    // This variable is a solution to get the right behaviour for refocusing
-    // the LocationTextField. The initial transition into Overlay Mode
-    // doesn't involve the user interacting with LocationTextField.
-    // Thus, we update shouldApplyCompletion in touchesBegin() to reflect whether
-    // the highlight is active and then the text field is updated accordingly
-    // in touchesEnd() (eg. applyCompletion() is called or not)
-    private var notifyTextChanged: (() -> Void)?
+    private var isTextChangeNotificationPending = false
 
     // The last string used as a replacement in shouldChangeCharactersInRange.
     private var lastReplacement: String?
@@ -109,15 +103,6 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         if UIDevice.current.userInterfaceIdiom != .pad {
             textDragInteraction?.isEnabled = false
         }
-
-        notifyTextChanged = debounce(0.1,
-                                     action: {
-            if self.isEditing {
-                self.autocompleteDelegate?.locationTextFieldDidEnterText(
-                    self.normalizeString(self.textWithoutSuggestion() ?? "")
-                )
-            }
-        })
 
         startObservingNotifications(
             withNotificationCenter: notificationCenter,
@@ -241,6 +226,42 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         super.selectAll(sender)
     }
 
+    /// Typing the next characters of the inline suggestion keeps the rest of it highlighted
+    /// instead of dropping it until the next lookup returns.
+    override func insertText(_ text: String) {
+        guard let remainder = inlineSuggestionRemainder(afterTyping: text) else {
+            super.insertText(text)
+            return
+        }
+
+        lastReplacement = text
+        let typedText = (textWithoutSuggestion() ?? "") + text
+        unmarkText()
+        self.text = typedText
+        hasInlineSuggestion = false
+        if remainder.isEmpty {
+            lastMarkedText = ""
+            hideCursor = false
+            forceResetCursor()
+        } else {
+            showInlineSuggestion(remainder)
+        }
+        updateRightView()
+        scheduleTextChangeNotification()
+    }
+
+    private func inlineSuggestionRemainder(afterTyping typed: String) -> String? {
+        guard hasInlineSuggestion, !typed.isEmpty,
+              let markedTextRange,
+              let selectedTextRange,
+              compare(selectedTextRange.start, to: markedTextRange.start) == .orderedSame,
+              compare(markedTextRange.end, to: endOfDocument) == .orderedSame,
+              let suggestion = text(in: markedTextRange),
+              let match = suggestion.range(of: typed, options: [.caseInsensitive, .anchored])
+        else { return nil }
+        return String(suggestion[match.upperBound...])
+    }
+
     private func selectedTypedRange(before markedTextRange: UITextRange) -> NSRange? {
         guard let selectedTextRange, !selectedTextRange.isEmpty else { return nil }
         let start = offset(from: beginningOfDocument, to: selectedTextRange.start)
@@ -269,23 +290,29 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         isSettingMarkedText = false
     }
 
+    /// Shows the part of `suggestion` after the typed text as a highlighted completion. A completion
+    /// that is already shown is replaced, but marked text from an input method is left alone.
     func setAutocompleteSuggestion(_ suggestion: String?) {
-        let searchText = text ?? ""
-
-        guard let suggestion, isEditing && markedTextRange == nil else {
+        guard let suggestion, isEditing, markedTextRange == nil || hasInlineSuggestion else {
             cancelPendingCompletion()
             return
         }
 
-        let normalized = normalizeString(searchText)
+        let normalized = normalizeString(textWithoutSuggestion() ?? "")
         guard suggestion.hasPrefix(normalized) && normalized.count < suggestion.count else {
-            cancelPendingCompletion()
+            if markedTextRange == nil { cancelPendingCompletion() }
             return
         }
 
         let suggestionText = String(suggestion.dropFirst(normalized.count))
+        if let markedTextRange, text(in: markedTextRange) == suggestionText { return }
+        removeCompletion()
+        showInlineSuggestion(suggestionText)
+    }
+
+    private func showInlineSuggestion(_ suffix: String) {
         selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
-        setMarkedText(suggestionText, selectedRange: NSRange())
+        setMarkedText(suffix, selectedRange: NSRange())
         hasInlineSuggestion = true
         hideCursor = true
     }
@@ -302,10 +329,7 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
             forceResetCursor()
             return
         }
-        selectedTextRange = textRange(from: endOfDocument, to: endOfDocument)
-        setMarkedText(suffix, selectedRange: NSRange())
-        hasInlineSuggestion = true
-        hideCursor = true
+        showInlineSuggestion(suffix)
     }
 
     func handleInputModeDidChange() {
@@ -359,11 +383,24 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
 
         let isKeyboardReplacingText = lastReplacement != nil
         if isKeyboardReplacingText, markedTextRange == nil {
-            notifyTextChanged?()
+            scheduleTextChangeNotification()
         } else {
             hideCursor = false
         }
         updateRightView()
+    }
+
+    /// Reports the typed text on the next run loop turn, outside UIKit's text input callbacks,
+    /// coalescing changes made in the same turn.
+    private func scheduleTextChangeNotification() {
+        guard !isTextChangeNotificationPending else { return }
+        isTextChangeNotificationPending = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            isTextChangeNotificationPending = false
+            guard isEditing else { return }
+            autocompleteDelegate?.locationTextFieldDidEnterText(normalizeString(textWithoutSuggestion() ?? ""))
+        }
     }
 
     private func configureEditingAccessoryButton() {
@@ -520,27 +557,4 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         updateRightView()
         return autocompleteDelegate?.locationTextFieldShouldClear() ?? true
     }
-
-    // MARK: - Debounce
-    /**
-      * Taken from http://stackoverflow.com/questions/27116684/how-can-i-debounce-a-method-call
-      * Allows creating a block that will fire after a delay. Resets the timer if called again before the delay expires.
-      **/
-     private func debounce(_ delay: TimeInterval, action: @escaping () -> Void) -> () -> Void {
-         let callback = Callback(handler: action)
-         var timer: Timer?
-
-         return {
-             // If calling again, invalidate the last timer.
-             if let timer { timer.invalidate() }
-             timer = Timer(
-                 timeInterval: delay,
-                 target: callback,
-                 selector: #selector(Callback.go),
-                 userInfo: nil,
-                 repeats: false
-             )
-             RunLoop.current.add(timer!, forMode: RunLoop.Mode.default)
-         }
-     }
 }

@@ -758,6 +758,16 @@ extension RustPlaces {
         }
     }
 
+    /// Finds the most frecent visited origin, or URL when `query` contains a path, that starts with `query`.
+    /// This is an indexed lookup, unlike `queryAutocomplete`, which scans all of history.
+    public func matchURL(query: String, completion: @escaping @Sendable (String?) -> Void) {
+        withReader({ connection in
+            try connection.matchUrl(query: query)
+        }, completion: { result in
+            completion((try? result.get()) ?? nil)
+        })
+    }
+
     public func getVisitPageWithBound(
         limit: Int,
         offset: Int,
