@@ -7,16 +7,19 @@ import Shared
 import Storage
 import Glean
 import Common
-import MozillaAppServices
 
 private let URLBeforePathRegex = try? NSRegularExpression(pattern: "^https?://([^/]+)/", options: [])
 
 /// The Places lookups `SearchLoader` runs, so tests can substitute them.
 protocol SearchLoaderPlaces: AnyObject, Sendable {
     func matchURL(query: String, completion: @escaping @Sendable (String?) -> Void)
-    func searchBookmarks(query: String, limit: UInt) -> Deferred<Maybe<[BookmarkItemData]>>
-    func queryAutocomplete(matchingSearchQuery filter: String, limit: Int) -> Deferred<Maybe<[SearchResult]>>
-    func interruptReader()
+    func searchAwesomebar(
+        query: String,
+        bookmarkLimit: UInt,
+        historyLimit: Int,
+        completion: @escaping @Sendable (Result<[Site], any Error>) -> Void
+    )
+    func interruptAwesomebar()
 }
 
 extension RustPlaces: SearchLoaderPlaces {}
@@ -53,54 +56,12 @@ final class SearchLoader: Loader<Cursor<Site>, SearchViewModel>, @unchecked Send
         super.init()
     }
 
-    fileprivate func getBookmarksAsSites(
-        matchingSearchQuery query: String,
-        limit: UInt,
-        completionHandler: @escaping (@Sendable ([Site]) -> Void)
-    ) {
-        places.searchBookmarks(query: query, limit: limit).upon { result in
-            guard let bookmarkItems = result.successValue else {
-                completionHandler([])
-                return
-            }
-
-            let sites = bookmarkItems.map({ Site.createBasicSite(url: $0.url, title: $0.title, isBookmarked: true) })
-            completionHandler(sites)
-        }
-    }
-
-    private func getHistoryAsSites(
-        matchingSearchQuery query: String,
-        limit: Int,
-        completionHandler: @escaping (@Sendable ([Site]) -> Void)
-    ) {
-        places.interruptReader()
-        places.queryAutocomplete(matchingSearchQuery: query, limit: limit).upon { [logger] result in
-            guard let historyItems = result.successValue else {
-                logger.log(
-                    "Error searching history",
-                    level: .warning,
-                    category: .sync,
-                    description: result.failureValue?.localizedDescription ?? "Unknown error searching history"
-                )
-                completionHandler([])
-                return
-            }
-            let sites = historyItems.sorted {
-                // Sort descending by frecency score
-                $0.frecency > $1.frecency
-            }.map({
-                return Site.createBasicSite(url: $0.url, title: $0.title )
-            }).uniqued()
-            completionHandler(sites)
-        }
-    }
-
     @MainActor
     var query = "" {
         didSet {
             queryGeneration += 1
             let generation = queryGeneration
+            places.interruptAwesomebar()
             // Only complete while the query grows, so deleting characters does not bring the completion back.
             let shouldAutocomplete = oldValue.count < query.count && !skipNextAutocomplete
             skipNextAutocomplete = false
@@ -135,22 +96,25 @@ final class SearchLoader: Loader<Cursor<Site>, SearchViewModel>, @unchecked Send
     @MainActor
     private func searchBookmarksAndHistory(generation: Int, shouldAutocomplete: Bool) {
         let timerid = GleanMetrics.Awesomebar.queryTime.start()
-        let query = self.query
-        getBookmarksAsSites(matchingSearchQuery: query, limit: 5) { [weak self] bookmarks in
+        places.searchAwesomebar(query: query, bookmarkLimit: 5, historyLimit: 100) { [weak self] result in
             ensureMainThread {
                 guard let self, generation == self.queryGeneration else {
                     GleanMetrics.Awesomebar.queryTime.cancel(timerid)
                     return
                 }
-                self.getHistoryAsSites(matchingSearchQuery: query, limit: 100) { history in
-                    ensureMainThread {
-                        guard generation == self.queryGeneration else {
-                            GleanMetrics.Awesomebar.queryTime.cancel(timerid)
-                            return
-                        }
-                        self.loadResults(bookmarks + history, generation: generation, shouldAutocomplete: shouldAutocomplete)
-                        GleanMetrics.Awesomebar.queryTime.stopAndAccumulate(timerid)
-                    }
+                switch result {
+                case .success(let sites):
+                    self.loadResults(sites, generation: generation, shouldAutocomplete: shouldAutocomplete)
+                    GleanMetrics.Awesomebar.queryTime.stopAndAccumulate(timerid)
+                case .failure(let error):
+                    GleanMetrics.Awesomebar.queryTime.cancel(timerid)
+                    self.logger.log(
+                        "Error searching bookmarks and history",
+                        level: .warning,
+                        category: .sync,
+                        description: error.localizedDescription
+                    )
+                    self.load(ArrayCursor(data: []))
                 }
             }
         }

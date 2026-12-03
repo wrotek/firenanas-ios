@@ -2,7 +2,6 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/
 
-import MozillaAppServices
 import Shared
 import Storage
 import XCTest
@@ -41,7 +40,7 @@ final class SearchLoaderTests: XCTestCase {
 
         wait(for: [completed], timeout: 1)
         XCTAssertEqual(autocompleteView.suggestions, ["tools.percona.com"])
-        XCTAssertTrue(places.historyQueries.isEmpty)
+        XCTAssertTrue(places.searchQueries.isEmpty)
     }
 
     func testQuery_withSchemeTyped_keepsSchemeInCompletion() {
@@ -57,7 +56,7 @@ final class SearchLoaderTests: XCTestCase {
     }
 
     func testQuery_withoutMatchingURL_completesFromHistoryDomain() {
-        places.history = [SearchResult(url: "https://en.wikipedia.org/wiki/Cat", title: "Cat", frecency: 100)]
+        places.results = [Site.createBasicSite(url: "https://en.wikipedia.org/wiki/Cat", title: "Cat")]
         let subject = createSubject()
         let completed = expectation(description: "Completion is shown")
         autocompleteView.onSuggestion = { completed.fulfill() }
@@ -70,7 +69,7 @@ final class SearchLoaderTests: XCTestCase {
 
     func testQuery_withMatchingURL_doesNotCompleteAgainFromHistory() {
         places.matchingURLs = ["too": "https://tools.percona.com/"]
-        places.history = [SearchResult(url: "https://toolbox.example.com/", title: "Toolbox", frecency: 100)]
+        places.results = [Site.createBasicSite(url: "https://toolbox.example.com/", title: "Toolbox")]
         let subject = createSubject()
         let loaded = expectResultsLoaded(by: subject)
 
@@ -95,14 +94,23 @@ final class SearchLoaderTests: XCTestCase {
     func testQuery_typedQuickly_searchesHistoryOnlyForLatestQuery() {
         let subject = createSubject()
         let searched = expectation(description: "History is searched")
-        places.onHistoryQuery = { searched.fulfill() }
+        places.onSearch = { searched.fulfill() }
 
         subject.query = "t"
         subject.query = "to"
         subject.query = "too"
 
         wait(for: [searched], timeout: 1)
-        XCTAssertEqual(places.historyQueries, ["too"])
+        XCTAssertEqual(places.searchQueries, ["too"])
+    }
+
+    func testQuery_interruptsRunningLookupWhenQueryChanges() {
+        let subject = createSubject(historySearchDelay: 60)
+
+        subject.query = "t"
+        subject.query = "to"
+
+        XCTAssertEqual(places.interruptCount, 2)
     }
 
     func testQuery_whenShrinking_doesNotComplete() {
@@ -122,19 +130,11 @@ final class SearchLoaderTests: XCTestCase {
         XCTAssertTrue(places.matchURLQueries.isEmpty)
     }
 
-    func testQuery_loadsBookmarksThenHistoryIntoListener() {
-        places.bookmarks = [
-            BookmarkItemData(
-                guid: "bookmark",
-                dateAdded: 0,
-                lastModified: 0,
-                parentGUID: "parent",
-                position: 0,
-                url: "https://tools.percona.com/bookmark",
-                title: "Bookmark"
-            )
+    func testQuery_loadsResultsIntoListener() {
+        places.results = [
+            Site.createBasicSite(url: "https://tools.percona.com/bookmark", title: "Bookmark", isBookmarked: true),
+            Site.createBasicSite(url: "https://tools.percona.com/", title: "Percona Tools")
         ]
-        places.history = [SearchResult(url: "https://tools.percona.com/", title: "Percona Tools", frecency: 100)]
         let subject = createSubject()
         let loaded = expectResultsLoaded(by: subject)
 
@@ -186,12 +186,12 @@ final class SearchLoaderTests: XCTestCase {
 
 private final class MockSearchLoaderPlaces: SearchLoaderPlaces, @unchecked Sendable {
     var matchingURLs: [String: String] = [:]
-    var bookmarks: [BookmarkItemData] = []
-    var history: [SearchResult] = []
+    var results: [Site] = []
     var holdsMatchURLCompletions = false
-    var onHistoryQuery: (() -> Void)?
+    var onSearch: (() -> Void)?
     private(set) var matchURLQueries: [String] = []
-    private(set) var historyQueries: [String] = []
+    private(set) var searchQueries: [String] = []
+    private(set) var interruptCount = 0
     private var heldMatchURLCompletions: [String: @Sendable (String?) -> Void] = [:]
 
     func matchURL(query: String, completion: @escaping @Sendable (String?) -> Void) {
@@ -207,17 +207,21 @@ private final class MockSearchLoaderPlaces: SearchLoaderPlaces, @unchecked Senda
         heldMatchURLCompletions.removeValue(forKey: query)?(url)
     }
 
-    func searchBookmarks(query: String, limit: UInt) -> Deferred<Maybe<[BookmarkItemData]>> {
-        return deferMaybe(bookmarks)
+    func searchAwesomebar(
+        query: String,
+        bookmarkLimit: UInt,
+        historyLimit: Int,
+        completion: @escaping @Sendable (Result<[Site], any Error>) -> Void
+    ) {
+        searchQueries.append(query)
+        onSearch?()
+        let results = results
+        DispatchQueue.global().async { completion(.success(results)) }
     }
 
-    func queryAutocomplete(matchingSearchQuery filter: String, limit: Int) -> Deferred<Maybe<[SearchResult]>> {
-        historyQueries.append(filter)
-        onHistoryQuery?()
-        return deferMaybe(history)
+    func interruptAwesomebar() {
+        interruptCount += 1
     }
-
-    func interruptReader() {}
 }
 
 private final class MockAutocompletable: UIView, Autocompletable {

@@ -1087,6 +1087,7 @@
 		8A505BA52D9198900070EB44 /* TopTabsAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A505BA42D9198900070EB44 /* TopTabsAction.swift */; };
 		8A5189C92C1B614E00CDB668 /* SearchViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A87AEE02C1B4D17007428B2 /* SearchViewModelTests.swift */; };
 		73C246B903A98652AAD81BD3 /* SearchLoaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D1F410834CA0B14F56F423 /* SearchLoaderTests.swift */; };
+		E94A05FE6E979E7FC794C125 /* RustPlacesAwesomebarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4D37EF206A299FDA0A0A8B /* RustPlacesAwesomebarTests.swift */; };
 		8A5435562D53CB6800501214 /* JumpBackInAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5435552D53CB6600501214 /* JumpBackInAction.swift */; };
 		8A552AC72CB43AB400564C98 /* HomepageStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A552AC52CB43AB300564C98 /* HomepageStateTests.swift */; };
 		8A552AC82CB43AB400564C98 /* HeaderStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A552AC62CB43AB300564C98 /* HeaderStateTests.swift */; };
@@ -10614,6 +10615,7 @@
 		8A86DAD7277298DE00D7BFFF /* ClosedTabsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosedTabsStoreTests.swift; sourceTree = "<group>"; };
 		8A87AEE02C1B4D17007428B2 /* SearchViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModelTests.swift; sourceTree = "<group>"; };
 		57D1F410834CA0B14F56F423 /* SearchLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchLoaderTests.swift; sourceTree = "<group>"; };
+		AF4D37EF206A299FDA0A0A8B /* RustPlacesAwesomebarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RustPlacesAwesomebarTests.swift; sourceTree = "<group>"; };
 		8A87B42E2CC1A3AA003A9239 /* MerinoMiddlewareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerinoMiddlewareTests.swift; sourceTree = "<group>"; };
 		8A87B4362CC1A910003A9239 /* MockPocketManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPocketManager.swift; sourceTree = "<group>"; };
 		8A87E98B2E70792F006F0239 /* FxSuggestTelemetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FxSuggestTelemetryTests.swift; sourceTree = "<group>"; };
@@ -15305,6 +15307,7 @@
 				AA24AD312E7C3A85008659A3 /* TrendingSearchClientTests.swift */,
 				8A87AEE02C1B4D17007428B2 /* SearchViewModelTests.swift */,
 				57D1F410834CA0B14F56F423 /* SearchLoaderTests.swift */,
+				AF4D37EF206A299FDA0A0A8B /* RustPlacesAwesomebarTests.swift */,
 				253648E02B2111C100D5C2C5 /* SearchViewControllerTests.swift */,
 				8AAAB0582C1B723F008830B3 /* MockRustFirefoxSuggest.swift */,
 			);
@@ -22289,6 +22292,7 @@
 				8A1A66072CDD168A00DD883C /* MockTopSiteHistoryManager.swift in Sources */,
 				8A5189C92C1B614E00CDB668 /* SearchViewModelTests.swift in Sources */,
 				73C246B903A98652AAD81BD3 /* SearchLoaderTests.swift in Sources */,
+				E94A05FE6E979E7FC794C125 /* RustPlacesAwesomebarTests.swift in Sources */,
 				E1463D0629830E4F0074E16E /* MockUserNotificationCenter.swift in Sources */,
 				8CA6FA0E2E1D27E10032D57D /* OnboardingKitCardInfoModel.swift in Sources */,
 				61D17EF32FE30B1100BCDD52 /* MockNimbusUtils.swift in Sources */,

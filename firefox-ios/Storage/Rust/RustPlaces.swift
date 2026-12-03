@@ -86,6 +86,7 @@ public class RustPlaces: @unchecked Sendable, BookmarksHandler, HistoryHandler {
 
     let writerQueue: DispatchQueue
     let readerQueue: DispatchQueue
+    let awesomebarQueue: DispatchQueue
 
     public var api: PlacesAPI?
 
@@ -93,6 +94,23 @@ public class RustPlaces: @unchecked Sendable, BookmarksHandler, HistoryHandler {
     public var reader: PlacesReadConnection?
 
     public fileprivate(set) var isOpen = false
+
+    private let awesomebarReaderLock = NSLock()
+    private var awesomebarReaderStorage: PlacesReadConnection?
+    /// A read connection used only by the address bar, so interrupting its lookups cannot fail other reads
+    /// and its lookups never wait behind them.
+    private var awesomebarReader: PlacesReadConnection? {
+        get {
+            awesomebarReaderLock.lock()
+            defer { awesomebarReaderLock.unlock() }
+            return awesomebarReaderStorage
+        }
+        set {
+            awesomebarReaderLock.lock()
+            defer { awesomebarReaderLock.unlock() }
+            awesomebarReaderStorage = newValue
+        }
+    }
 
     private var didAttemptToMoveToBackup = false
     private var notificationCenter: NotificationProtocol
@@ -106,6 +124,7 @@ public class RustPlaces: @unchecked Sendable, BookmarksHandler, HistoryHandler {
         self.logger = logger
         self.writerQueue = DispatchQueue(label: "RustPlaces writer queue: \(databasePath)", attributes: [])
         self.readerQueue = DispatchQueue(label: "RustPlaces reader queue: \(databasePath)", attributes: [])
+        self.awesomebarQueue = DispatchQueue(label: "RustPlaces awesomebar queue: \(databasePath)", attributes: [])
     }
 
     private func open() -> NSError? {
@@ -135,6 +154,7 @@ public class RustPlaces: @unchecked Sendable, BookmarksHandler, HistoryHandler {
         api = nil
         writer = nil
         reader = nil
+        awesomebarReader = nil
         isOpen = false
         return nil
     }
@@ -231,6 +251,31 @@ public class RustPlaces: @unchecked Sendable, BookmarksHandler, HistoryHandler {
         }
 
         return deferred
+    }
+
+    private func withAwesomebarReader<T>(
+        _ callback: @Sendable @escaping (PlacesReadConnection) throws -> T,
+        completion: @Sendable @escaping (Result<T, any Error>) -> Void
+    ) {
+        awesomebarQueue.async {
+            guard self.isOpen else {
+                completion(.failure(PlacesConnectionError.connUseAfterApiClosed))
+                return
+            }
+
+            do {
+                if self.awesomebarReader == nil {
+                    self.awesomebarReader = try self.api?.openReader()
+                }
+                guard let reader = self.awesomebarReader else {
+                    completion(.failure(PlacesConnectionError.connUseAfterApiClosed))
+                    return
+                }
+                completion(.success(try callback(reader)))
+            } catch {
+                completion(.failure(error))
+            }
+        }
     }
 
     /// This method is reimplemented with a completion handler because we want to incrementally get rid of using `Deferred`.
@@ -760,12 +805,37 @@ extension RustPlaces {
 
     /// Finds the most frecent visited origin, or URL when `query` contains a path, that starts with `query`.
     /// This is an indexed lookup, unlike `queryAutocomplete`, which scans all of history.
+    /// Runs on the address bar connection, see `interruptAwesomebar()`.
     public func matchURL(query: String, completion: @escaping @Sendable (String?) -> Void) {
-        withReader({ connection in
+        withAwesomebarReader({ connection in
             try connection.matchUrl(query: query)
         }, completion: { result in
             completion((try? result.get()) ?? nil)
         })
+    }
+
+    /// Bookmarks, then history sorted by frecency, matching `query`, read on the address bar connection.
+    public func searchAwesomebar(
+        query: String,
+        bookmarkLimit: UInt,
+        historyLimit: Int,
+        completion: @escaping @Sendable (Result<[Site], any Error>) -> Void
+    ) {
+        withAwesomebarReader({ connection in
+            let bookmarks = try connection.searchBookmarks(query: query, limit: bookmarkLimit).map {
+                Site.createBasicSite(url: $0.url, title: $0.title, isBookmarked: true)
+            }
+            let history = try connection.queryAutocomplete(search: query, limit: Int32(historyLimit))
+                .sorted { $0.frecency > $1.frecency }
+                .map { Site.createBasicSite(url: $0.url, title: $0.title) }
+                .uniqued()
+            return bookmarks + history
+        }, completion: completion)
+    }
+
+    /// Cancels the address bar lookup that is running, if any. Lookups started afterwards are not affected.
+    public func interruptAwesomebar() {
+        awesomebarReader?.interrupt()
     }
 
     public func getVisitPageWithBound(
