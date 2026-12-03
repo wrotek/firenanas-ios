@@ -83,6 +83,27 @@ final class LocationTextFieldTests: XCTestCase {
         XCTAssertNil(subject.markedTextRange)
     }
 
+    func testSelectAllThenDelete_withInlineSuggestion_clearsWholeText() {
+        let subject = createFocusedSubject(text: "too")
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        subject.selectAll(nil)
+        subject.deleteBackward()
+
+        XCTAssertEqual(subject.text, "")
+        XCTAssertNil(subject.markedTextRange)
+    }
+
+    func testDeleteBackward_withInlineSuggestion_removesOnlyCompletion() {
+        let subject = createFocusedSubject(text: "too")
+        subject.setAutocompleteSuggestion("tools.percona.com")
+
+        subject.deleteBackward()
+
+        XCTAssertEqual(subject.text, "too")
+        XCTAssertNil(subject.markedTextRange)
+    }
+
     private func createFocusedSubject(text: String) -> LocationTextField {
         window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
         let viewController = UIViewController()

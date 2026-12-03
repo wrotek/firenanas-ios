@@ -216,14 +216,38 @@ final class LocationTextField: UITextField, UITextFieldDelegate, ThemeApplicable
         lastReplacement = ""
         hideCursor = false
 
-        guard markedTextRange == nil else {
-            // If we have an active completion, delete it without deleting any user-typed characters.
-            removeCompletion()
-            forceResetCursor()
+        guard let markedTextRange else {
+            super.deleteBackward()
             return
         }
 
-        super.deleteBackward()
+        let typedSelection = selectedTypedRange(before: markedTextRange)
+        // If we have an active completion, delete it without deleting any user-typed characters
+        // unless the selection also covers them.
+        removeCompletion()
+        hasInlineSuggestion = false
+        if let typedSelection {
+            text = (text as NSString?)?.replacingCharacters(in: typedSelection, with: "")
+            sendActions(for: .editingChanged)
+        }
+        forceResetCursor()
+    }
+
+    override func selectAll(_ sender: Any?) {
+        if markedTextRange != nil {
+            hasInlineSuggestion = false
+            applyCompletion()
+        }
+        super.selectAll(sender)
+    }
+
+    private func selectedTypedRange(before markedTextRange: UITextRange) -> NSRange? {
+        guard let selectedTextRange, !selectedTextRange.isEmpty else { return nil }
+        let start = offset(from: beginningOfDocument, to: selectedTextRange.start)
+        let typedEnd = offset(from: beginningOfDocument, to: markedTextRange.start)
+        let end = min(offset(from: beginningOfDocument, to: selectedTextRange.end), typedEnd)
+        guard start < end else { return nil }
+        return NSRange(location: start, length: end - start)
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
