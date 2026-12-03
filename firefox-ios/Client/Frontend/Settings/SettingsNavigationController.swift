@@ -22,6 +22,12 @@ class SettingsNavigationController: ThemedNavigationController {
         onEscape?()
     }
 
+    override func accessibilityPerformEscape() -> Bool {
+        guard onEscape != nil else { return false }
+        handleEscape()
+        return true
+    }
+
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
 

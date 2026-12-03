@@ -343,6 +343,11 @@ public class BottomSheetViewController: UIViewController,
         dismissSheetViewController()
     }
 
+    override public func accessibilityPerformEscape() -> Bool {
+        dismissSheetViewController()
+        return true
+    }
+
     // MARK: - BottomSheetDismissProtocol
 
     public func getBottomSheetHeaderHeight() -> CGFloat {

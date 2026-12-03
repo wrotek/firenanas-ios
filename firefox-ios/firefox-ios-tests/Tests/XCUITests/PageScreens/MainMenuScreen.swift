@@ -52,6 +52,12 @@ final class MainMenuScreen {
         assertMenuIsDismissed()
     }
 
+    func menuIsDismissed(timeout: TimeInterval) -> Bool {
+        BaseTestCase().mozWaitForElementToNotExist(sel.SETTINGS_CELL.element(in: app),
+                                                   timeout: timeout,
+                                                   failOnTimeout: false)
+    }
+
 	func assertMenuIsDismissed(timeout: TimeInterval = TIMEOUT) {
 		let settings = sel.SETTINGS_CELL.element(in: app)
 		BaseTestCase().mozWaitForElementToNotExist(settings, timeout: timeout)

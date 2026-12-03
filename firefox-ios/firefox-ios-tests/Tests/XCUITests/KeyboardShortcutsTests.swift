@@ -51,6 +51,19 @@ class KeyboardShortcutsTests: BaseTestCase {
         toolbarScreen.assertTabsButtonValue(expectedCount: "1")
     }
 
+    func testEscapeClosesMainMenu() {
+        let mainMenuScreen = MainMenuScreen(app: app)
+        navigator.goto(BrowserTabMenu)
+        mainMenuScreen.waitForMenuOptionsToExist()
+        pressShortcut(XCUIKeyboardKey.escape.rawValue,
+                      modifierFlags: [],
+                      until: { mainMenuScreen.menuIsDismissed(timeout: shortcutAttemptTimeout) },
+                      failureMessage: "Escape did not close the main menu")
+        navigator.nowAt(NewTabScreen)
+        navigator.goto(BrowserTabMenu)
+        mainMenuScreen.waitForMenuOptionsToExist()
+    }
+
     func testCommandWClosesWindowOnLastEmptyTabOnIPad() throws {
         guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("Requires an iPad window") }
         toolbarScreen.assertTabsButtonValue(expectedCount: "1")

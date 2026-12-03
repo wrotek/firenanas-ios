@@ -273,6 +273,11 @@ class BackForwardListViewController: UIViewController,
         dismiss(animated: true, completion: nil)
     }
 
+    override func accessibilityPerformEscape() -> Bool {
+        handleTap()
+        return true
+    }
+
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         if touch.view?.isDescendant(of: tableView) ?? true {
             return false
