@@ -328,9 +328,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Αρχική σελίδα Firenanas";
-
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Προσαρμογή αρχικής σελίδας";
 
@@ -1399,9 +1396,6 @@
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.Custom" = "Προσαρμογή";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Αρχική Firenanas";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Αρχική σελίδα";
 
@@ -1555,6 +1549,9 @@
 /* Footer information for tracker protection level. */
 "Settings.TrackingProtection.ProtectionLevel.Footer.Lock" = "Εάν ένας ιστότοπος δεν λειτουργεί όπως πρέπει, πατήστε το λουκέτο στη γραμμή διευθύνσεων και απενεργοποιήστε την Ενισχυμένη προστασία από καταγραφή για αυτήν τη σελίδα.";
 
+/* Footer information for tracker protection level. */
+"Settings.TrackingProtection.ProtectionLevel.Footer.Strict.v161" = "Εάν κάποιος ιστότοπος δεν λειτουργεί, ανοίξτε το μενού και δοκιμάστε να απενεργοποιήσετε την Ενισχυμένη προστασία από καταγραφή.";
+
 /* Description for standard level tracker protection */
 "Settings.TrackingProtection.ProtectionLevelStandard.Description" = "Επιτρέπει κάποια καταγραφή διαφημίσεων, ώστε να λειτουργούν σωστά οι ιστότοποι.";
 
@@ -1608,15 +1605,6 @@
 
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "Φόρτωση στο παρασκήνιο";
-
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Φόρτωση στο Firenanas";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Άνοιγμα στο Firenanas";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Αναζήτηση στο Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Αντιγραφή";
@@ -1742,7 +1730,7 @@
 "Toolbar.Menu.CloseAllTabs" = "Κλείσιμο όλων των καρτελών";
 
 /* Button shown in editing mode to remove this site from the top sites panel. %@ is the title of the site. */
-"TopSites.RemovePage.Button" = "Αφαίρεση σελίδας - %@";
+"TopSites.RemovePage.Button" = "Αφαίρεση σελίδας — %@";
 
 /* Button to disallow the page to be translated to the user locale language */
 "TranslationToastHandler.PromptTranslate.Cancel" = "Όχι";
@@ -1758,9 +1746,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "Επικόλληση και μετάβαση";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Αναζήτηση με το Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "μη αναγνωσμένο";

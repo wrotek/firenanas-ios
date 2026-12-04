@@ -328,9 +328,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas 主页";
-
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "定制主页";
 
@@ -737,10 +734,10 @@
 "Menu.Downloads.Label" = "下载";
 
 /* A switch to disable enhanced tracking protection inside the menu. */
-"Menu.EnhancedTrackingProtectionOff.Title" = "已关闭此网站的增强型跟踪保护。";
+"Menu.EnhancedTrackingProtectionOff.Title" = "已对此网站关闭跟踪保护";
 
 /* A switch to enable enhanced tracking protection inside the menu. */
-"Menu.EnhancedTrackingProtectionOn.Title" = "已开启此网站的增强型跟踪保护。";
+"Menu.EnhancedTrackingProtectionOn.Title" = "已对此网站开启跟踪保护";
 
 /* Label for the help button in the menu page. Pressing this button opens the support page https://support.mozilla.org/en-US/products/ios */
 "Menu.Help.v99" = "帮助";
@@ -1399,9 +1396,6 @@
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.Custom" = "自定义";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firenanas 主页";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "主页";
 
@@ -1609,15 +1603,6 @@
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "在后台载入";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "正在 Firenanas 中载入";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "在 Firenanas 中打开";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "在 Firenanas 中搜索";
-
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "复制";
 
@@ -1758,9 +1743,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "粘贴并前往";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "使用 Firenanas 搜索";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "未读";

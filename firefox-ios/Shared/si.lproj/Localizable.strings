@@ -328,9 +328,6 @@
 /* Tile title for Facebook */
 "Facebook" = "ෆේස්බුක්";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas මුල් පිටුව";
-
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "මුල්පිටුව අභිරුචිකරණය";
 
@@ -413,7 +410,7 @@
 "FxAPush_DeviceDisconnected_ThisDevice_title" = "සමමුහූර්තය විසන්ධියි";
 
 /* Title of a notification displayed when named device has been disconnected from FxA. */
-"FxAPush_DeviceDisconnected_title" = "සමමුහූර්තය විසන්ධියි";
+"FxAPush_DeviceDisconnected_title" = "සමමුහුර්තය විසන්ධියි";
 
 /* Body of a notification displayed when unnamed device has been disconnected from FxA. */
 "FxAPush_DeviceDisconnected_UnknownDevice_body" = "ෆයර්ෆොක්ස් සමමුහූර්තයෙන් උපාංගයක් විසන්ධි වී ඇත";
@@ -1202,19 +1199,19 @@
 "Settings.DisplayTheme.OptionLight" = "දීප්ත";
 
 /* Display (theme) settings footer describing how the brightness slider works. */
-"Settings.DisplayTheme.SectionFooter" = "ඔබගේ සංදර්ශක දීප්තිය මත පදනම්ව තේමාව ස්වයංක්‍රීයව වෙනස් වනු ඇත. ඔබට තේමාව වෙනස් වීමට එළිපත සැකසීමට හැකිය. රවුම ඔබගේ සංදර්ශකයේ වත්මන් දීප්තිය දක්වයි.";
+"Settings.DisplayTheme.SectionFooter" = "ඔබගේ සංදර්ශක දීප්තිය මත පදනම්ව තේමාව ස්වයංක්‍රියව වෙනස් වනු ඇත. ඔබට තේමාව වෙනස් වීමට එළිපත සැකසීමට හැකිය. රවුම ඔබගේ සංදර්ශකයේ වත්මන් දීප්තිය දක්වයි.";
 
 /* Display (theme) settings label to show if automatically switch theme is enabled. */
-"Settings.DisplayTheme.StatusTitle" = "ස්වයංක්‍රීය";
+"Settings.DisplayTheme.StatusTitle" = "ස්වයංක්‍රිය";
 
 /* Switch mode settings section title */
 "Settings.DisplayTheme.SwitchMode.SectionHeader" = "ආකාරය මාරුව";
 
 /* Display (theme) settings switch subtitle, explaining the title 'Automatically'. */
-"Settings.DisplayTheme.SwitchSubtitle" = "තිරයේ දීප්තියට අනුව ස්වයංක්‍රීයව මාරු කරන්න";
+"Settings.DisplayTheme.SwitchSubtitle" = "තිරයේ දීප්තියට අනුව ස්වයංක්‍රියව මාරු කරන්න";
 
 /* Display (theme) settings switch to choose whether to set the dark mode manually, or automatically based on the brightness slider. */
-"Settings.DisplayTheme.SwitchTitle" = "ස්වයංක්‍රීයව";
+"Settings.DisplayTheme.SwitchTitle" = "ස්වයංක්‍රියව";
 
 /* System theme settings section title */
 "Settings.DisplayTheme.SystemTheme.SectionHeader" = "පද්ධතියේ තේමාව";
@@ -1375,9 +1372,6 @@
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.Custom" = "අභිරුචි";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firenanas මුල";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "මුල් පිටුව";
 
@@ -1472,7 +1466,7 @@
 "Settings.Studies.Toggle.Title" = "අධ්‍යන";
 
 /* Ddescription that appears in the settings screen to explain what Firefox Sync is useful for. */
-"Settings.Sync.ButtonDescription.v103" = "පටිති, පොත්යොමු, මුරපද හා තවත් දෑ සමමුහූර්තයට පිවිසෙන්න.";
+"Settings.Sync.ButtonDescription.v103" = "පටිති, පොත්යොමු, මුරපද හා තවත් දෑ සමමුහුර්තයට පිවිසෙන්න.";
 
 /* Button label that appears in the settings to prompt the user to sign in to Firefox for iOS sync service to sync and save data. */
 "Settings.Sync.ButtonTitle.v103" = "දත්ත සමමුහූර්ත කර සුරකින්න";
@@ -1520,7 +1514,7 @@
 "Settings.TrackingProtection.LearnMore" = "තව දැනගන්න";
 
 /* Additional information about your Enhanced Tracking Protection */
-"Settings.TrackingProtection.ProtectionCellFooter" = "ඉලක්කගත දැන්වීම් අඩු කරන අතර දැන්වීම්කරුවන් ඔබගේ පිරික්සීම් ලුහුබැඳීම නතර කිරීමට උපකාරී වේ.";
+"Settings.TrackingProtection.ProtectionCellFooter" = "ඉලක්කගත දැන්වීම් අඩු කරන අතර දැන්වීම්කරුවන් ඔබගේ පිරික්සුම් ලුහුබැඳීම නතර කිරීමට උපකාරී වේ.";
 
 /* Footer information for tracker protection level. */
 "Settings.TrackingProtection.ProtectionLevel.Footer" = "අඩවියක් අපේක්‍ෂිත පරිදි වැඩ නොකරයි නම්, ලිපින තීරුවේ තිබෙන අගුල මත තට්ටු කර එම පිටුව සඳහා දියුණු කළ ලුහුබැඳීමේ රැකවරණය අක්‍රිය කරන්න.";
@@ -1582,15 +1576,6 @@
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "පසුබිමින් පූරණය";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas හි පූරණය වෙමින්";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas හි අරින්න";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas හි සොයන්න";
-
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "පිටපතක්";
 
@@ -1619,7 +1604,7 @@
 "Sync.SyncingEllipsis.Label" = "සමමුහූර්ත වෙමින්…";
 
 /* Title for Sync status message when Sync failed due to being offline */
-"SyncState.Offline.Title" = "සමමුහූර්තය මාර්ගඅපගතයි";
+"SyncState.Offline.Title" = "සමමුහුර්තය මාර්ගඅපගතයි";
 
 /* Message spoken by VoiceOver saying the position of the single currently visible tab in Tabs Tray (%1$@), along with the total number of tabs (%2$@). E.g. “Tab 2 of 5” says that tab 2 is visible (and is the only visible tab), out of 5 tabs total. */
 "Tab %@ of %@" = "%2$@ න් %1$@ පටිත්ත";
@@ -1667,7 +1652,7 @@
 "TabTray.SegmentedControlTitles.PrivateTabs" = "පෞද්ගලික";
 
 /* The title on the button to look at synced tabs. */
-"TabTray.SegmentedControlTitles.SyncedTabs" = "සමමුහූර්තයි";
+"TabTray.SegmentedControlTitles.SyncedTabs" = "සමමුහුර්තයි";
 
 /* The title on the button to look at regular tabs. */
 "TabTray.SegmentedControlTitles.Tabs" = "පටිති";
@@ -1731,9 +1716,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "අලවන්න හා යන්න";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firenanas සමඟ සොයන්න";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "නොකියවූ";

@@ -4,9 +4,6 @@
 /* Close Private Tabs */
 "TodayWidget.ClosePrivateTabsLabelV2" = "Zarrar pestanyas privadas";
 
-/* Description for medium size widget to add Firefox Shortcut to home screen */
-"TodayWidget.FirefoxShortcutGalleryDescription" = "Anyade alcorces de Firenanas ta la tuya pantalla d'inicio";
-
 /* Go to link pasted on the clipboard */
 "TodayWidget.GoToCopiedLinkLabelV1" = "Ir ta lo vinclo copiau";
 
@@ -22,14 +19,8 @@
 /* Label that is shown when there are no tabs opened in tab tray i.e. Empty State */
 "TodayWidget.NoOpenTabsLabel" = "No i hai garra pestanya ubierta.";
 
-/* Open Firefox when there are no tabs opened in tab tray i.e. Empty State */
-"TodayWidget.OpenFirefoxLabel" = "Ubrir Firenanas";
-
 /* Open New Private Tab button label */
 "TodayWidget.PrivateTabButtonLabelV1" = "Busqueda privada";
-
-/* Description for small size widget to add it to home screen */
-"TodayWidget.QuickActionGalleryDescription" = "Anyade un alcorce de Firenanas a la tuya pantalla d'inicio. Dimpués anyade lo widget, toca y mantén ta editar-lo y seleccionar un alcorce diferent.";
 
 /* Quick Actions title when widget enters edit mode */
 "TodayWidget.QuickActionsGalleryTitle" = "Accions rapidas";
@@ -39,9 +30,6 @@
 
 /* Title for Quick View widget in Gallery View where user can add it to home screen */
 "TodayWidget.QuickViewGalleryTitle" = "Vista rapida";
-
-/* Search in Firefox. Do not translate the word Firefox */
-"TodayWidget.SearchInFirefoxV2" = "Mirar en Firenanas";
 
 /* Search in private tab */
 "TodayWidget.SearchInPrivateTabLabelV2" = "Mirar en una Pestanya Privada";

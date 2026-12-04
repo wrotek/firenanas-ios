@@ -7,23 +7,11 @@
 /* (No Comment) */
 "New Tab" = "Nýr flipi";
 
-/* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Firenanas notar myndavélina þína til að skanna QR-kóða og taka myndir og myndskeið.";
-
-/* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Firenanas krefst notkunar Face ID til að fá aðgang að vistuðum lykilorðum þínum og greiðslumátum.";
-
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Vefsvæði sem þú skoðar gætu beðið um staðsetninguna þína.";
 
-/* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Firenanas notar hljóðnemann þinn til að taka upp og senda inn hljóð.";
-
 /* Privacy - Photo Library Additions Usage Description */
 "NSPhotoLibraryAddUsageDescription" = "Hér getur þú vistað myndir.";
-
-/* Privacy - Speech Recognition Usage Description */
-"NSSpeechRecognitionUsageDescription" = "Þetta gerir Firenanas kleift að umrita hljóðið þitt.";
 
 /* (No Comment) */
 "Scan QR Code" = "Skanna QR-kóða";

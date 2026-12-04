@@ -110,7 +110,7 @@
 "Bookmarks.NewBookmark.Label" = "Novo marcador";
 
 /* The button to create a new folder */
-"Bookmarks.NewFolder.Label" = "Nova Pasta";
+"Bookmarks.NewFolder.Label" = "Nova pasta";
 
 /* The button to create a new separator */
 "Bookmarks.NewSeparator.Label" = "Novo separador";
@@ -327,9 +327,6 @@
 
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
-
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Página inicial do Firenanas";
 
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Personalizar página inicial";
@@ -548,7 +545,7 @@
 "Keyboard.Shortcuts.FindAgain" = "Localizar novamente";
 
 /* A label indicating the keyboard shortcut to reload a tab without it's cache. This label is displayed in the Discoverability overlay when a user presses the Command key. The Discoverability overlay and shortcut become available only when a user has connected a hardware keyboard to an iPad. */
-"Keyboard.Shortcuts.RefreshWithoutCache.v108" = "Recarregar Ignorando a Cache";
+"Keyboard.Shortcuts.RefreshWithoutCache.v108" = "Recarregar ignorando a cache";
 
 /* A label indicating a grouping of related keyboard shortcuts describing actions a user can do with Bookmarks. This label is displayed inside the Discoverability overlay when a user presses the Command key. The Discoverability overlay and shortcut become available only when a user has connected a hardware keyboard to an iPad. See https://drive.google.com/file/d/1gH3tbvDceg7yG5N67NIHS-AXgDgCzBHN/view?usp=sharing for more details. */
 "Keyboard.Shortcuts.Section.Bookmark" = "Marcadores";
@@ -1399,9 +1396,6 @@
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.Custom" = "Personalizado";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Início do Firenanas";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Página inicial";
 
@@ -1612,20 +1606,11 @@
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "Carregar em segundo plano";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "A carregar no Firenanas";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Abrir no Firenanas";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Pesquisar no Firenanas";
-
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Copiar";
 
 /* Button in the share sheet to send the current link to another device. */
-"ShareSheet.SendToDevice.Title.v108" = "Enviar Ligação para o Dispositivo";
+"ShareSheet.SendToDevice.Title.v108" = "Enviar ligação para o dispositivo";
 
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "Mostrar sugestões de pesquisa";
@@ -1745,7 +1730,7 @@
 "Toolbar.Menu.CloseAllTabs" = "Fechar todos os separadores";
 
 /* Button shown in editing mode to remove this site from the top sites panel. %@ is the title of the site. */
-"TopSites.RemovePage.Button" = "Remover página - %@";
+"TopSites.RemovePage.Button" = "Remover página — %@";
 
 /* Button to disallow the page to be translated to the user locale language */
 "TranslationToastHandler.PromptTranslate.Cancel" = "Não";
@@ -1761,9 +1746,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "Colar e ir";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Pesquisar com o Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "não lido";

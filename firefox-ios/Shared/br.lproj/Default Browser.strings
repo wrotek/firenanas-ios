@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Gouzout penaos";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Lakaat da zigeriñ e Firenanas en un doare emgefreek liammoù al lec’hiennoù, posteloù, ha kemennadennoù.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Dibabit Firefox evit ma vefe emgefreek an tizh, ar surentez hag ar prevezded.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */
