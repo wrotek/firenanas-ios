@@ -414,7 +414,8 @@ final class ToolbarMiddleware {
     // MARK: - Helper
     @MainActor
     private func cancelEditMode(windowUUID: WindowUUID) {
-        var url = tabManager(for: windowUUID)?.selectedTab?.url
+        let selectedTab = tabManager(for: windowUUID)?.selectedTab
+        var url = selectedTab?.submittedURL ?? selectedTab?.url
         if let currentURL = url {
             url = (currentURL.isWebPage() && !currentURL.isReaderModeURL) ? url : nil
         }

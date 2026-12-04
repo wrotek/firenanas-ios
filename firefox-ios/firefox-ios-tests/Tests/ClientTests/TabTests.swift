@@ -41,6 +41,48 @@ class TabTests: XCTestCase {
         try await super.tearDown()
     }
 
+    func testAddressBarURL_withSubmittedURL_prefersSubmittedURL() {
+        let tab = Tab(profile: mockProfile, windowUUID: windowUUID)
+        tab.url = URL(string: "https://mozilla.org/")
+        let submittedURL = URL(string: "https://example.com/")
+
+        tab.setSubmittedURL(submittedURL, navigation: nil)
+
+        XCTAssertEqual(tab.addressBarURL, submittedURL)
+    }
+
+    func testAddressBarURL_withoutSubmittedURL_usesDisplayURL() {
+        let tab = Tab(profile: mockProfile, windowUUID: windowUUID)
+        tab.url = URL(string: "https://mozilla.org/")
+
+        XCTAssertEqual(tab.addressBarURL, tab.url?.displayURL)
+    }
+
+    func testSubmittedNavigationDidFail_forSubmittedNavigation_clearsSubmittedURL() throws {
+        let tab = Tab(profile: mockProfile, windowUUID: windowUUID)
+        let webView = WKWebView()
+        let navigation = try XCTUnwrap(webView.loadHTMLString("", baseURL: nil))
+        tab.setSubmittedURL(URL(string: "https://example.com/"), navigation: navigation)
+
+        tab.submittedNavigationDidFail(navigation)
+
+        XCTAssertNil(tab.submittedURL)
+    }
+
+    func testSubmittedNavigationDidFail_forSupersededNavigation_keepsSubmittedURL() throws {
+        let tab = Tab(profile: mockProfile, windowUUID: windowUUID)
+        let webView = WKWebView()
+        let supersededNavigation = try XCTUnwrap(webView.loadHTMLString("", baseURL: nil))
+        let submittedNavigation = try XCTUnwrap(webView.loadHTMLString("", baseURL: nil))
+        let url = URL(string: "https://example.com/")
+        tab.setSubmittedURL(url, navigation: submittedNavigation)
+
+        tab.submittedNavigationDidFail(supersededNavigation)
+        tab.submittedNavigationDidFail(nil)
+
+        XCTAssertEqual(tab.submittedURL, url)
+    }
+
     func testGroupID_whenNormalTabCreated_defaultsToNil() {
         let tab = Tab(profile: mockProfile, windowUUID: windowUUID)
 

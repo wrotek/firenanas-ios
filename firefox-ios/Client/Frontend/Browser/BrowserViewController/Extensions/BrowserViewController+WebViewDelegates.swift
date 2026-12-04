@@ -1293,6 +1293,7 @@ extension BrowserViewController: WKNavigationDelegate {
 
         webviewTelemetry.cancel()
         recordGoogleLensSearchCompletedIfNeeded(for: tabManager[webView], succeeded: false)
+        tabManager[webView]?.submittedNavigationDidFail(navigation)
     }
 
     /// Invoked when an error occurs while starting to load data for the main frame.
@@ -1330,7 +1331,7 @@ extension BrowserViewController: WKNavigationDelegate {
         if error.code == Int(CFNetworkErrors.cfurlErrorCancelled.rawValue) {
             if let tab = tabManager[webView], tab === tabManager.selectedTab {
                 let action = ToolbarAction(
-                    url: tab.url?.displayURL,
+                    url: tab.addressBarURL,
                     isPrivate: tab.isPrivate,
                     canGoBack: tab.canGoBack,
                     canGoForward: tab.canGoForward,
@@ -1449,6 +1450,7 @@ extension BrowserViewController: WKNavigationDelegate {
         webviewTelemetry.start()
         let previousURL = tab.url
         tab.url = webView.url
+        tab.setSubmittedURL(nil, navigation: nil)
         hideStaleContentOnCrossOriginPopupCommit(for: tab, previousURL: previousURL)
         if let contextHelper = tab.getContentScript(name: ContextMenuHelper.name()) as? ContextMenuHelper {
             contextHelper.reset()

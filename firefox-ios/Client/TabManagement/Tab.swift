@@ -306,6 +306,13 @@ class Tab: NSObject,
     }
     fileprivate var lastRequest: URLRequest?
     var pendingScreenshot = false
+    /// The address submitted from the address bar, shown in place of `url` until its navigation commits or fails.
+    private(set) var submittedURL: URL?
+    private var submittedNavigation: WKNavigation?
+
+    var addressBarURL: URL? {
+        return submittedURL ?? url?.displayURL
+    }
     var url: URL? {
         didSet {
             if let _url = url, let sourceURL = temporaryDocumentsSession[_url] {
@@ -718,6 +725,16 @@ class Tab: NSObject,
             return webView.load(request)
         }
         return nil
+    }
+
+    func setSubmittedURL(_ url: URL?, navigation: WKNavigation?) {
+        submittedURL = url
+        submittedNavigation = navigation
+    }
+
+    func submittedNavigationDidFail(_ navigation: WKNavigation?) {
+        guard let navigation, navigation === submittedNavigation else { return }
+        setSubmittedURL(nil, navigation: nil)
     }
 
     func stop() {

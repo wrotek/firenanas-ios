@@ -2401,14 +2401,17 @@ class BrowserViewController: UIViewController,
 
     func finishEditingAndSubmit(_ url: URL, visitType: VisitType, forTab tab: Tab) {
         overlayManager.finishEditing(shouldCancelLoading: false)
+        // A cross-origin URL only reaches the address bar once it commits, so show the submitted one meanwhile.
+        let submittedURL = url.displayURL ?? url
+        tab.setSubmittedURL(submittedURL, navigation: nil)
         if tab === tabManager.selectedTab {
-            // A cross-origin URL only reaches the address bar once it commits, so show the submitted one meanwhile.
-            store.dispatch(ToolbarModernAction.cancelEdit(url: url.displayURL ?? url), forWindowUUID: windowUUID)
+            store.dispatch(ToolbarModernAction.cancelEdit(url: submittedURL), forWindowUUID: windowUUID)
         }
 
         ConversionEventTracker().recordURILoadConversionEvent()
 
         if let nav = tab.loadRequest(URLRequest(url: url)) {
+            tab.setSubmittedURL(submittedURL, navigation: nav)
             self.recordNavigationInTab(tab, navigation: nav, visitType: visitType)
         }
     }
@@ -2789,7 +2792,7 @@ class BrowserViewController: UIViewController,
 
         // TODO: Move the lock icon inputs to a modern action once `urlDidChange` migrates
         let action = ToolbarAction(
-            url: tab.url?.displayURL,
+            url: tab.addressBarURL,
             isPrivate: tab.isPrivate,
             isShowingNavigationToolbar: toolbarHelper.shouldShowNavigationToolbar(for: traitCollection),
             canGoBack: tab.canGoBack,
