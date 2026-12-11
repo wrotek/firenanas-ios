@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Еилышәкаа ишыҟало";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Firenanas аҟны асаитқәа, аимеилқәа, Ацҳарақәа рҟынтәи автоматла иаартуа азхьарԥшқәа шьақәыргылатәуп.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Иалышәх Firefox шәбраузер еиԥш аццакыра, ашәарҭадара, амаӡара рзы.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

@@ -178,9 +178,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas bosh sahifasi";
-
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Oldinga";
 

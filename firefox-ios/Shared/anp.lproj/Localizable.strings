@@ -280,9 +280,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas होम पेज";
-
 /* When a user taps and holds on an item from the Recently Visited section, this label will appear indicating the option to remove that item. */
 "FirefoxHome.RecentHistory.Remove" = "हटैइयै";
 
@@ -670,9 +667,6 @@
 /* Option in settings to show a blank page when you open a new tab */
 "Settings.NewTab.Option.BlankPage" = "खाली पेज";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firenanas होम";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "होमपेज";
 
@@ -739,15 +733,6 @@
 /* Share extension label shown after user has performed 'Bookmark this Page' action. */
 "ShareExtension.BookmarkThisPageActionDone.Title" = "बुकमार्कड";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas में लोड भे रहलो छै";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas में खोलियै";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas में खोजियै";
-
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "खोज सुझाव दिखाबियै";
 
@@ -804,9 +789,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "पेस्ट आरु गो";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firenanas सेॅ खोजोॅ";
 
 /* Username textbox in Authentication prompt */
 "Username" = "यूजरनाम";

@@ -1,9 +1,6 @@
 /* Button string to learn how to set your default browser. */
 "DefaultBrowserCard.Button.v2" = "Alamin kung paano";
 
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Set links from websites, emails, and Messages to open automatically in Firenanas.";
-
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.Title" = "Palitan ang iyong pangunahin na Browser";
 

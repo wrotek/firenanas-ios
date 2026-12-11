@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "လေ့လာနည်း";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Firenanas တွင်ဝက်ဘ်ဆိုက်များ၊ အီးမေးလ်များနှင့်မက်ဆေ့ခ်ျများမှလင့်ခ်များကိုသတ်မှတ်ပါ။";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "မြန်နှုန်း၊ ဘေးကင်းရေးနှင့် ကိုယ်ရေးကိုယ်တာ အလိုအလျောက်ဖြစ်စေရန်အတွက် Firefox ကို သင်၏ မူရင်းဘရောက်ဆာအဖြစ် ရွေးချယ်ပါ။";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

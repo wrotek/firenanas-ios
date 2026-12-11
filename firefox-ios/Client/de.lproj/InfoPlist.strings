@@ -7,23 +7,11 @@
 /* (No Comment) */
 "New Tab" = "Neuer Tab";
 
-/* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Firenanas kann Ihre Kamera verwenden, um QR-Codes zu scannen oder Fotos und Videos aufzunehmen.";
-
-/* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Firenanas benötigt Face ID, um auf Ihre gespeicherten Passwörter und Zahlungsmethoden zuzugreifen.";
-
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Von Ihnen besuchte Websites können Ihren Standort abfragen.";
 
-/* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Firenanas verwendet Ihr Mikrofon, um Sprachaufnahmen aufzunehmen und hochzuladen.";
-
 /* Privacy - Photo Library Additions Usage Description */
 "NSPhotoLibraryAddUsageDescription" = "Damit können Sie Ihre Fotos speichern.";
-
-/* Privacy - Speech Recognition Usage Description */
-"NSSpeechRecognitionUsageDescription" = "Dadurch kann Firenanas Ihre Audiodaten transkribieren.";
 
 /* (No Comment) */
 "Scan QR Code" = "QR-Code scannen";

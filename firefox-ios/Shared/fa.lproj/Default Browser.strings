@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "آموزش نحوه انجام";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "پیوندهای وبگاه‌ها، رایانامه‌ها و پیام‌ها را طوری تنظیم کنید که به طور خودکار در Firenanas باز شوند.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Firefox را به عنوان مرورگر پیش‌فرض انتخاب کنید تا سرعت، امنیت و حریم خصوصی خودکار شوند.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

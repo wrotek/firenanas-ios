@@ -140,9 +140,6 @@ Secondary button on the onboarding card that prompts users to enable syncing for
 /* Describes the action on the first onboarding page in our Onboarding screen. This string will be on a button so user can skip this onboarding card. */
 "Onboarding.Welcome.Skip.v114" = "Izlaist";
 
-/* Body text below the “5 GB, Free Every Month” (VPN.Onboarding.LimitSubheading.v160) subheading on the VPN onboarding card. Explains that the user can start using the VPN without signing in to an account. “it” refers to the VPN. */
-"VPN.Onboarding.LimitBody.v160" = "Sāc izmantot to bez pieteikšanās";
-
 /* Subheading on the VPN onboarding card. Explains how much VPN data the user gets every month at no cost. %1$@ is the monthly data limit in gigabytes (for example, 5). “GB” stands for gigabytes. */
 "VPN.Onboarding.LimitSubheading.v160" = "%1$@ GB, bez maksas katru mēnesi";
 
@@ -154,9 +151,6 @@ Secondary button on the onboarding card that prompts users to enable syncing for
 
 /* Subtitle text on the VPN onboarding card. Explains that the VPN helps hide where the user is from the websites they visit. */
 "VPN.Onboarding.Subheading.v162" = "Pārlūkošanas laikā palīdz paslēpt Tavu atrašanās vietu no tīmekļvietnēm.";
-
-/* Title of an onboarding card that introduces the built-in VPN. %1$@ is the app name (for example, Firefox). */
-"VPN.Onboarding.Title.v160" = "Izmēģini %1$@ iebūvēto VPN";
 
 /* Text on a button on the VPN onboarding card. Tapping it turns on the VPN. */
 "VPN.Onboarding.TurnOnVPNButton.v162" = "Ieslēgt VPN";

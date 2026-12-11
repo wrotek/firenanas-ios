@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Saznajte kako";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Postavi automatsko otvaranje linkova web stranica, e-maila i poruka u Firenanas.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Odaberite Firefox kao svoj zadani pretraživač kako biste brzinu, sigurnost i privatnost učinili automatskim.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

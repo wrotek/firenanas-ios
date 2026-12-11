@@ -7,23 +7,11 @@
 /* (No Comment) */
 "New Tab" = "Nowy rajtark";
 
-/* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Firenanas móže wašu kameru wužiwać, zo by QR-kody skenował abo fota činił a wideja natočił.";
-
-/* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Firenanas Face ID trjeba, zo by přistup k wašim składowanym hesłam a płaćenskim metodam měł.";
-
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Websydła, kotrež wopytujeće, snano waše stejnišćo žadaja.";
 
-/* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Firenanas waš mikrofon wužiwa, zo by awdijo natočił a nahrał.";
-
 /* Privacy - Photo Library Additions Usage Description */
 "NSPhotoLibraryAddUsageDescription" = "Z tym móžeće fota składować.";
-
-/* Privacy - Speech Recognition Usage Description */
-"NSSpeechRecognitionUsageDescription" = "To Firenanas zmóžnja, waše awdijo transkribować.";
 
 /* (No Comment) */
 "Scan QR Code" = "QR-kod skenować";

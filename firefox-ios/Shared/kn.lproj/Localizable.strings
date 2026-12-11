@@ -220,9 +220,6 @@
 /* Tile title for Facebook */
 "Facebook" = "ಫೇಸ್‌ಬುಕ್‌";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas ಮುಖ್ಯ ಪುಟ";
-
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "ಮುಂದೆ";
 
@@ -715,15 +712,6 @@
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮೂಡಿಸು";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas ನಲ್ಲಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas ನಲ್ಲಿ ತೆರೆಯಿರಿ";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas ನಲ್ಲಿ ಹುಡುಕಿ";
-
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "ಹುಡುಕಲು ಸಲಹೆಗಳನ್ನು ತೋರಿಸು";
 
@@ -801,9 +789,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "ಅಂಟಿಸು & ಮುಂದುವರೆ";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firenanas ನೊಂದಿಗೆ ಹುಡುಕಿ";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ಓದದೆ ಇರುವ";
