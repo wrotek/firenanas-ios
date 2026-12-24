@@ -43,9 +43,6 @@
 /* Tile title for Facebook */
 "Facebook" = "ⴼⵉⵙⴱⵓⴽ";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "ⵜⴰⵙⵏⴰ ⵏ ⵓⵙⵏⵓⴱⴳ ⵏ Firenanas";
-
 /* Settings section title for Firefox Account */
 "FxA.FirefoxAccount" = "ⴰⵎⵉⴹⴰⵏ ⵏ ⴼⴰⵢⵔⴼⵓⴽⵙ";
 

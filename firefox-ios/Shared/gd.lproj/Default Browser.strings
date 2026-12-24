@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Barrachd fiosrachaidh";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Suidhich ceanglaichean o làraichean-lìn, puist-d agus teachdaireachdan airson ’s gun tèid am fosgladh gu fèin-obrachail ann am Firenanas.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Tagh Firefox mar am brabhsair bunaiteach agad airson luaths, sàbhailteachd is prìobhaideachd a ghnàth.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

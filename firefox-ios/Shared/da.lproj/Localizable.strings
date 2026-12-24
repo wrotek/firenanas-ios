@@ -328,9 +328,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas startside";
-
 /* A button at bottom of the Firefox homepage that, when clicked, takes users straight to the settings options, where they can customize the Firefox Home page */
 "FirefoxHome.CustomizeHomeButton.Title" = "Tilpas startside";
 
@@ -1013,7 +1010,7 @@
 "Search.SuggestSectionTitle.v102" = "Firefox-forslag";
 
 /* The message that asks the user to Add the search provider explaining where the search engine will appear */
-"Search.ThirdPartyEngines.AddMessage" = "Den nye søgetjeneste vil blive vist i linjen \"Hurtig søgning\"";
+"Search.ThirdPartyEngines.AddMessage" = "Den nye søgetjeneste vil blive vist i linjen \"Hurtig søgning\".";
 
 /* The success message that appears after a user sucessfully adds a new search engine */
 "Search.ThirdPartyEngines.AddSuccess" = "Tilføjet søgetjeneste";
@@ -1399,9 +1396,6 @@
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.Custom" = "Tilpasset";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firenanas startside";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "Startside";
 
@@ -1555,6 +1549,9 @@
 /* Footer information for tracker protection level. */
 "Settings.TrackingProtection.ProtectionLevel.Footer.Lock" = "Hvis et websted ikke fungerer som forventet, så klik på låsen i adressefeltet og deaktiver Udvidet beskyttelse mod sporing for webstedet.";
 
+/* Footer information for tracker protection level. */
+"Settings.TrackingProtection.ProtectionLevel.Footer.Strict.v161" = "Hvis et websted ikke fungerer, åbn menuen og prøve at slå Udvidet beskyttelse mod sporing fra.";
+
 /* Description for standard level tracker protection */
 "Settings.TrackingProtection.ProtectionLevelStandard.Description" = "Tillader noget sporing fra reklamer, så websteder fungerer korrekt.";
 
@@ -1608,15 +1605,6 @@
 
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "Indlæs i baggrunden";
-
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Indlæses i Firenanas";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Åbn i Firenanas";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Søg i Firenanas";
 
 /* Button in share sheet to copy the url of the current tab. */
 "ShareSheet.Copy.Title.v108" = "Kopier";
@@ -1742,7 +1730,7 @@
 "Toolbar.Menu.CloseAllTabs" = "Luk alle faneblade";
 
 /* Button shown in editing mode to remove this site from the top sites panel. %@ is the title of the site. */
-"TopSites.RemovePage.Button" = "Fjern siden - %@";
+"TopSites.RemovePage.Button" = "Fjern siden – %@";
 
 /* Button to disallow the page to be translated to the user locale language */
 "TranslationToastHandler.PromptTranslate.Cancel" = "Nej";
@@ -1758,9 +1746,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "Indsæt og gå";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Søg med Firenanas";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "ulæst";

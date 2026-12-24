@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "מידע נוסף";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "פתיחה אוטומטית של קישורים מאתרים, מהודעות דוא״ל ומהיישום הודעות ב־Firenanas.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "כדאי לבחור ב־Firefox כדפדפן ברירת המחדל שלך בשביל מהירות, בטיחות ופרטיות אוטומטית.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

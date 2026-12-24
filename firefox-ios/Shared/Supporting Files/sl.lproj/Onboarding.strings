@@ -239,7 +239,7 @@
 "Onboarding.Modern.Sync.Description.v140" = "Imejte zaznamke, zgodovino in gesla pri roki na vsaki napravi.";
 
 /* Description for the Sync card in the v2 onboarding flow. */
-"Onboarding.Modern.Sync.Description.v145" = "Vaši zaznamki, gesla in drugi podatki se sinhronizirajo s katerokoli drugo napravo. Vse je zaščiteno s šifriranjem, tako da imate dostop do njih samo vi.";
+"Onboarding.Modern.Sync.Description.v145" = "Vaši zaznamki, gesla in drugi podatki se sinhronizirajo na katerikoli napravi. Vse je zaščiteno s šifriranjem, tako da imate dostop do njih samo vi.";
 
 /* String used to describes the option to skip the Sync sign in during onboarding for the current version in Firefox Onboarding screens. */
 "Onboarding.Modern.Sync.SignIn.Action.v140" = "Začnite sinhronizirati";
@@ -505,7 +505,4 @@ Secondary button on the onboarding card that prompts users to enable syncing for
 
 /* String used to describes the title of what Firefox is on the welcome onboarding page for current version in our Onboarding screens. */
 "Onboarding.Welcome.Title.v114" = "Dobrodošli na neodvisnem internetu";
-
-/* Title of an onboarding card that introduces the built-in VPN. %1$@ is the app name (for example, Firefox). */
-"VPN.Onboarding.Title.v160" = "Preizkusite %1$@ov vgrajeni VPN";
 

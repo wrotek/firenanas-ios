@@ -101,7 +101,7 @@
 "NativeErrorPage.Wayback.Error.SearchWayback.v155" = "Ver Versão Arquivada";
 
 /* Title of the error page when the app is unable to connect to the server and will show a wayback fallback. */
-"NativeErrorPage.Wayback.Error.Title.v154" = "Incapaz de conectar";
+"NativeErrorPage.Wayback.Error.Title.v154" = "Incapaz de ligar";
 
 /* Accessibility hint read by VoiceOver describing what happens when the 'Check for earlier version' button is clicked. */
 "NativeErrorPage.Wayback.Error.WaybackButtonA11yHint.v154" = "Procura uma versão arquivada desta página no Wayback Machine.";

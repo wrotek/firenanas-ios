@@ -4,9 +4,6 @@
 /* Close Private Tabs */
 "TodayWidget.ClosePrivateTabsLabelV2" = "Κλείσιμο ιδιωτικών καρτελών";
 
-/* Description for medium size widget to add Firefox Shortcut to home screen */
-"TodayWidget.FirefoxShortcutGalleryDescription" = "Προσθέστε τις συντομεύσεις του Firenanas στην οθόνη Αφετηρίας σας.";
-
 /* Go to link pasted on the clipboard */
 "TodayWidget.GoToCopiedLinkLabelV1" = "Μετάβαση στον αντιγραμμένο σύνδεσμο";
 
@@ -22,29 +19,17 @@
 /* Label that is shown when there are no tabs opened in tab tray i.e. Empty State */
 "TodayWidget.NoOpenTabsLabel" = "Καμία ανοικτή καρτέλα.";
 
-/* Open Firefox when there are no tabs opened in tab tray i.e. Empty State */
-"TodayWidget.OpenFirefoxLabel" = "Άνοιγμα Firenanas";
-
 /* Open New Private Tab button label */
 "TodayWidget.PrivateTabButtonLabelV1" = "Ιδιωτική αναζήτηση";
 
-/* Description for small size widget to add it to home screen */
-"TodayWidget.QuickActionGalleryDescription" = "Προσθέστε μια συντόμευση του Firenanas στην οθόνη Αφετηρίας σας. Αφού προσθέσετε το widget, αγγίξτε το παρατεταμένα για να το επεξεργαστείτε και να επιλέξετε κάποια άλλη συντόμευση.";
-
 /* Quick Actions title when widget enters edit mode */
 "TodayWidget.QuickActionsGalleryTitle" = "Γρήγορες ενέργειες";
-
-/* Firefox shortcuts title when widget enters edit mode. Do not translate the word Firefox. */
-"TodayWidget.QuickActionsGalleryTitleV2" = "Συντομεύσεις Firenanas";
 
 /* Description for Quick View widget in Gallery View where user can add it to home screen */
 "TodayWidget.QuickViewGalleryDescriptionV2" = "Προσθέστε συντομεύσεις για τις ανοικτές καρτέλες σας.";
 
 /* Title for Quick View widget in Gallery View where user can add it to home screen */
 "TodayWidget.QuickViewGalleryTitle" = "Γρήγορη προβολή";
-
-/* Search in Firefox. Do not translate the word Firefox */
-"TodayWidget.SearchInFirefoxV2" = "Αναζήτηση στο Firenanas";
 
 /* Search in private tab */
 "TodayWidget.SearchInPrivateTabLabelV2" = "Αναζήτηση σε ιδιωτική καρτέλα";

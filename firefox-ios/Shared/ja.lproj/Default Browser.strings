@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "手順を見る";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "ウェブサイト、メール、メッセージのリンクを自動的に Firenanas で開くように設定します。";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "速さと安全性、プライバシー保護を自動化するには、Firefox をデフォルトウェブブラウザーに選んでください。";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

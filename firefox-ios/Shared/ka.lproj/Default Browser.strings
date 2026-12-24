@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "იხილეთ, როგორ";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "შედეგად, ბმულებს საიტებიდან, ელფოსტიდან, წერილებიდან პირდაპირ გახსნის Firenanas.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "აირჩიეთ Firefox ნაგულისხმევ ბრაუზერად თავისთავადი სიჩქარის, უსაფრთხოებისა და პირადულობისთვის.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

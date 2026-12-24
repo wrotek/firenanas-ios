@@ -262,9 +262,6 @@
 /* Tile title for Facebook */
 "Facebook" = "முகநூல்";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas முகப்பு பக்கம்";
-
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "முன்செலுத்து";
 
@@ -886,9 +883,6 @@
 /* Option in settings to show a blank page when you open a new tab */
 "Settings.NewTab.Option.BlankPage" = "வெற்று பக்கம்";
 
-/* Option in settings to show Firefox Home when you open a new tab */
-"Settings.NewTab.Option.FirefoxHome" = "Firenanas முகப்பு";
-
 /* Option in settings to show your homepage when you open a new tab */
 "Settings.NewTab.Option.HomePage" = "முகப் பக்கம்";
 
@@ -1018,15 +1012,6 @@
 /* Action label on share extension to load the page in Firefox when user switches apps to bring it to foreground. */
 "ShareExtension.LoadInBackgroundAction.Title" = "பின்புலத்தில் ஏற்றவும்";
 
-/* Share extension label shown after user has performed 'Load in Background' action. */
-"ShareExtension.LoadInBackgroundActionDone.Title" = "Firenanas-இல் ஏற்றுகிறது";
-
-/* Action label on share extension to immediately open page in Firefox. */
-"ShareExtension.OpenInFirefoxAction.Title" = "Firenanas-இல் திறக்கவும்";
-
-/* Action label on share extension to search for the selected text in Firefox. */
-"ShareExtension.SeachInFirefoxAction.Title" = "Firenanas-இல் தேடவும்";
-
 /* Label for show search suggestions setting. */
 "Show Search Suggestions" = "தேடல் பரிந்துரைகளைக் காண்பி";
 
@@ -1125,9 +1110,6 @@
 
 /* The menu item that pastes the current contents of the clipboard into the URL bar and navigates to the page */
 "UIMenuItem.PasteGo" = "ஒட்டிச் செல்";
-
-/* Search in New Tab Text selection menu item */
-"UIMenuItem.SearchWithFirefox" = "Firenanas-இல் தேடவும்";
 
 /* Accessibility label for unread article in reading list. It's a past participle - functions as an adjective. */
 "unread" = "படிக்காததென";

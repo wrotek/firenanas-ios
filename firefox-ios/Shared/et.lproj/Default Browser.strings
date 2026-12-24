@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Vaata juhendit";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Määra Firenanas automaatselt avama linke, e-posti ja sõnumeid.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Vali vaikebrauseriks Firefox, et muuta kiirus, turvalisus ja privaatsus automaatseks.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

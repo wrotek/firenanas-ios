@@ -7,23 +7,11 @@
 /* (No Comment) */
 "New Tab" = "Skedë e Re";
 
-/* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Firenanas-i mund të përdorë kamerën tuaj për të skanuar kode QR, ose për të bërë foto dhe video.";
-
-/* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Firenanas-i lyp Face ID që të hyjë në fjalëkalimet dhe metoda pagesash tuajat të ruajtura.";
-
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Sajte që vizitoni mund të kërkojnë të njohin vendndodhjen tuaj.";
 
-/* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Kjo ju lejon të xhironi dhe ngarkoni video.";
-
 /* Privacy - Photo Library Additions Usage Description */
 "NSPhotoLibraryAddUsageDescription" = "Kjo ju lejon të ruani foto.";
-
-/* Privacy - Speech Recognition Usage Description */
-"NSSpeechRecognitionUsageDescription" = "Kjo e lejon Firenanas-in të transkriptojë audion tuaj.";
 
 /* (No Comment) */
 "Scan QR Code" = "Skanonin Kodin QR";

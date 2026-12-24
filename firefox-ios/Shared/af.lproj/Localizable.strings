@@ -124,9 +124,6 @@
 /* Tile title for Facebook */
 "Facebook" = "Facebook";
 
-/* Title for firefox about:home page in tab history list */
-"Firefox.HomePage.Title" = "Firenanas-tuisblad";
-
 /* Accessibility Label for the tab toolbar Forward button */
 "Forward" = "Vorentoe";
 

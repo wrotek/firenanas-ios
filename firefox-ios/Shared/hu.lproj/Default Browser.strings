@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "Tudja meg hogyan";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "Állítsa be a webhelyek, e-mailek és üzenetek hivatkozásait, hogy azok automatikusan a Firenanas nyíljanak meg.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "Válassza a Firefoxot alapértelmezett böngészőjeként, hogy automatikussá tegye a sebességet, a biztonságot és az adatvédelmet.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */

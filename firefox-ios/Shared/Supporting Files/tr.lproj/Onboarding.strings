@@ -2,7 +2,7 @@
 "DefaultBrowserPopup.ButtonTitle.v114" = "Ayarlar’a gidin";
 
 /* The footer label on the Default Browser Popup, which is below all the instructions asking the users if their browser is the default browser. %@ is the app name (e.g. Firefox). If it is then close this message and tap skip. The *text inside asterisks* denotes part of the string to bold, please leave the text inside the '*' so that it is bolded correctly. */
-"DefaultBrowserPopup.DescriptionFooter.v124" = "*%@ zaten saptanmış tarayıcınız mı?* Bu iletiyi kapatıp Atla’ya dokun.";
+"DefaultBrowserPopup.DescriptionFooter.v124" = "*%@ zaten saptanmış tarayıcınız mı?* Bu iletiyi kapatıp Atla’ya dokunun.";
 
 /* The first label on the Default Browser Popup, which is a card with instructions telling the user how to set Firefox as their default browser. The *text inside asterisks* denotes part of the string to bold, please leave the text inside the '*' so that it is bolded correctly. */
 "DefaultBrowserPopup.FirstLabel.v114" = "1. *Ayarlar*’a gidin";
@@ -506,9 +506,6 @@ Secondary button on the onboarding card that prompts users to enable syncing for
 /* String used to describes the title of what Firefox is on the welcome onboarding page for current version in our Onboarding screens. */
 "Onboarding.Welcome.Title.v114" = "Bağımsız bir internete hoş geldiniz";
 
-/* Body text below the “5 GB, Free Every Month” (VPN.Onboarding.LimitSubheading.v160) subheading on the VPN onboarding card. Explains that the user can start using the VPN without signing in to an account. “it” refers to the VPN. */
-"VPN.Onboarding.LimitBody.v160" = "Giriş yapmadan kullanmaya başlayın";
-
 /* Subheading on the VPN onboarding card. Explains how much VPN data the user gets every month at no cost. %1$@ is the monthly data limit in gigabytes (for example, 5). “GB” stands for gigabytes. */
 "VPN.Onboarding.LimitSubheading.v160" = "Her ay %1$@ GB ücretsiz";
 
@@ -520,9 +517,6 @@ Secondary button on the onboarding card that prompts users to enable syncing for
 
 /* Subtitle text on the VPN onboarding card. Explains that the VPN helps hide where the user is from the websites they visit. */
 "VPN.Onboarding.Subheading.v162" = "İnternette gezinirken konumunuzu web sitelerinden gizleyin.";
-
-/* Title of an onboarding card that introduces the built-in VPN. %1$@ is the app name (for example, Firefox). */
-"VPN.Onboarding.Title.v160" = "%1$@’un yerleşik VPN’ini deneyin";
 
 /* Text on a button on the VPN onboarding card. Tapping it turns on the VPN. */
 "VPN.Onboarding.TurnOnVPNButton.v162" = "VPN’i aç";

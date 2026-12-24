@@ -8,9 +8,6 @@
 "DefaultBrowserCard.Button.v2" = "قانداق ئىشلىتىشنى ئۆگىنىش";
 
 /* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
-"DefaultBrowserCard.Description" = "تور بېكەت، ئېلخەت ۋە ئۇچۇر ئۇلانمىلىرىنى Firenanas تا ئاپتوماتىك ئېچىشقا تەڭشەيدۇ.";
-
-/* Description for small home tab banner that allows the user to switch their default browser to Firefox. */
 "DefaultBrowserCard.NextLevel.Description.v108" = "سۈرئەت، بىخەتەرلىك ۋە مەخپىيەتلىكنى ئاپتوماتىك قىلىش ئۈچۈن Firefox نى كۆڭۈلدىكى توركۆرگۈڭىز قىلىپ تاللاڭ.";
 
 /* Title for small home tab banner that allows the user to switch their default browser to Firefox. */
